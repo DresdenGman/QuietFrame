@@ -1,0 +1,153 @@
+{
+  "params": {
+    "board_w": 13.3,
+    "board_h": 10.5,
+    "pcb_t": 1.0,
+    "comp_h": 1.0,
+    "sensor_from_pin_edge": 3.3,
+    "sensor_h": 1.0,
+    "sensor_len": 4.4,
+    "sensor_wid": 2.4,
+    "fov_deg": 25.0,
+    "clearance": 0.25,
+    "front_gap": 0.25,
+    "rail": 1.2,
+    "window_margin": 0.3,
+    "window_r": 1.0,
+    "cover_recess": false,
+    "recess_depth": 0.6,
+    "recess_extra": 1.0,
+    "sensor_x": 70.6,
+    "sensor_z": 2.0,
+    "orientation": "landscape_pins_down",
+    "seam_z": 7.8,
+    "clip_pitch": 0.2,
+    "back_extra": 1.2,
+    "tol_extra": 0.4,
+    "pos_tol_x": 1.2,
+    "pos_tol_z": 1.0,
+    "sensor_off": 2.65,
+    "hole": [
+      1.5,
+      4.9,
+      3.0
+    ],
+    "pin_side": "left",
+    "use_peg": false,
+    "placement": "corner",
+    "probe_y": -42.0,
+    "fixed_gap": null,
+    "c_y": null,
+    "c_zb": null,
+    "lip": null,
+    "pocket_front": -0.05,
+    "roof_recess": 0.0,
+    "floor_slot": false,
+    "clip_to_envelope": true,
+    "board": "gy530_vl53l0x",
+    "board_label": "Generic GY-530 VL53L0X module"
+  },
+  "placement": "corner",
+  "front_gap_used_mm": 0.6,
+  "units": "1 source unit = 1 mm (assumed; see README)",
+  "sensor_axis_world": {
+    "x": 70.6,
+    "z": 2.0,
+    "inner_wall_y": -47.617,
+    "outer_wall_y": -48.767
+  },
+  "wall_thickness_at_window_mm": 1.15,
+  "wall_yaw_deg": 14.98,
+  "window_mm": {
+    "w": 8.2,
+    "h": 5.8,
+    "r": 1.0,
+    "sensor_top_to_outer_mm": 1.75
+  },
+  "board_points_enclosed_frac": 0.9848927875243665,
+  "cradle_points_enclosed_frac": 1.0,
+  "board_points_enclosed_frac_5of6": 0.9848927875243665,
+  "cradle_points_enclosed_frac_5of6": 1.0,
+  "board_points_in_original_shell": 0,
+  "board_min_distance_to_shell_mm": 0.284,
+  "board_top_z": 9.2,
+  "cover_inner_z_above_board": 10.066,
+  "new_lower_watertight": true,
+  "new_lower_volume_mm3": 28635.9,
+  "orig_lower_volume_mm3": 28331.4,
+  "window_clear_ray": true,
+  "fov_cone_clear_at_design_fov": true,
+  "overlap_tof_vs_xiao_mm3": 0.0,
+  "overlap_tof_vs_battery_mm3": 0.0,
+  "xiao_envelope_enclosed_frac": 0.6751497005988024,
+  "battery_envelope_enclosed_frac": 1.0,
+  "xiao_envelope_points_in_shell": 255,
+  "battery_envelope_points_in_shell": 0,
+  "gap_tof_to_xiao_mm": 125.27,
+  "gap_tof_to_battery_mm": 16.87,
+  "reference_compact_parts_surface_points_inside_tof": 0,
+  "reference_compact_parts_min_gap_mm": 0.431,
+  "reference_closest_part_id": 146,
+  "wall_thickness_orig_lower": {
+    "samples": 6000,
+    "min": 0.04181814491609526,
+    "p05": 0.8410485894626788,
+    "median": 1.144506717113987
+  },
+  "wall_thickness_new_upper_around_mount": {
+    "samples": 4127,
+    "min": 0.8388607746563427,
+    "p05": 1.094811068321859,
+    "median": 1.7816648367700119
+  },
+  "wall_thickness_new_lower": {
+    "samples": 6000,
+    "min": 0.015423005734076511,
+    "p05": 0.8510800975824245,
+    "median": 1.1446859870356705
+  },
+  "wall_thickness_new_lower_around_mount": {
+    "samples": 2767,
+    "min": 0.03939870265484015,
+    "p05": 0.9997397359898218,
+    "median": 1.199000047683716
+  },
+  "section_plane": {
+    "origin": [
+      70.316,
+      -46.555,
+      2.0
+    ],
+    "normal": [
+      0.966,
+      0.2586,
+      0.0
+    ]
+  },
+  "frame_world": [
+    [
+      0.96599,
+      -0.25856,
+      0.0,
+      70.6
+    ],
+    [
+      0.25856,
+      0.96599,
+      0.0,
+      -47.61745
+    ],
+    [
+      0.0,
+      -0.0,
+      1.0,
+      2.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}
