@@ -4,7 +4,7 @@ This is a regression harness for the laptop perception path. It draws a few synt
 
 It is not street validation. It does not justify a claim about road crossing, mobility, or how the prototype behaves around real people.
 
-Recorded-video evaluation is a separate command, `python -m aiglasses.eval.recorded`. It scores a private local clip only when a gitignored labels file attests consent and redaction, and it skips when that file is absent. This synthetic command does not read those clips. Do not commit street recordings, bystander video, or other personal data to make either harness look more real. Consent and redaction checklists (中文核对清单在文首) are in [RECORDED_EVAL.md](RECORDED_EVAL.md). No consented field collection has been run in this repository.
+Recorded-video evaluation is a separate command, `python -m aiglasses.eval.recorded`. It scores a private local clip only when a gitignored labels file attests consent and redaction, and it skips when that file is absent. This synthetic command does not read those clips. Do not commit street recordings, bystander video, or other personal data to make either harness look more real. Consent and redaction checklists are in [RECORDED_EVAL.md](RECORDED_EVAL.md). No consented field collection has been run in this repository.
 
 ## Command
 
@@ -92,7 +92,7 @@ That number moves with the host, the OpenCV build, and cache warmth. It is not a
 
 ### Message frequency
 
-`actionable_messages` is how many results had `actionable=true`. `suppressed_repeats` is how many results used the engine sentence for a repeated prompt (`相同提示已抑制`). `other_non_actionable` is everything else. The three add up to the frame count.
+`actionable_messages` is how many results had `actionable=true`. `suppressed_repeats` is how many results used the engine sentence for a repeated prompt (`repeated prompt suppressed`). `other_non_actionable` is everything else. The three add up to the frame count.
 
 The clock is the frame's `t_seconds` inside that clip. The red-repeat clip is three red lamps at 0.0 s, 1.0 s, and 3.0 s: one prompt, one suppression, one prompt again. Speech de-duplication in `iter_guidance` is a second layer and is not scored, because this command does not enable TTS.
 

@@ -1,62 +1,63 @@
-# AI Glasses 组装步骤卡 | Assembly Card
+# Assembly Card
 
-> 面向零基础制作者。预计组装时间：60–90 分钟（不含 3D 打印）。
-> 全程对照《物料清单》点数，**每完成一步打 ✓ 再往下走**。
+> For first-time makers with no prior experience. Estimated assembly time: 60–90 minutes (not counting 3D printing).
+> Check the parts against the bill of materials as you go, and tick off each step (✓) before moving on.
 
-## Step 0 — 安全须知（先读 1 分钟）
+## Step 0 — Safety first (read this first, 1 minute)
 
-- 电池**最后**接线，极性接反会烧板子。
-- 烙铁、美工刀注意烫伤划伤；未成年人请在成年人陪同下操作。
-- 这是研究原型，不是医疗器械，组装≠可以独立出行使用。
+- Connect the battery **last**. Reversed polarity will fry the board.
+- Mind burns and cuts from the soldering iron and the craft knife; minors should work with an adult present.
+- This is a research prototype, not a medical device. Having assembled it does not make it safe to travel with independently.
 
-## Step 1 — 点料（10 分钟）
+## Step 1 — Check the parts (10 minutes)
 
-- 把 BOM 表 A、B 两类物料全部摆出来，一样样打 ✓。
-- 工具：螺丝刀、镊子、万用表放在手边。
-- ⚠ 常见错误：跳过点料，装到一半发现缺件。
+- Lay out all the parts from sections A and B of the BOM and tick each one off.
+- Tools to have at hand: screwdriver, tweezers, multimeter.
+- ⚠ Common mistake: skipping the parts check and finding a part missing halfway through.
 
-## Step 2 — 准备外壳（10 分钟）
+## Step 2 — Prepare the enclosure (10 minutes)
 
-- 取下壳 `housing_lower` 与上盖 `housing_upper`，清除支撑与毛刺。
-- ✓ 检查点：卡扣无断裂、摄像头开口无遮挡、内表面平整。
-- ⚠ 常见错误：毛刺没清干净导致合不上，硬掰会断卡扣。
+- Take the lower housing `housing_lower` and the upper cover `housing_upper`, and remove supports and burrs.
+- ✓ Checkpoints: clips intact, camera opening unobstructed, inner surfaces smooth.
+- ⚠ Common mistake: burrs left behind keep the case from closing, and forcing it snaps the clips.
 
-## Step 3 — 固定摄像头模组（10 分钟）
+## Step 3 — Mount the camera module (10 minutes)
 
-- 将摄像头模组对准正面摄像头开口，从内侧固定。
-- ✓ 检查点：镜头居中、无遮挡、排线朝向主控板一侧。
-- ⚠ 常见错误：镜头歪斜 → 后续所有识别都偏。
+- Align the camera module with the front camera opening and fix it in place from the inside.
+- ✓ Checkpoints: lens centered, unobstructed, ribbon cable facing the main board side.
+- ⚠ Common mistake: a tilted lens — every detection after that is off-axis.
 
-## Step 4 — 安装主控板与电池（15 分钟）
+## Step 4 — Install the main board and battery (15 minutes)
 
-- 先固定主控板，再放电池（**此时不接线**）。
-- ✓ 检查点：用万用表确认电池电压正常；确认电池极性标识。
-- ⚠ 常见错误：先接线后固定 → 短路风险。
+- Fix the main board first, then place the battery (**do not connect it yet**).
+- ✓ Checkpoints: confirm the battery voltage with the multimeter; confirm the polarity markings.
+- ⚠ Common mistake: wiring before fixing — short-circuit risk.
 
-## Step 5 — 接线（15 分钟）
+## Step 5 — Wiring (15 minutes)
 
-- 按接线图一根一根接：摄像头排线 → 音频输出 → 电池**最后**接。
-- ✓ 检查点：每接一根，轻轻拉一下确认不松动。
-- ⚠ 常见错误：排线插反、插不到底。
+- Connect the cables one at a time, following the wiring diagram: camera ribbon cable → audio output → battery **last**.
+- ✓ Checkpoint: after each connection, give it a gentle tug to confirm it is seated.
+- ⚠ Common mistakes: ribbon cable inserted backwards, or not pushed fully in.
 
-## Step 6 — 上电自检（10 分钟，先不佩戴）
+## Step 6 — Power-on self-test (10 minutes, before wearing)
 
-1. 通电，听开机提示 / 看指示灯。
-2. 用手在镜头前晃动，确认有障碍物播报。
-3. 遮挡镜头模拟低置信度，确认设备只说"我不确定"、**不给方向指令**（见《低置信度行为准则》）。
-- ✓ 检查点：三条自检全部通过再往下走；任一条不通过 → 去看《常见故障一页纸》。
+1. Power on, and listen for the startup prompt / look for the indicator light.
+2. Wave a hand in front of the lens and confirm that an obstacle is announced.
+3. Cover the lens to simulate low confidence, and confirm the device only says it is not sure and **gives no directional instruction** (see the Low-Confidence Behavior Code).
 
-## Step 7 — 合盖理线（5 分钟）
+- ✓ Checkpoint: all three self-tests pass before you continue; if any one fails, see the one-page troubleshooting sheet.
 
-- 理顺线缆，盖上上盖，确认无压线。
-- ✓ 检查点：接缝均匀，按压无异响。
+## Step 7 — Close the case and tidy the cables (5 minutes)
 
-## Step 8 — 佩戴调整（5 分钟）
+- Arrange the cables neatly, fit the upper cover, and confirm no cable is pinched.
+- ✓ Checkpoints: seams even, no odd sounds when pressed.
 
-- 调整鼻托与松紧，确保不压迫鼻梁、不遮挡余光视线。
-- ✓ 检查点：连续佩戴 10 分钟无明显不适。
+## Step 8 — Fitting (5 minutes)
 
-## Step 9 — 功能走查（10 分钟）
+- Adjust the nose pads and the tightness so the frame does not press on the bridge of the nose and does not block peripheral vision.
+- ✓ Checkpoint: no obvious discomfort after wearing it continuously for 10 minutes.
 
-逐条触发并记录：红灯提示 / 绿灯观察（不可执行，不给通行许可） / 信号灯未知 / 近距离障碍物 / 低置信度不确定 / 无效距离。
-全部行为应符合《低置信度行为准则》，不符则停用并反馈。
+## Step 9 — Functional walkthrough (10 minutes)
+
+Trigger each of the following in turn and record the result: red-light prompt / green-light observation (not actionable — never a go-ahead to cross) / traffic light unknown / near obstacle / low-confidence "not sure" / invalid distance.
+All behavior should match the Low-Confidence Behavior Code. If anything does not, stop using the device and report it.

@@ -1,16 +1,16 @@
-# 常见故障一页纸 | Troubleshooting (One Pager)
+# Troubleshooting (One Pager)
 
-> 先看这里，80% 的问题 5 分钟内能定位。修不好 → 去仓库提 issue，附上现象 + 已试过的步骤。
+> Look here first — 80% of problems can be located within 5 minutes. If you cannot fix it → open an issue in the repository, with the symptom + the steps you already tried.
 
-| 现象 Symptom | 可能原因 Likely cause | 排查步骤 Steps |
+| Symptom | Likely cause | Steps |
 |---|---|---|
-| 通电完全没反应 | 电池没电 / 极性接反 / 接触不良 | 1. 万用表测电池电压 2. 检查极性 3. 重新插拔接头 |
-| 摄像头无画面 | 排线松动或插反 / 模组损坏 / 软件未识别到设备 | 1. 断电重插排线（注意方向） 2. 换 USB 口 / 线 3. 看软件日志有无设备枚举 |
-| 有画面但无播报 | 音频输出没接好 / 音量为零 / 置信度阈值过高 | 1. 检查扬声器接线 2. 确认音量 3. 检查阈值是否为默认 0.70 |
-| 播报不停 / 频繁误报 | 阈值过低 / 3 秒消息抑制未生效 / 环境光线剧烈变化 | 1. 恢复默认阈值 0.70 2. 确认软件版本包含消息抑制 3. 换稳定光线环境复测 |
-| **低置信度时仍给方向指令** | **软件版本过旧，不含 Safety Note 行为** | **立即停用，升级到包含《低置信度行为准则》的版本后再用** |
-| 佩戴压鼻梁 / 不适 | 鼻托未调整 / 尺寸不合 | 1. 调整鼻托角度 2. 检查上盖是否压迫 |
-| 上下壳合不上 | 打印收缩 / 毛刺未清 / 方向装反 | 1. 清毛刺 2. 检查打印尺寸 3. 不要硬掰 |
-| 续航明显偏短 | 电池老化 / 后台进程耗电 | 1. 充满后计时实测 2. 关闭不需要的进程 |
+| No response at all on power-up | Battery empty / polarity reversed / poor contact | 1. Measure the battery voltage with a multimeter 2. Check the polarity 3. Re-seat the connectors |
+| No camera image | Ribbon cable loose or reversed / module damaged / device not recognized by the software | 1. Power off and re-seat the ribbon cable (mind the orientation) 2. Try another USB port / cable 3. Check the software log for device enumeration |
+| Image but no announcements | Audio output not connected / volume at zero / confidence threshold too high | 1. Check the speaker wiring 2. Confirm the volume 3. Check that the threshold is the default 0.70 |
+| Announcements will not stop / frequent false alarms | Threshold too low / 3-second message suppression not in effect / drastic changes in ambient light | 1. Restore the default threshold 0.70 2. Confirm the software version includes message suppression 3. Retest in stable lighting |
+| **Still gives directional instructions at low confidence** | **Software version too old; does not include the Safety Note behavior** | **Stop using it immediately, and upgrade to a version that includes the Low-Confidence Behavior Code before using it again** |
+| Presses on the bridge of the nose / uncomfortable | Nose pads not adjusted / size mismatch | 1. Adjust the nose-pad angle 2. Check whether the upper cover is pressing |
+| Upper and lower shells will not close | Print shrinkage / burrs not removed / fitted backwards | 1. Remove the burrs 2. Check the printed dimensions 3. Do not force it |
+| Battery life clearly too short | Battery aging / background processes draining power | 1. Fully charge it, then time it in real use 2. Close unneeded processes |
 
-**修好后请做**：在回访记录里记一笔"什么故障、怎么修好的"——这是"可维护性"证据，申请材料里能用。
+**After you fix it**: add a note to the follow-up record — "what failed, and how it was fixed". That is maintainability evidence, and it can be used in application materials.

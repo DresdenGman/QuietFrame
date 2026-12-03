@@ -32,7 +32,7 @@ python -m aiglasses.live --source path/to/frame.jpg
 
 `--synthetic` runs four built-in pictures (a clear red lamp, a clear green lamp, a yellow disc, and a tiny red speck). It does not open a webcam and does not download weights. A webcam index such as `0` needs a connected camera. `--stride` skips frames so a live camera is not assessed at full frame rate. `--max-frames` stops a long video early. Press Ctrl-C to stop a camera.
 
-On the dashboard, **使用摄像头拍一帧** grabs one frame in the browser, or **选择图片** sends a still. The picture is posted to `POST /api/vision/frame` and discarded after decoding. The event history stores the same metadata as the classic demo: no pixels.
+On the dashboard, the **capture-frame button** grabs one frame in the browser, or **choose image** sends a still. The picture is posted to `POST /api/vision/frame` and discarded after decoding. The event history stores the same metadata as the classic demo: no pixels.
 
 Keep the default bind address `127.0.0.1`. The frame endpoint is unauthenticated, like the existing observation endpoint.
 
@@ -72,7 +72,7 @@ python -m aiglasses.live --synthetic --tts pyttsx3
 - `pyttsx3` keeps synthesis local. On Linux it needs an operating-system voice such as espeak.
 - The dashboard checkbox uses the browser's own speech API. It is off until the user turns it on, and it does not upload audio.
 
-Repeated identical sentences and the engine's "相同提示已抑制" status are not spoken. Uncertainty is spoken, because "I don't know" is the message. It is not turned into a direction.
+Repeated identical sentences and the engine's "repeated prompt suppressed" status are not spoken. Uncertainty is spoken, because "I don't know" is the message. It is not turned into a direction.
 
 ## Reproducible replay
 
@@ -89,7 +89,7 @@ python -m aiglasses.replay demo/safety-regression.jsonl
 
 ## Recorded-video eval
 
-`python -m aiglasses.eval.recorded` is the local clip command. It uses the same counters on a video or a still sequence, and only after a gitignored labels file attests consent and redaction. With no `data/private_eval/labels.json` it skips and exits 0. It never opens a webcam and it does not download weights. Checklists, the schema, and the flags are in [RECORDED_EVAL.md](RECORDED_EVAL.md). 中文核对清单在该文开头。 A skipped or successful exit is not a street result.
+`python -m aiglasses.eval.recorded` is the local clip command. It uses the same counters on a video or a still sequence, and only after a gitignored labels file attests consent and redaction. With no `data/private_eval/labels.json` it skips and exits 0. It never opens a webcam and it does not download weights. The consent and redaction checklists, the schema, and the flags are in [RECORDED_EVAL.md](RECORDED_EVAL.md). A skipped or successful exit is not a street result.
 
 ## Tests
 

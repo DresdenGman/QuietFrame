@@ -1,7 +1,5 @@
 # Reference build — priced bill of materials
 
-> 2026-11-05 首次为物料清单定出具体型号并逐项核价。下方为一个今天能买齐的**参考配置**：它验证"美国单台纯硬件低于 35 美元"这一口径在真实供应商价格下是否成立。它**不是**已发放 20 台早期原型所用零件的追溯记录——那批零件的型号未曾记录。外壳内部尺寸未对这批零件实测配合，本表是计价参考、不是装配验证。
->
 > *First priced configuration for the bill of materials (2026-11-05). This is a buyable-today **reference build** that tests the "under US$35 per unit in the US" statement against live supplier prices. It is not a retroactive record of the parts used in the 20 earlier units — those part numbers were never recorded. Fit inside the v0.4 enclosure is unverified; this is a costing reference, not an assembly validation.*
 
 All prices: USD, single-unit list prices on the cited suppliers' pages on **2026-11-05**, in stock on that date. Shipping and tax excluded (see caveats).

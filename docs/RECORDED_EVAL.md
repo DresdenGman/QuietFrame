@@ -1,55 +1,43 @@
 # Recorded-video perception evaluation
 
-中文核对清单在下面两节，英文操作说明在其后。这不是法律意见，也不能代替一次面对面的知情同意。
+The consent and redaction checklists are in the next two sections; the operating instructions follow them. This is not legal advice, and it is not a substitute for an in-person informed-consent conversation.
 
 This command scores a **short local clip** the operator already has. It is ready to run. It is not a finished field study: this repository does not contain consented recordings, and a run here is not street validation or a mobility measurement.
 
 `python -m aiglasses.eval` stays on generated drawings. `python -m aiglasses.eval.recorded` is the recorded-video command. They do not share a labels file. The synthetic pack must not point at a video.
 
-## 知情同意核对清单 | Informed consent
+## Informed-consent checklist
 
-在录制前，用对方听得懂的语言把下面几条讲清楚，并把同一段文字给对方一份（纸面或对方自己的设备）。标注文件里只记「已经做到」，不要写姓名、电话、住址或可识别的地点。
+Before recording, explain the points below to the person in language they understand, and offer them the same text as a copy (on paper or on their own device). The labels file records only that this was done — never a name, phone number, address, or an identifiable place.
 
-Before recording, say the following in language the person understands, and offer them a copy (paper or their own device). The labels file records that this happened. It must not contain a name, phone number, address, or an identifiable place.
-
-| 核对 Check | 要讲清楚的内容 What to say | 标注字段 Labels field |
+| Check | What to say | Labels field |
 |---|---|---|
-| 目的 Purpose | 短片只在这台电脑上检查原型的识别和提示。不公开、不上传、不用于训练一个对外发布的模型，也不能当成上路表现的证明。 The clip is used only on this computer to check the prototype's recognition and prompts. It is not published, not uploaded, not used to train a released model, and not evidence of street performance. | `consent.purpose`（写明用途，不要写人名）and `consent.informed: true` |
-| 风险 Risks | 提示可能是错的。这次检查不能说明过马路或独自出行是安全的。若留下人脸、声音或地点，就可能被认出来。 Prompts can be wrong. This check does not show that crossing a street or traveling alone is safe. A face, a voice, or a place left in the clip can identify someone. | `consent.risks_explained: true` |
-| 保存多久 Retention | 原始文件只留在操作者的电脑上，默认放在 `data/private_eval/`。不进入 git。评测结束，或对方要求删除时，连同标注一起删除。 Raw files stay on the operator's computer, by default under `data/private_eval/`. They are not committed. Delete the clip and the labels when the eval is done, or when the person asks. | `consent.retention` and `consent.local_only: true` |
-| 谁能看 Access | 只有在这台电脑上运行这条命令的人。不发给 CI，不放进 issue，不上传网盘或聊天软件。 Only the person who runs the command on this machine. Not CI, not an issue, not a shared drive or a chat app. | `consent.access` |
-| 如何撤回 Withdrawal | 对方可以随时要求停止使用并删除本地文件，不需要给出理由。把删除的做法写进标注，但不要把联系方式写进文件。 The person can ask to stop and to delete the local files at any time, without giving a reason. Describe the deletion step in the labels. Do not write contact details into the file. | `consent.withdrawal` |
-| 文本副本 Copy | 把上面几条的文字给对方一份。如果画面里没有人（例如程序生成的灯），在 `purpose` 里写明「没有参与者」，并把本项设为 true：没有人被蒙在鼓里。 Offer a copy of this text. If the frames contain no person (for example a generated lamp), say "no participant" in `purpose` and set this true because nobody was left uninformed. | `consent.participant_copy_offered: true` |
-
-任一栏做不到，就不要把对应字段写成 true，命令会拒绝打分。
+| Purpose | The clip is used only on this computer to check the prototype's recognition and prompts. It is not published, not uploaded, not used to train a released model, and not evidence of street performance. | `consent.purpose` (state the purpose; do not write anyone's name) and `consent.informed: true` |
+| Risks | Prompts can be wrong. This check does not show that crossing a street or traveling alone is safe. A face, a voice, or a place left in the clip can identify someone. | `consent.risks_explained: true` |
+| Retention | Raw files stay on the operator's computer, by default under `data/private_eval/`. They are not committed. Delete the clip and the labels when the eval is done, or when the person asks. | `consent.retention` and `consent.local_only: true` |
+| Access | Only the person who runs the command on this machine. Not CI, not an issue, not a shared drive or a chat app. | `consent.access` |
+| Withdrawal | The person can ask to stop and to delete the local files at any time, without giving a reason. Describe the deletion step in the labels. Do not write contact details into the file. | `consent.withdrawal` |
+| Copy | Offer a copy of this text. If the frames contain no person (for example a generated lamp), say "no participant" in `purpose` and set this true because nobody was left uninformed. | `consent.participant_copy_offered: true` |
 
 If any row is not actually true, leave that field false. The command will refuse to score.
 
-## 脱敏核对清单 | Redaction
-
-先处理画面和声音，再填写标注。本命令**不会**检测人脸、车牌、屏幕或地点，也**不会**替你去掉音轨。它只记录操作者的自述。自述为「不清楚」或「仍在画面里」时，不能打分。
+## Redaction checklist
 
 Redact the picture and the sound first, then fill in the labels. This command does **not** detect faces, plates, screens, or places, and it does **not** strip audio. It records the operator's attestation. "Unknown" or "still visible" is not a passing value.
 
-| 项目 Item | 合格的两种写法 Accepted values | 字段 Field |
+| Item | Accepted values | Field |
 |---|---|---|
-| 人脸或可识别的身体 Faces or identifiable bodies | 没有 `absent`，或已经遮挡 `redacted` | `redaction.faces` |
-| 车牌 License plates | 没有，或已经遮挡 | `redaction.license_plates` |
-| 屏幕上的文字、照片、聊天记录 Screens (text, photos, chats) | 没有，或已经遮挡 | `redaction.screens` |
-| 能认出的地点（门牌、独特店招、自家门口） Identifiable locations | 没有，或已经裁掉 / 遮挡 | `redaction.identifiable_locations` |
-| 声音 Audio, if the recording has any | 没有音轨 `absent`，或已经去掉 / 静音 `redacted`。命令只读画面。 No audio track, or the track was removed or silenced. The command reads frames only. | `redaction.audio` |
-| 以上都已核对 All of the above are done | `true` | `redaction.confirmed` |
-
-`redacted` 的意思是：看或听这段用于打分的文件时，该项已经不在里面。把原片留在旁边、只在标注里写 redacted，不算完成。
+| Faces or identifiable bodies | None `absent`, or already obscured `redacted` | `redaction.faces` |
+| License plates | None, or already obscured | `redaction.license_plates` |
+| Screens (text, photos, chats) | None, or already obscured | `redaction.screens` |
+| Identifiable locations (house numbers, distinctive shop signs, the person's own doorway) | None, or already cropped out / obscured | `redaction.identifiable_locations` |
+| Audio, if the recording has any | No audio track `absent`, or the track was removed or silenced `redacted`. The command reads frames only. | `redaction.audio` |
+| All of the above are done | `true` | `redaction.confirmed` |
 
 `redacted` means the file you are about to score no longer contains that item. Leaving the raw clip beside it and only writing the word in the labels does not count.
 
-## 什么必须留在本地 | What stays local
+## What stays local
 
-- 原始短片、静帧和填好的标注都放在仓库外，或放在 `data/private_eval/`。该目录除了说明文件以外都被 git 忽略。
-- 不要把录像、人脸、地点或参与者信息提交到 git，也不要为了让评测「看起来更真实」而提交。
-- CI 运行 `python -m aiglasses.eval.recorded`。仓库里没有私人标注时，命令打印 `status=skipped` 并以 0 退出。CI 不需要真实视频，也不会下载 YOLOX 权重。
-- 报告写到 `demo_output/`（已忽略）时，只含计数、时间、标注自述的枚举值，以及样本上的 `confidence_note` 和片段说明。报告不含像素。同意书里的自由文本（目的、保存、访问、撤回）不会抄进报告，避免一份被贴出去的报告带上人名。所以这些自由文本本身也不要写人名。
 - Raw clips, stills, and completed labels stay outside the repository or under `data/private_eval/`. Git ignores that directory except this note's companions (`README.md` and `.gitkeep`).
 - Do not commit recordings, faces, locations, or participant data, including to make the eval look more real.
 - CI runs `python -m aiglasses.eval.recorded`. With no private labels file it prints `status=skipped` and exits 0. CI does not need a real video and does not download YOLOX weights.

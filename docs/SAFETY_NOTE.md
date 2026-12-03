@@ -1,53 +1,57 @@
-# 低置信度行为准则 | Low-Confidence Behavior Code
+# Low-Confidence Behavior Code
 
 **QuietFrame — Safety Note v0.1**
-日期 Date: 2026-09-25 ｜ 状态：草稿，欢迎社区反馈后修订
+Date: 2026-09-25 | Status: Draft — revisions welcome after community feedback
 
-## 一句话原则
+## The one-line principle
 
-**当眼镜不确定时，它必须承认"我不知道"，绝不编造指令。**
-*When uncertain, the glasses must say "I don't know" — never invent instructions.*
+**When the glasses are unsure, they must admit "I don't know" — never invent instructions.**
 
-## 五条准则
+## The five rules
 
-### 准则 1：低置信度 = 只报不确定，不给行动指令
-- 任何观察的置信度低于 **0.70**（默认值）时，设备只输出不确定性提示，并明确标记为**不可执行（non-actionable）**。
-- 禁止行为：不得输出"向左走 / 向右走 / 往前走"等方向性指令。
+### Rule 1: Low confidence = report uncertainty only, no action instructions
 
-### 准则 2：信号灯状态未知 = 不做"可以走"的暗示
-- 红灯 → "红灯，请等待"，并提醒注意周围车辆。
-- 绿灯 → 仅报告观察，标记为不可执行；明确说无法判断是否可以通行，不给通行许可。重复信息同样受抑制。
-- 未知 → 只说"信号灯状态未知"，绝不暗示可以通过。
+- When the confidence of any observation is below **0.70** (the default), the device outputs only an uncertainty notice, explicitly marked **non-actionable**.
+- Prohibited: outputting directional instructions such as "turn left / turn right / go forward".
 
-### 准则 3：距离 / 障碍物不确定 = 只提醒注意，不指挥避让
-- 距离 ≤ **1.5 米**（默认阈值）且置信度足够 → 发出近距离障碍物警告。
-- 距离未知或置信度不足 → 只说"请注意周围环境"，不指挥具体避让动作。
-- 负数或非有限距离 → 不可执行的无效距离提示；回放输入也遵守这个边界。
+### Rule 2: Traffic-light state unknown = no hint that it is OK to go
 
-### 准则 4：不轰炸用户
-- 同一类别消息在 **3 秒内**重复出现 → 自动抑制，避免信息过载导致误判。
+- Red light → "Red light, please wait", plus a reminder to watch for surrounding vehicles.
+- Green light → report the observation only, marked non-actionable; state clearly that the device cannot judge whether it is safe to cross, and give no crossing permission. Repeated information is likewise suppressed.
+- Unknown → say only "traffic light state unknown"; never hint that crossing is possible.
 
-### 准则 5：设备永远是"辅助"，不是"决策者"
-- 不替代盲杖、导盲犬、定向行走训练和个人判断。
-- 不做过马路决策；遵守交通规则永远优先于设备提示。
+### Rule 3: Distance / obstacle uncertain = caution only, no avoidance commands
 
-## 设备绝不做的事
+- Distance ≤ **1.5 metres** (default threshold) with sufficient confidence → a near-obstacle warning.
+- Distance unknown or confidence insufficient → say only "please be aware of your surroundings", with no specific avoidance maneuver.
+- Negative or non-finite distance → a non-actionable invalid-distance notice; replay inputs observe the same boundary.
 
-- 不承诺安全，不保证独立出行能力。
-- 不录制、不保存视频、音频、位置信息。演示版仅在内存中保留最近 100 条引导事件的元数据（时间、类型、置信度），重启即清空。
-- 不在未经验证的场景下更新引导规则；规则变更必须先通过可复现的 JSONL 回放测试。
+### Rule 4: Do not bombard the user
 
-## 与项目主线的关系
+- The same category of message repeated within **3 seconds** → automatically suppressed, to avoid information overload leading to misjudgment.
 
-这是"让不确定性可见"在助盲硬件上的直接体现：
-GERT 让电网模型的不确定性可见，EPSILON 让回测假设可见，
-AI Glasses 让设备自身的"不知道"可见。
+### Rule 5: The device is always an "aid", never the "decision-maker"
 
-## 诚实声明
+- It does not replace a white cane, a guide dog, orientation-and-mobility training, or personal judgment.
+- It makes no crossing decisions; obeying traffic rules always takes priority over device prompts.
 
-可复现规则回放：`python -m aiglasses.replay demo/safety-regression.jsonl`。
-这些是人工构造的结构化观察，验证规则行为，不测量摄像头识别、交通安全或用户效果。
+## What the device never does
 
-本设备为研究原型。
-以上准则描述的是软件当前已实现的行为（见仓库 `aiglasses/` 与 `docs/ARCHITECTURE.md`），
-不是对未来硬件版本的安全承诺。任何真实出行场景使用前，必须经过受控环境测试。
+- It does not promise safety, and it does not guarantee independent travel.
+- It does not record or save video, audio, or location information. The demo keeps only the metadata of the most recent 100 guidance events in memory (time, type, confidence), and clears it on restart.
+- It does not update its guidance rules in unverified scenarios; a rule change must first pass a reproducible JSONL replay test.
+
+## How this relates to the project's main line
+
+This is "making uncertainty visible" applied directly to blindness-assistance hardware:
+GERT makes the uncertainty of grid models visible, EPSILON makes backtest assumptions visible,
+and the AI Glasses make the device's own "I don't know" visible.
+
+## Honesty statement
+
+Reproducible rule replay: `python -m aiglasses.replay demo/safety-regression.jsonl`.
+These are hand-constructed structured observations that verify rule behavior; they do not measure camera recognition, traffic safety, or user outcomes.
+
+This device is a research prototype.
+The rules above describe behavior the software currently implements (see the repository's `aiglasses/` and `docs/ARCHITECTURE.md`),
+not a safety promise for future hardware versions. Before any use in a real travel setting, it must be tested in a controlled environment.

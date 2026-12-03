@@ -1,15 +1,15 @@
-# AI Glasses OER 提交包（Submission Package）
+# AI Glasses OER Submission Package
 
-> MERLOT / OER Commons 通用。OER 账号激活后即可提交，主对话负责提交。
-> 提交前核对：链接有效（2026-09-25 验证 200）、许可标注与仓库一致。
+> For both MERLOT and OER Commons. Ready to submit once the OER account is activated; the main conversation handles the submission.
+> Pre-submission checks: links live (verified 200 on 2026-09-25), license wording consistent with the repository.
 
-## 标题 Title
+## Title
 Low-cost AI navigation glasses — bilingual build guide for assistive makers
 
-## 一句话描述 One-liner
+## One-liner
 A bilingual (Chinese/English) open maker guide for building a sub-US$30 assistive navigation prototype — with an honest bill of materials, a beginner assembly card, troubleshooting sheet, and a Low-Confidence Behavior Code that requires the device to say "I don't know" instead of inventing instructions.
 
-## 详细介绍 Description
+## Description
 This build guide documents a low-cost, open-source AI navigation glasses prototype (hardware cost under US$30) designed to be reproducible by community makers. It includes:
 
 - A bilingual bill of materials with honest cost scoping (measured vs. estimated figures clearly labeled; no supplier quotes invented);
@@ -19,34 +19,34 @@ This build guide documents a low-cost, open-source AI navigation glasses prototy
 
 Honest context: this is a pilot community project, not an evaluated program. The author made contact with 4 residential communities in China (reaching nearly 60 visually impaired or low-vision residents through neighborhood committees) and ran hands-on build workshops in 3 of them; a structured follow-up is in progress. The device is a research prototype and not a replacement for a white cane, guide dog, or orientation-and-mobility training. It serves a specific population, not a general audience, and the guide does not overclaim safety or efficacy.
 
-## 链接 URL
+## URL
 https://github.com/DresdenGman/QuietFrame/blob/main/docs/BOM_BILINGUAL.md
-（同目录配套文件：ASSEMBLY_CARD.md 组装步骤卡、TROUBLESHOOTING.md 故障一页纸、SAFETY_NOTE.md 低置信度行为准则）
+(Companion files in the same directory: ASSEMBLY_CARD.md assembly card, TROUBLESHOOTING.md troubleshooting one-pager, SAFETY_NOTE.md Low-Confidence Behavior Code)
 
-## 学科分类 Subject
+## Subject
 - MERLOT: Engineering → Assistive Technology / Engineering Technology
 - OER Commons: Engineering; Education (maker/STEM education)
 
-## 受众 Audience
+## Audience
 Maker communities, educators, students, community volunteers; assistive-technology learners. Not a medical audience; not a certified medical device.
 
-## 语言 Language
+## Language
 Chinese and English (bill of materials fully bilingual; companion guides in Chinese with English headings and summaries)
 
-## 关键词 Keywords
+## Keywords
 assistive technology, low-cost hardware, open source hardware, bilingual build guide, maker education, visual impairment, AI glasses, uncertainty communication, safety
 
-## 作者 Author
+## Author
 Dresden Goehner
 
-## 许可 License
+## License
 Openly available via GitHub (repository: MIT License). Build guide text free for educational reuse with attribution.
 
-## 提交人操作清单
-- [ ] 登录 OER 账号（用户本人身份，账号已激活）
-- [ ] 新建提交 → 粘贴以上字段
-- [ ] 主链接填 BOM_BILINGUAL.md（2026-09-25 验证 200）
-- [ ] 学科分类按各站下拉菜单选择最接近项（Engineering / Assistive Technology / Education）
-- [ ] 受众选 Higher Education / Community；语言标注 Chinese, English
-- [ ] 描述中"pilot community project、服务特定人群"两句不许删改弱化
-- [ ] 提交后记录公开链接，回填到本专线 outbox/ 进展记录
+## Submitter's checklist
+- [ ] Sign in to the OER account (the user's own identity; account activated)
+- [ ] Create a new submission → paste the fields above
+- [ ] Main link: BOM_BILINGUAL.md (verified 200 on 2026-09-25)
+- [ ] Subject: pick the closest item in each site's dropdown (Engineering / Assistive Technology / Education)
+- [ ] Audience: Higher Education / Community; language listed as Chinese, English
+- [ ] The two points in the description — "pilot community project" and serving a specific population — must not be deleted or weakened
+- [ ] After submitting, record the public link and backfill it into this line's outbox / progress log

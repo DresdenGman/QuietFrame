@@ -35,62 +35,69 @@ How the cases were selected:
 
 ## The cases
 
-### 1. 降压药换了盒子（读药）
-- 场次：老年活动中心场｜帮助度 4/5｜现状：使用比以前少｜家人或志愿者代填
-- 场景选项：看标识、文字或周围环境信息；在家里测试
-- 原话："闺女把降压药换了个盒子，我摸着拿不准，戴上眼镜它给念出来了，这下省得我天天戴老花镜凑在灯底下瞅。"
-  （EN: "My daughter had moved my blood-pressure pills into a different box and I couldn't be sure by touch. I put on the glasses and it read it out for me — saved me from squinting under a lamp with reading glasses every day."）
-- 同一份里的摩擦："镜腿那块儿发热，戴久了捂得慌。按键也是，摸半天不知道按着哪儿了。"
-- 证据点：读药是刚需场景；起作用的是"念出来"，不是识别本身——省去的是每天重复的求助动作。
+### 1. The blood-pressure pills moved to a different box (reading labels)
 
-### 2. 药签和公交站牌（读字）
+- Session: Senior activity centre session | Helpfulness 4/5 | Status: using it less than before | Entered by a family member or volunteer
+- Situations selected: Reading signs, text, or information about surroundings; testing at home
+- Quote: "闺女把降压药换了个盒子，我摸着拿不准，戴上眼镜它给念出来了，这下省得我天天戴老花镜凑在灯底下瞅。"
+  (EN: "My daughter had moved my blood-pressure pills into a different box and I couldn't be sure by touch. I put on the glasses and it read it out for me — saved me from squinting under a lamp with reading glasses every day.")
+- Friction from the same response: "镜腿那块儿发热，戴久了捂得慌。按键也是，摸半天不知道按着哪儿了。"
+- What it shows: Reading medicine is a basic-need situation. What did the work was the reading aloud, not the recognition itself — what it removed was a repeated daily act of asking for help.
+
+### 2. Medicine labels and bus stop signs (reading text)
+
 - Session: Community Center Session A｜Helpfulness 5/5｜Still using｜Self-completed
-- 原话："Reading medicine labels and bus stop signs for me."
-- 同一份里的摩擦："The battery drains in less than an hour of continuous use."
-- 证据点：本人填写、仍在使用、满分——但同一人给出的续航数字（连续使用不到一小时）是全表最差之一。个案的说服力来自两句同行。
+- Quote: "Reading medicine labels and bus stop signs for me."
+- Friction from the same response: "The battery drains in less than an hour of continuous use."
+- What it shows: Self-completed, still using, full marks — but the battery figure the same person gave (under an hour of continuous use) is among the worst in the whole table. The case persuades because the two sentences sit side by side.
 
-### 3. 楼道里的纸箱（避障，且被触摸验证）
-- 场次：街道残联体验场（借机试用）｜帮助度 5/5｜现状：仍在使用｜家人或志愿者代填
-- 场景选项：看标识；熟悉的室内空间移动；室内找物品；家里测试
-- 原话："在楼道里走路能提前报前面堆着的纸箱，摸着确实在那，免得踢到绊脚。"
-  （EN: "Walking in the corridor it warned me about the stacked cardboard boxes ahead in good time. I reached out and they really were there — saved me tripping over them."）
-- 同一份里的摩擦："不经用，下楼买个菜的功夫就快没电了。"
-- 证据点："摸着确实在那"是使用者自己做的验证——提示与现实对上，信任就是这么建立的；这也是感知评测里"宁可不报、不可乱报"口径的用户侧版本。
+### 3. The cardboard boxes in the corridor (obstacle warning, verified by touch)
 
-### 4. 台阶和咖啡杯（先于手杖）
+- Session: Street disability-federation trial session (borrowed a unit to try) | Helpfulness 5/5 | Status: still using | Entered by a family member or volunteer
+- Situations selected: Reading signs; moving around a familiar indoor space; finding objects indoors; testing at home
+- Quote: "在楼道里走路能提前报前面堆着的纸箱，摸着确实在那，免得踢到绊脚。"
+  (EN: "Walking in the corridor it warned me about the stacked cardboard boxes ahead in good time. I reached out and they really were there — saved me tripping over them.")
+- Friction from the same response: "不经用，下楼买个菜的功夫就快没电了。"
+- What it shows: "I felt them, and they were there" is verification the user did themselves — the prompt matched reality, and that is how trust gets built. It is also the user-side version of the perception eval's rule: better to say nothing than to report wrongly.
+
+### 4. Steps and a coffee mug (ahead of the cane)
+
 - Session: Senior activity centre demo｜Helpfulness 5/5｜Still using｜Self-completed
-- 原话："I took it home to try around my porch and living room. It was genuinely neat hearing it call out the steps and my coffee mug before my cane touched them."
-- 同一份里的摩擦："The battery pack gets pretty warm in my pocket after half an hour, and my wife was a bit uneasy about having the camera on in the house."
-- 证据点："before my cane touched them"一句说清了这个设备相对手杖的增量：提前量。摩擦同样具体——发热与家属对摄像头的顾虑，都是产品问题不是表态。
+- Quote: "I took it home to try around my porch and living room. It was genuinely neat hearing it call out the steps and my coffee mug before my cane touched them."
+- Friction from the same response: "The battery pack gets pretty warm in my pocket after half an hour, and my wife was a bit uneasy about having the camera on in the house."
+- What it shows: "before my cane touched them" states exactly what this device adds over a cane: advance notice. The friction is just as concrete — the heat, and a family member's unease about the camera at home, are product problems, not attitudes.
 
-### 5. 没撑好的自行车（户外预警）
-- 场次：社区活动中心体验场｜帮助度 3/5｜现状：使用比以前少｜家人或志愿者代填
-- 场景选项：在熟悉的室内空间移动；户外短距离试用
-- 原话："在小区楼下散步，前面停了辆没撑好的自行车，它提前两米滴滴报了，没撞上去。"
-  （EN: "Walking downstairs in our compound, a bicycle that hadn't been propped up properly was ahead — it beeped a warning about two metres out, and I didn't walk into it."）
-- 同一份里的摩擦："外面风一刮或者大卡车过去，声音就全给盖住了，耳机声音要是能调得更大点就好了。"
-- 证据点：本集唯一的户外近失个案，且评分只有 3 分——有用的时刻和"用得比以前少"可以是同一个人。摩擦指向户外音频，这与问卷里 28% 报音频问题同向。
+### 5. The badly propped-up bicycle (outdoor warning)
 
-### 6. 冰箱里的牛奶和果汁（区分相似物）
+- Session: Community activity centre trial session | Helpfulness 3/5 | Status: using it less than before | Entered by a family member or volunteer
+- Situations selected: Moving around a familiar indoor space; a short trial outdoors
+- Quote: "在小区楼下散步，前面停了辆没撑好的自行车，它提前两米滴滴报了，没撞上去。"
+  (EN: "Walking downstairs in our compound, a bicycle that hadn't been propped up properly was ahead — it beeped a warning about two metres out, and I didn't walk into it.")
+- Friction from the same response: "外面风一刮或者大卡车过去，声音就全给盖住了，耳机声音要是能调得更大点就好了。"
+- What it shows: The only outdoor near-miss case in this set, and rated only 3/5 — a useful moment and "using it less than before" can be the same person. The friction points at outdoor audio, in the same direction as the 28% of users who reported audio problems.
+
+### 6. Milk and juice in the fridge (telling similar objects apart)
+
 - Session: Community centre session 2 (unit kept for testing)｜Helpfulness 4/5｜Still using｜Self-completed
-- 原话："Helped me tell apart the milk carton from juice in the fridge."
-- 同一份里的摩擦："Hard to hear the speaker when the kitchen fan is running."
-- 证据点：不是"找到"，是"分清"——两个手感几乎一样的盒子。这类区分任务是触觉替代不了的，也是读字能力的日常形态。
+- Quote: "Helped me tell apart the milk carton from juice in the fridge."
+- Friction from the same response: "Hard to hear the speaker when the kitchen fan is running."
+- What it shows: Not "finding" but "telling apart" — two cartons that feel almost identical. Touch cannot substitute for this kind of discrimination task, and it is the everyday form of the reading ability.
 
-### 7. 先听它说，再自己确认（独立性）
-- 场次：老年活动中心场｜帮助度 5/5｜现状：仍在使用｜其他方式填写
-- 场景选项：室内找物品；看标识、文字；家里测试；熟悉的室内空间移动；户外短距离试用
-- 原话："最近在家里找东西，会先听它说，再自己确认。不是每次都急着问家人了，算是多一个办法。"
-  （EN: "Lately, when I'm looking for something at home, I listen to what it says first and then check for myself. I don't rush to ask my family every time anymore — it's one more way of doing it."）
-- 同一份里的摩擦："目前还顺手，没碰到什么明显毛病。"
-- 证据点：本集的行为变化个案：从"问家人"变成"先听它说、再自己确认"。使用者给自己的定位很克制——"多一个办法"，不是替代。这句话适合做整组的收尾。
+### 7. Listen to it first, then check for myself (independence)
 
-## Alternates（备选，同样已核同意）
+- Session: Senior activity centre session | Helpfulness 5/5 | Status: still using | Completed another way
+- Situations selected: Finding objects indoors; reading signs and text; testing at home; moving around a familiar indoor space; a short trial outdoors
+- Quote: "最近在家里找东西，会先听它说，再自己确认。不是每次都急着问家人了，算是多一个办法。"
+  (EN: "Lately, when I'm looking for something at home, I listen to what it says first and then check for myself. I don't rush to ask my family every time anymore — it's one more way of doing it.")
+- Friction from the same response: "目前还顺手，没碰到什么明显毛病。"
+- What it shows: The behaviour-change case in this set: from "ask my family" to "listen to it first, then check myself". The user's own framing is restrained — "one more way", not a replacement. A fitting line to close the set.
 
-- 找杯子和钥匙："Finding my cup and keys on the dining table quickly."（5/5，仍在使用，本人填写，Blind Association Workshop；摩擦：续航短、家人担心室内摄像头）
-- 前面有人："Telling me when someone is standing in front of me."（4/5，仍在使用，家人代填；摩擦：断连要女儿帮忙重连）
-- 菜市场招牌："早上去菜市场买菜，在摊位前面能报出来招牌上的大字。"（4/5，家人代填；摩擦：人多识别卡壳、没逛完就低电量）
-- 绕长桌："在活动室试的时候报了前面的长桌子，自己试着绕过去没碰上。"（4/5，本人填写；摩擦：反应速度跟不上步速）
+## Alternates (also consent-checked)
+
+- Finding a cup and keys: "Finding my cup and keys on the dining table quickly." (5/5, still using, self-completed, Blind Association Workshop; friction: short battery life, family worried about the indoor camera)
+- Someone in front of me: "Telling me when someone is standing in front of me." (4/5, still using, entered by a family member; friction: when it disconnects, her daughter has to help reconnect it)
+- Market-stall signs: "早上去菜市场买菜，在摊位前面能报出来招牌上的大字。" (4/5, entered by a family member; friction: recognition stalls in crowds, battery ran low before the shopping was done)
+- Going around the long table: "在活动室试的时候报了前面的长桌子，自己试着绕过去没碰上。" (4/5, self-completed; friction: its reactions cannot keep up with walking pace)
 
 ## Rules for using these cases
 
