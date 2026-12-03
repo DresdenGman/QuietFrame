@@ -9,6 +9,7 @@
 [![Stars](https://img.shields.io/github/stars/DresdenGman/QuietFrame?style=flat-square)](https://github.com/DresdenGman/QuietFrame/stargazers)
 [![Lifelog demo](https://img.shields.io/badge/Lifelog_%E6%BC%94%E7%A4%BA%E7%AB%99-%E5%9C%A8%E7%BA%BF-1D4E46?style=flat-square)](https://dresdengman.github.io/QuietFrame/)
 [![App v0.1.1](https://img.shields.io/badge/App-v0.1.1-1D4E46?style=flat-square)](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1)
+[![OSHWA Certified](https://img.shields.io/badge/OSHWA_Certified-US002879-1D4E46?style=flat-square)](https://certification.oshwa.org/list.html)
 
 **[▶ 打开 Lifelog 演示站](https://dresdengman.github.io/QuietFrame/) · [⬇ 下载 App v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1) · [🔧 建造指南](#64-自己动手做一副) · [English](../README.md)**
 
