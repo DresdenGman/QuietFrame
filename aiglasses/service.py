@@ -18,12 +18,19 @@ from .config import Settings
 from .guidance import GuidanceEngine, Observation
 from .pipeline import analyze_frame, observation_to_dict
 from .ratelimit import SlidingWindowRateLimiter
+from .speech import SpeechDependencyError, resolve_speech
+from .tactile import Atlas, BundleError, TactileLog, TourPlayer, read_payload
 from .telemetry import EventLog
 from .vision import VisionDependencyError, default_weights_path, opencv_available
 
 MAX_FRAME_BYTES = 5_000_000
 FRAME_TYPES = {"image/jpeg", "image/png", "image/webp", "application/octet-stream"}
 MAX_DEVICE_ENGINES = 256
+MAX_TACTILE_BODY = 2048
+TACTILE_NOTICE = (
+    "Speaks only the bundled Tactile Math Atlas tours. For a desk, not for walking. "
+    "Not tried with a real tag, reader, or student. The glasses have no NFC radio."
+)
 NOTICE = "Research prototype, not a certified navigation aid. Low confidence never becomes an instruction."
 
 # The dashboard is a same-origin static page with no third-party assets.
@@ -197,6 +204,112 @@ def create_app(settings: Settings) -> FastAPI:
         if not device_limiter.allow(x_device_id):
             raise HTTPException(status_code=429, detail="Device observation rate limit exceeded")
         return respond(Observation(**payload.model_dump()), device_engines.get(x_device_id))
+
+    tactile_log = TactileLog()
+    tactile: dict = {}
+    tactile_lock = threading.Lock()
+    tactile_limiter = SlidingWindowRateLimiter(settings.device_max_requests_per_minute)
+
+    def tactile_atlas() -> Atlas:
+        with tactile_lock:
+            if "atlas" not in tactile:
+                try:
+                    tactile["atlas"] = Atlas.load()
+                except BundleError as error:
+                    raise HTTPException(status_code=503, detail=str(error)) from error
+            return tactile["atlas"]
+
+    def tactile_player() -> TourPlayer:
+        atlas = tactile_atlas()
+        with tactile_lock:
+            if "player" not in tactile:
+                try:
+                    sink = resolve_speech(settings.tts)
+                except (SpeechDependencyError, ValueError) as error:
+                    raise HTTPException(status_code=503, detail=str(error)) from error
+                tactile["player"] = TourPlayer(atlas, tactile.get("sink") or sink, log=tactile_log)
+            return tactile["player"]
+
+    app.state.tactile = tactile
+
+    def tactile_guard(request: Request, token: str | None, device_id: str | None) -> None:
+        if settings.mode != "hardware":
+            return
+        expected = settings.device_ingest_token
+        if not expected or not token or not hmac.compare_digest(token.encode("utf-8"), expected.encode("utf-8")):
+            raise HTTPException(status_code=401, detail="Invalid device token")
+        if not device_id or not 3 <= len(device_id) <= 64:
+            raise HTTPException(status_code=400, detail="Missing device identifier")
+        if not tactile_limiter.allow(device_id):
+            raise HTTPException(status_code=429, detail="Tag rate limit exceeded")
+
+    async def tactile_body(request: Request) -> dict:
+        declared = request.headers.get("content-length", "")
+        if declared.isdigit() and int(declared) > MAX_TACTILE_BODY:
+            raise HTTPException(status_code=413, detail="Body exceeds 2 KB")
+        raw = await request.body()
+        if len(raw) > MAX_TACTILE_BODY:
+            raise HTTPException(status_code=413, detail="Body exceeds 2 KB")
+        if not raw:
+            return {}
+        try:
+            body = json.loads(raw)
+        except (json.JSONDecodeError, UnicodeDecodeError) as error:
+            raise HTTPException(status_code=400, detail="Send one JSON object") from error
+        if not isinstance(body, dict):
+            raise HTTPException(status_code=400, detail="Send one JSON object")
+        return body
+
+    def tactile_reply(result: str, player: TourPlayer) -> dict:
+        state = player.snapshot()
+        return {"result": result, **state, "speech": settings.tts, "notice": TACTILE_NOTICE}
+
+    @app.get("/api/tactile/plates")
+    def tactile_plates() -> dict:
+        atlas = tactile_atlas()
+        return {"external_type": atlas.external_type, "plates": atlas.summary(), "notice": TACTILE_NOTICE}
+
+    @app.post("/api/tactile/tag")
+    async def tactile_tag(
+        request: Request,
+        x_device_token: str | None = Header(default=None),
+        x_device_id: str | None = Header(default=None),
+    ) -> dict:
+        tactile_guard(request, x_device_token, x_device_id)
+        body = await tactile_body(request)
+        keys = set(body) & {"payload", "plate"}
+        if len(keys) != 1 or set(body) - {"payload", "plate"}:
+            raise HTTPException(status_code=422, detail="Send exactly one of 'payload' or 'plate'")
+        value = body[keys.pop()]
+        if not isinstance(value, str):
+            raise HTTPException(status_code=422, detail="The value must be a string")
+        player = tactile_player()
+        if "plate" in body:
+            result = player.choose(value)
+            if result != "playing":
+                raise HTTPException(status_code=404, detail="Unknown plate")
+        else:
+            result = player.tag(read_payload(value))
+        return tactile_reply(result, player)
+
+    @app.post("/api/tactile/stop")
+    async def tactile_stop(
+        request: Request,
+        x_device_token: str | None = Header(default=None),
+        x_device_id: str | None = Header(default=None),
+    ) -> dict:
+        tactile_guard(request, x_device_token, x_device_id)
+        player = tactile_player()
+        player.stop()
+        return tactile_reply("stopped", player)
+
+    @app.get("/api/tactile/events")
+    def tactile_events(limit: int = Query(default=20, ge=1, le=50)) -> list[dict]:
+        return tactile_log.recent(limit)
+
+    @app.get("/tactile", include_in_schema=False)
+    def tactile_page() -> FileResponse:
+        return FileResponse(static_dir / "tactile.html", headers=DASHBOARD_HEADERS)
 
     @app.get("/api/events")
     def recent_events(limit: int = Query(default=20, ge=1, le=100)) -> list[dict]:

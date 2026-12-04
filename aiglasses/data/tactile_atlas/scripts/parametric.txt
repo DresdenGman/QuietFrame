@@ -1,0 +1,10 @@
+This is the parametric plate. Large print: PARAMETRIC. Braille: parametric.
+The cord is a circle: x equals cosine t, y equals sine t, as t runs from 0 to 2 pi.
+Find the bead on the right, at (1, 0). That is the start, t equals 0. The x axis ends in an arrowhead right beside the bead. Just above that arrowhead, to the right of the bead, the braille reads: start.
+Four arrows sit just outside the cord. They point along the trip, counterclockwise: up on the right, left at the far side, down on the left, and right at the near side.
+Ticks cross the axes at minus 1 and 1. Only the tick at y equals 1, at the far side, has a braille number. There was no clear room for the other three.
+A vertical line through the circle meets the cord twice, so this curve is not a function of x. That is why it is drawn as a parametric curve.
+The tone file does not sweep left to right. Time follows t, and pitch follows y. Left to right would play the top and the bottom on top of each other.
+AP Calculus BC, Unit 9, topic 9.1, Defining and Differentiating Parametric Equations. Calculus AB does not include this unit.
+
+This plate is a prototype. It has not been tested with students.

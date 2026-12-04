@@ -3,6 +3,17 @@
 Project-level releases are described in `docs/RELEASE_*.md`. This file records
 changes since the last release.
 
+## Unreleased — Tactile Math Atlas plate tags (December 2026)
+
+- `quietframe-tactile` and `/api/tactile/*` speak a [Tactile Math Atlas](https://github.com/DresdenGman/Tactile-Math-Atlas)
+  plate's tour when its NFC tag ("Atlas tag v1") is read by a USB reader on the
+  host (optional `nfc` extra, nfcpy) or posted by another reader. Only the
+  bundled, hash-checked tours are spoken; tag text and tag UIDs are never
+  spoken, stored, or returned. A `/tactile` page picks and stops plates.
+- The glasses have no NFC radio and their guidance rules are unchanged.
+  Not tried with a real tag, reader, or student. See
+  [docs/TACTILE_MATH_ATLAS.md](docs/TACTILE_MATH_ATLAS.md).
+
 ## Unreleased — English-only repository and a hardening pass (December 2026)
 
 ### Language

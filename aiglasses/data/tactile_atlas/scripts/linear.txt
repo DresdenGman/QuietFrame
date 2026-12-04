@@ -1,0 +1,11 @@
+This is the linear plate. The large print reads LINEAR. The braille reads: linear.
+Hold it the same way as the legend: notch toward you, clipped corner far right.
+Find the origin, the round dome where the two axes cross. That point is zero on both axes.
+The smooth cord through the dome is the line y equals x.
+From the origin, the cord goes up as you move right, and down as you move left.
+It is a straight cord, not a curve. The slope is one, and because the scales match, it feels like a diagonal.
+Raised ticks cross the axes one unit apart. On the horizontal axis, braille marks minus 2, minus 1, 1, and 2, without a number sign. On these graphs the number sign is left off on purpose, which is the usual rule for a graph that uses more than one quadrant. The vertical axis has ticks at minus 1 and 1 but no braille numbers, because there was no clear room for them. Minus 2 and 2 fall at the very ends of the vertical axis, so they get no tick. Zero is the dome, not a written digit.
+The arrow at the right end of the horizontal axis points toward greater x. The arrow at the far end of the vertical axis points toward greater y.
+A separate tone file plays the same line. Time moves from left to right. Pitch goes up as the cord goes up.
+
+This plate is a prototype. It has not been tested with students.

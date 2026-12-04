@@ -1,0 +1,10 @@
+This is the sine and cosine plate. Large print: SINE COSINE. Braille: sine cosine.
+Two waves share the axes. The smooth cord is sine. The beaded line is cosine.
+A key near the far edge repeats that: a short cord with the braille word sine, and short beads with the braille word cosine.
+Start at the origin dome. The smooth cord passes through the dome. At that point sine is zero, and it is climbing if you move right.
+The beads do not pass through the dome. At the origin, cosine is one, so the beads are at the top of the wave.
+Move right along the smooth cord. It rises, then falls through the axis, then rises again at the right edge. One full period is the width of the window, from negative pi to pi. Just above the left end, braille reads minus p i. The right end, at pi, has the arrowhead and no braille, because there was no room for it.
+The beaded wave is the same shape, shifted. Where the cord crosses zero, the beads are at a peak or a pit, and the other way around.
+The tone file plays the smooth sine first, then the beaded cosine. Pitch follows the wave. A soft noise means the wave is below the axis.
+
+This plate is a prototype. It has not been tested with students.

@@ -1,0 +1,8 @@
+This is the paraboloid. Large print: PARABOLOID. Braille: paraboloid.
+It is a bowl. The function is z equals x squared plus y squared.
+Start at the rim and move toward the middle. The surface falls. The lowest point is the center. That is the minimum, at zero.
+Every direction away from the center climbs. The corners of the patch are the highest.
+A post at the near left of the surface is a height gauge. Raised rings mark about one third of the height, two thirds, and the top. The center of the bowl is as low as the floor beside the post. The rim is about as high as the top ring. The vertical scale is stretched so the bowl is deep enough to feel. It is not the same scale as the width.
+The tone file is one slice through the middle, the parabola you get by holding y at zero.
+
+This plate is a prototype. It has not been tested with students.

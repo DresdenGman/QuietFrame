@@ -1,0 +1,7 @@
+This is the rose. Large print: ROSE. Braille: rose.
+Same kind of polar grid as the cardioid: two low rings, at one half and at 1, and eight low spokes. The cord is taller than the grid. Theta 0 is to the right. As on the cardioid, braille numbers mark 0 and 180 only; there is no room for 90 and 270 past the ends of their spokes.
+The cord is r equals cosine of 2 theta. It has four petals, one along each axis direction. Between petals the cord passes through the pole. When the formula gives a negative r, the point is drawn in the opposite direction. That is the usual polar rule, and it is why the petals sit on the axes.
+The tone file plays r against the angle. A negative r is the noisy part of the tone, the same sign cue as a negative y on the other plates.
+AP Calculus BC, Unit 9, topic 9.7.
+
+This plate is a prototype. It has not been tested with students.

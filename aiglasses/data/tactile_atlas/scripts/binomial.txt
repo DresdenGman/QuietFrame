@@ -1,0 +1,8 @@
+This is the binomial plate. Large print: BINOMIAL. Braille: binomial.
+Eleven blocks stand in a row. They are the probabilities for the number of heads in ten fair coins, from zero heads up to ten.
+Run a finger across the tops. The middle blocks are tall. The blocks at both ends are short. The tallest is five, the middle.
+In front of the blocks, braille numbers with a number sign mark zero, five, and ten. This plot sits in one quadrant, so the number sign stays.
+Behind the blocks, a smooth cord traces a normal bell with the same center and the same spread. The cord is a line on the plate, not a wire in the air. Its high point lines up with the tallest block.
+The tone file plays the eleven probabilities as separate notes, left to right. Higher probability, higher pitch.
+
+This plate is a prototype. It has not been tested with students.

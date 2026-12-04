@@ -1,0 +1,4 @@
+This is the cubic tile, for the swap frame. Braille reads: cubic.
+The cord is y equals x cubed. It flattens through the origin and steepens at both ends, falling on the left and rising on the right.
+
+This plate is a prototype. It has not been tested with students.

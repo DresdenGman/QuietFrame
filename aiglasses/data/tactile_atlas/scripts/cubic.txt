@@ -1,0 +1,8 @@
+This is the cubic plate. Large print: CUBIC. Braille: cubic.
+The cord is y equals x cubed.
+Start at the origin dome. Just there, the cord is flatter than it is at the ends. That flat passage is the inflection: the bend changes side.
+Move right. The cord rises, slowly at first, then steeply. Move left from the origin. The cord falls, slowly at first, then steeply. The left side is the right side turned over. The function is odd.
+Unlike the parabola, this cord does go below the axis.
+The tone file follows the cord from left to right: pitch falls on the left of the origin, levels through the dome, then rises.
+
+This plate is a prototype. It has not been tested with students.

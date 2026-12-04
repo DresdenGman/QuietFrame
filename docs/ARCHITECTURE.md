@@ -55,6 +55,10 @@ Laptop webcam, video, or still image
   audio, video, location, or device identifiers.
 - `aiglasses.ratelimit`: in-memory per-device protection for the hardware
   gateway. Device IDs are used only for rate limiting and are not logged.
+- `aiglasses.tactile` and `aiglasses.tactile_cli`: speak a Tactile Math Atlas
+  plate's bundled tour when its NFC tag is read (USB reader or HTTP). Separate
+  from guidance: no guidance module imports it, and tags never enter the
+  guidance event log. See [TACTILE_MATH_ATLAS.md](TACTILE_MATH_ATLAS.md).
 - `aiglasses.adapters`: the `ObservationSource`, `VisionAdapter`, and
   `SpeechSink` protocols those implementations satisfy.
 

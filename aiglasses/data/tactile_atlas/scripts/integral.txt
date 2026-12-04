@@ -1,0 +1,11 @@
+This is the integral plate. Large print: INTEGRAL. Braille: integral.
+The smooth cord is y equals x squared, the same parabola shape as the quadratic plate, on a taller window.
+Under the cord, from x equals 0 to x equals 4, a field of raised dots fills the area down to the horizontal axis, including where the area is thin. In the empty upper left, the large print reads AREA and the braille reads: area. That names the dots. There is no separate unlabeled sample of the texture.
+Two cones sit on the axis at the ends of that interval.
+Ticks on the horizontal axis are one unit apart, at 1, 2, 3, and 4. Only 1 has a braille number. There was no clear room for 2, 3, and 4, so count the ticks from 1. The cones sit on 0 and 4. On the vertical axis, braille marks 4, 8, and 16.
+The exact area is 64 thirds, about 21.3. A finger cannot add the dots up to that number. The dots show where the area is.
+The vertical scale is fit to the window, so the cord is steeper than it would be if the scales matched.
+The tone file plays the cord from left to right, then the running total of the area, which climbs from 0 to 64 thirds.
+This is the area picture from AP Calculus Unit 6, Integration and Accumulation of Change. Unit 8 uses that area again.
+
+This plate is a prototype. It has not been tested with students.

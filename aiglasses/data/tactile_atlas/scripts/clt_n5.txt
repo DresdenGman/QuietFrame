@@ -1,0 +1,8 @@
+This is the five-draw plate. Large print: FIVE DRAWS. Braille: five draws.
+Each bar is a bin of width one fifth for the mean of a sample of five draws from the made-up population. Each bin is centered on a multiple of one fifth, so the bar for a mean of exactly 1 sits on the 1 tick. The bars grow up from the same baseline, on the same 25 and 50 percent scale, as the other sampling plates.
+The distribution was computed by convolving the weights 9, 5, 3, 2, and 1 exactly five times, in integers. It is not a simulation and it has no random seed.
+The mean is still 1.05. The variance is the population variance divided by 5, so the bars make a wider hump than the thirty-draw plate and a smoother shape than the five spikes of the population. Bins under probability 0.01 are left off.
+The tone file plays the bins that were kept, left to right.
+AP Statistics, Fall 2026 Unit 2, topic 2.12.
+
+This plate is a prototype. It has not been tested with students.

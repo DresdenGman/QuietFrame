@@ -39,12 +39,17 @@ audio = [
     "edge-tts>=6.1,<8",
     "pyttsx3>=2.90,<3",
 ]
+# USB NFC readers for quietframe-tactile --reader usb. Not installed in CI.
+nfc = [
+    "nfcpy>=1.0.4,<2",
+]
 
 [tool.setuptools.packages.find]
 include = ["aiglasses*"]
 
 [tool.setuptools.package-data]
 "aiglasses.eval" = ["fixtures/*.json"]
+"aiglasses" = ["data/tactile_atlas/*.json", "data/tactile_atlas/*.md", "data/tactile_atlas/scripts/*.txt"]
 
 [project.urls]
 Homepage = "https://github.com/DresdenGman/QuietFrame"
@@ -54,6 +59,7 @@ Issues = "https://github.com/DresdenGman/QuietFrame/issues"
 [project.scripts]
 quietframe-replay = "aiglasses.replay:main"
 quietframe-live = "aiglasses.live:main"
+quietframe-tactile = "aiglasses.tactile_cli:main"
 
 [tool.ruff]
 line-length = 120

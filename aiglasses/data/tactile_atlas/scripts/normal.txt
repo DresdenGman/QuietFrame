@@ -1,0 +1,9 @@
+This is the normal plate. Large print: NORMAL. Braille: normal.
+Three bell curves share a center at the origin. They are normal densities, not sketches.
+The hatched curve is the narrow one. Braille in the key: half. That is sigma 0.5. It is the tall peak.
+The smooth cord is sigma 1. Braille in the key: one.
+The beads are the wide one. Braille in the key: wide. That is sigma 1.5. The peak is lower, and the tails reach farther.
+All three are highest at the center and fall off on both sides. A smaller sigma is a taller, tighter bell. The area under each curve is the same, but a finger cannot add that area up. What you can feel is the height and the spread.
+The tone file plays half, then one, then wide. The tall bell swings through a larger pitch range.
+
+This plate is a prototype. It has not been tested with students.

@@ -154,3 +154,9 @@ footer { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; color: var
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .scene:hover:not(:disabled), .camera-actions button:hover:not(:disabled) { transform: none; }
 }
+
+/* Tactile plates page */
+.tactile-actions { align-items: end; }
+.tactile-pick { display: grid; gap: 6px; flex: 1 1 220px; color: var(--muted); }
+.tactile-pick select { min-height: 48px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-quiet); color: var(--text); font: inherit; }
+.lead + .lead { margin-top: 12px; }

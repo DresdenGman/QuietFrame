@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content="QuietFrame speaks the tour of a Tactile Math Atlas plate when its NFC tag is read, or when you pick the plate here." />
+    <title>QuietFrame · Tactile plates</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#plates-title">Skip to the plates</a>
+    <main>
+      <header class="masthead">
+        <p class="eyebrow">QUIETFRAME · TACTILE MATH ATLAS</p>
+        <h1>Tactile plates</h1>
+        <p class="lead">When a reader on this computer reads a plate's NFC tag, QuietFrame speaks that plate's tour with the voice set by <code>AIGLASSES_TTS</code>. You can also pick a plate here. <strong>Only the bundled tours are spoken, never text from a tag. This is for a desk, not for walking.</strong></p>
+        <p class="lead" id="untested">Untested: no real tag, reader, or blind or low-vision student has tried this. The glasses have no NFC radio; tags come from a USB reader or another reader that posts to this service.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="plates-title">
+        <h2 id="plates-title" class="label" tabindex="-1">Pick a plate</h2>
+        <div class="camera-actions tactile-actions">
+          <label class="tactile-pick" for="plate">Plate
+            <select id="plate"></select>
+          </label>
+          <button type="button" id="play">Speak its tour</button>
+          <button type="button" id="stop">Stop</button>
+        </div>
+        <p id="now" class="note" role="status" aria-live="polite" aria-atomic="true">Loading the plates…</p>
+        <p id="speech" class="hint"></p>
+      </section>
+
+      <section class="panel history" aria-labelledby="tag-history-title">
+        <div class="section-head">
+          <h2 id="tag-history-title" class="label">Recent tags <span class="hint">(plate and action only; kept in server memory, at most 50)</span></h2>
+          <button type="button" id="refresh" class="link-button">Refresh</button>
+        </div>
+        <ol id="history" reversed><li class="empty">No tags yet</li></ol>
+      </section>
+
+      <footer>
+        <a href="/">Guidance demo</a><span aria-hidden="true">·</span>
+        <a href="https://github.com/DresdenGman/Tactile-Math-Atlas" rel="noopener">Tactile Math Atlas</a><span aria-hidden="true">·</span>
+        <a href="https://github.com/DresdenGman/QuietFrame/blob/main/docs/TACTILE_MATH_ATLAS.md" rel="noopener">How tags work</a>
+      </footer>
+    </main>
+    <script src="/static/tactile.js"></script>
+  </body>
+</html>
