@@ -146,6 +146,8 @@ python -m aiglasses.live --synthetic --tts pyttsx3  # spoken output, off unless 
 
 **Tested with 64 field users across 3 communities → [See Evidence](#5-evidence)**
 
+<a name="timeline"></a>
+
 **Latest:** December 2026 — the repository became English-only (with a [one-page Chinese guide](docs/README.zh-CN.md)), the guidance engine was hardened, and the Lifelog site export shrank from about 636 MB to about 46 MB ([changelog](CHANGELOG.md)). November 2026 — Lifelog app v0.1.0 and v0.1.1 released and the demo website published. A fiscal sponsorship application to HCB is **under review and has not been approved**. [Full timeline and dated updates →](docs/TIMELINE.md) · [Development roadmap →](docs/ROADMAP.md)
 
 ---
