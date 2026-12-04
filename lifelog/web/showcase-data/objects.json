@@ -3,9 +3,7 @@
     "id": "wli_01JY000000000000000000KEYS",
     "key": "KEYS",
     "label": "keys",
-    "aliases": [
-      "钥匙"
-    ],
+    "aliases": [],
     "enabled": true,
     "status": "seen",
     "last_confident": {
@@ -134,9 +132,7 @@
     "id": "wli_01JY0000000000000000RGLASS",
     "key": "RGLASS",
     "label": "reading glasses",
-    "aliases": [
-      "老花镜"
-    ],
+    "aliases": [],
     "enabled": true,
     "status": "seen",
     "last_confident": {
@@ -265,9 +261,7 @@
     "id": "wli_01JY0000000000000000000UMB",
     "key": "UMB",
     "label": "umbrella",
-    "aliases": [
-      "雨伞"
-    ],
+    "aliases": [],
     "enabled": true,
     "status": "seen",
     "last_confident": {
@@ -380,9 +374,7 @@
     "id": "wli_01JY000000000000000000TAPE",
     "key": "TAPE",
     "label": "tape measure",
-    "aliases": [
-      "卷尺"
-    ],
+    "aliases": [],
     "enabled": true,
     "status": "seen",
     "last_confident": {
@@ -495,9 +487,7 @@
     "id": "wli_01JY000000000000000000GLUE",
     "key": "GLUE",
     "label": "glue gun",
-    "aliases": [
-      "热熔胶枪"
-    ],
+    "aliases": [],
     "enabled": true,
     "status": "seen",
     "last_confident": {
@@ -610,9 +600,7 @@
     "id": "wli_01JY00000000000000000TOOLB",
     "key": "TOOLB",
     "label": "red toolbox",
-    "aliases": [
-      "红色工具箱"
-    ],
+    "aliases": [],
     "enabled": true,
     "status": "seen",
     "last_confident": {
@@ -725,9 +713,7 @@
     "id": "wli_01JY000000000000000000LAMP",
     "key": "LAMP",
     "label": "desk lamp",
-    "aliases": [
-      "台灯"
-    ],
+    "aliases": [],
     "enabled": true,
     "status": "seen",
     "last_confident": {
@@ -840,9 +826,7 @@
     "id": "wli_01JY0000000000000000WALLET",
     "key": "WALLET",
     "label": "wallet",
-    "aliases": [
-      "钱包"
-    ],
+    "aliases": [],
     "enabled": true,
     "status": "seen",
     "last_confident": {

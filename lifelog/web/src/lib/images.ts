@@ -16,7 +16,6 @@ const SlotSchema = z.object({
   height: z.number().int(),
   alt: z.object({
     en: z.string(),
-    "zh-CN": z.string(),
   }),
   srcSet: z.string().optional(),
 });
@@ -37,7 +36,7 @@ export type FrameAsset = {
   thumb: string;
   width: number;
   height: number;
-  alt: { en: string; "zh-CN": string };
+  alt: { en: string };
   srcSet?: string;
 };
 

@@ -28,7 +28,7 @@ export default async function YearPage() {
     <article className="museum-page">
       <header className="archive-hero mx-auto grid max-w-page grid-cols-1 gap-8 px-4 pb-8 pt-10 md:px-8 lg:grid-cols-12 lg:pt-16">
         <div className="enter-media lg:col-span-8">
-          <img src={YEAR_HERO.src} alt={plateAlt(YEAR_HERO, locale)} width={1536} height={1024} className="archive-hero-image plate aspect-[3/2] w-full object-cover" />
+          <img src={YEAR_HERO.src} alt={plateAlt(YEAR_HERO, locale)} width={1536} height={1024} fetchPriority="high" className="archive-hero-image plate aspect-[3/2] w-full object-cover" />
         </div>
         <div className="archive-intro flex flex-col justify-between gap-10 lg:col-span-4">
           <div className="enter">
@@ -86,7 +86,7 @@ export default async function YearPage() {
           </div>
           <div className="lg:col-span-9">
             <p className="serif max-w-measure text-2xl leading-snug">
-              <WordHighlight text={copy.loopStatement} locale={locale} />
+              <WordHighlight text={copy.loopStatement} />
             </p>
             <ul className="mt-8 grid grid-cols-1 gap-px border border-rule bg-rule sm:grid-cols-2">
               {copy.caps.map(([title, description], index) => {
@@ -128,6 +128,8 @@ export default async function YearPage() {
               <li key={month.month}>
                 <Link href={href} className="month-plate no-underline">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={photo?.src ?? withBasePath("/showcase/placeholders/pending.svg")}
                     alt={photo ? plateAlt(photo, locale) : copy.plateLater}
                     width={1536}

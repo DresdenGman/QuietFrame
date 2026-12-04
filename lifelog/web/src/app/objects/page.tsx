@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { ObjectsGrid } from "@/components/objects-grid";
 import { getClient } from "@/lib/api/client";
 import { t } from "@/lib/i18n";
 import { OBJECT_PLATES } from "@/lib/plates";
 import { getUi } from "@/lib/request";
+
+export const metadata: Metadata = { title: "Object finder" };
 
 export default async function ObjectsPage() {
   const { locale } = await getUi();

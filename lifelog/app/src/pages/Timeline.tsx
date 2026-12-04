@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { data, t } from "../data";
+import { data } from "../data";
 import { useApp } from "../components/store";
 import { SectionTitle, SegmentModal, UncertainBadge } from "../components/shared";
 
 export default function Timeline() {
-  const { locale, focusSegment, clearFocus } = useApp();
-  const zh = locale === "zh";
+  const { focusSegment, clearFocus } = useApp();
   const [open, setOpen] = useState<number | null>(null);
 
   useEffect(() => {
@@ -27,14 +26,15 @@ export default function Timeline() {
 
   return (
     <div className="page">
-      <SectionTitle index="02" title={zh ? "时间线回看" : "Timeline"}
-        sub={zh ? "2026-04-18 · 胶片条与片段卡，点开看详情" : "2026-04-18 · filmstrip and segment cards — tap to open"} />
-      <div className="filmstrip" role="list" aria-label="filmstrip">
+      <SectionTitle index="02" title="Timeline"
+        sub="2026-04-18 · filmstrip and segment cards — tap to open" />
+      <div className="filmstrip" role="group" aria-label="Filmstrip">
         {data.segments.map((s, i) => (
-          <figure key={s.id} className={open === i ? "active" : ""} onClick={() => setOpen(i)}>
-            <img src={s.photo} alt={t(locale, s.title)} loading="lazy" />
-            <figcaption><span>{s.start}</span><span>F-{String(i + 1).padStart(2, "0")}</span></figcaption>
-          </figure>
+          <button type="button" key={s.id} className="film-item" aria-pressed={open === i}
+            aria-label={`${s.start} · ${s.title}`} onClick={() => setOpen(i)}>
+            <img src={s.photo} alt="" loading="lazy" />
+            <span className="film-cap" aria-hidden="true"><span>{s.start}</span><span>F-{String(i + 1).padStart(2, "0")}</span></span>
+          </button>
         ))}
       </div>
       <div>
@@ -44,12 +44,12 @@ export default function Timeline() {
             {idxs.map((i) => {
               const s = data.segments[i];
               return (
-                <button className="seg-card" key={s.id} id={"seg-" + i} onClick={() => setOpen(i)}>
+                <button type="button" className="seg-card" key={s.id} id={"seg-" + i} onClick={() => setOpen(i)}>
                   <img src={s.photo} alt="" loading="lazy" />
                   <span>
-                    <span className="mono dim">{s.start} – {s.end} · {t(locale, s.place)}</span>
-                    <h4>{t(locale, s.title)}</h4>
-                    <p>{t(locale, s.summary)}</p>
+                    <span className="mono dim">{s.start} – {s.end} · {s.place}</span>
+                    <span className="seg-title">{s.title}</span>
+                    <span className="seg-summary">{s.summary}</span>
                     {s.certainty === "uncertain" && <span style={{ marginTop: 6, display: "inline-block" }}><UncertainBadge /></span>}
                   </span>
                 </button>

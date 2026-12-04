@@ -179,8 +179,8 @@ CREATE INDEX IF NOT EXISTS ix_captions_day_ts ON captions(day, ts_ms);
 CREATE TABLE IF NOT EXISTS watchlist (
   id           TEXT PRIMARY KEY,                           -- wli_...
   label        TEXT NOT NULL UNIQUE CHECK (length(label) BETWEEN 1 AND 40),  -- detector prompt, English, e.g. 'screwdriver'
-  display_name TEXT NOT NULL,                              -- shown in UI, any language, e.g. '螺丝刀'
-  aliases_json TEXT NOT NULL DEFAULT '[]',                 -- extra query words, e.g. ["螺丝","screws"]
+  display_name TEXT NOT NULL,                              -- shown in UI, e.g. 'Screwdriver'
+  aliases_json TEXT NOT NULL DEFAULT '[]',                 -- extra query words, e.g. ["screw","screws"]
   enabled      INTEGER NOT NULL DEFAULT 1,
   created_ms   INTEGER NOT NULL
 );

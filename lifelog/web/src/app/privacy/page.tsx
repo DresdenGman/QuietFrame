@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { PrivacyPanel } from "@/components/privacy-panel";
 import { getClient } from "@/lib/api/client";
 import { showcase } from "@/lib/api/showcase";
 import { t } from "@/lib/i18n";
 import { getUi } from "@/lib/request";
+
+export const metadata: Metadata = { title: "Privacy" };
 
 export default async function PrivacyPage() {
   const { locale } = await getUi();
