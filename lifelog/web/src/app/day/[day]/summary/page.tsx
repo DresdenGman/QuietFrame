@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArchiveDay } from "@/components/archive-day";
 import { SummaryView } from "@/components/summary-view";
@@ -8,6 +9,11 @@ import { getUi } from "@/lib/request";
 
 export function generateStaticParams() {
   return showcase.year().days.map(({ day }) => ({ day }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ day: string }> }): Promise<Metadata> {
+  const { day } = await params;
+  return { title: `Day summary · ${day}` };
 }
 
 export default async function DaySummaryPage({ params }: { params: Promise<{ day: string }> }) {

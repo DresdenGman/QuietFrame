@@ -31,11 +31,6 @@ const EN_STOP = new Set([
   "have", "has", "had", "you", "your", "we", "they", "from", "not", "into", "or",
 ]);
 
-const ZH_STOP = new Set([
-  "的", "了", "在", "吗", "呢", "我", "你", "是", "哪", "什", "么", "怎", "谁", "那", "这", "有",
-  "和", "与", "就", "也", "不", "把", "被", "到", "去", "来", "说", "过", "里", "个", "什么", "怎么",
-]);
-
 export function normalizeQuestion(input: string): string {
   return input
     .normalize("NFKC")
@@ -47,34 +42,18 @@ export function normalizeQuestion(input: string): string {
 
 function tokensOf(input: string): string[] {
   const norm = normalizeQuestion(input);
-  if (/[\u3400-\u9fff]/.test(norm)) {
-    // Chinese has no word spaces: match on single characters plus the
-    // two-character bigrams between them. Bigrams keep a shared character
-    // in an unrelated word from counting as a match on its own.
-    const chars = [...norm.replace(/\s/g, "")];
-    const out = new Set<string>();
-    for (const ch of chars) {
-      if (ch.trim() && !ZH_STOP.has(ch)) out.add(ch);
-    }
-    for (let i = 0; i + 1 < chars.length; i++) {
-      const a = chars[i] ?? "";
-      const b = chars[i + 1] ?? "";
-      if (a && b && !ZH_STOP.has(a) && !ZH_STOP.has(b)) out.add(a + b);
-    }
-    return [...out];
-  }
   return norm.split(" ").filter((word) => word.length > 1 && !EN_STOP.has(word));
 }
 
 /**
- * Resolve a time of day named in the question ("12:45", "3 pm",
- * "下午3点半") to an epoch ms inside `day`, or null when the question
+ * Resolve a time of day named in the question ("12:45", "3 pm") to an
+ * epoch ms inside `day`, or null when the question
  * names no time. Deliberately small: one clock time, read literally.
  */
 export function parseQuestionTime(question: string, day: string): number | null {
   const raw = question.toLowerCase();
-  const pm = /(pm|下午|晚上|中午)/.test(raw);
-  const am = /(am|上午|早上|凌晨)/.test(raw);
+  const pm = /pm/.test(raw);
+  const am = /am/.test(raw);
   const adjust = (hour: number) => {
     if (pm && hour < 12) return hour + 12;
     if (am && hour === 12) return 0;
@@ -86,11 +65,6 @@ export function parseQuestionTime(question: string, day: string): number | null 
   };
   const colon = raw.match(/(\d{1,2}):(\d{2})/);
   if (colon) return at(adjust(Number(colon[1])), Number(colon[2]));
-  const dotted = raw.match(/(?:^|\D)(\d{1,2})\s*(?:点|时)(?:\s*(\d{1,2})\s*分|\s*(半))?/);
-  if (dotted) {
-    const minute = dotted[2] ? Number(dotted[2]) : dotted[3] ? 30 : 0;
-    return at(adjust(Number(dotted[1])), minute);
-  }
   const meridiem = raw.match(/(\d{1,2})\s*(?:am|pm)\b/);
   if (meridiem) return at(adjust(Number(meridiem[1])), 0);
   return null;
@@ -98,17 +72,14 @@ export function parseQuestionTime(question: string, day: string): number | null 
 
 function pausedAnswer(day: string, ms: number, locale: Locale): string {
   const clock = formatClock(ms, locale);
-  if (locale === "zh-CN") return `${clock} 采集处于暂停。那段时间没有存下任何东西，无从查找。`;
   return `Capture was paused at ${clock} on ${day}. Nothing was stored then, so there is nothing to find.`;
 }
 
-export function notFoundAnswer(day: string, locale: Locale): string {
-  if (locale === "zh-CN") return `在 ${day} 的记录里没有找到相关内容。`;
+export function notFoundAnswer(day: string): string {
   return `I couldn't find this in the records for ${day}.`;
 }
 
-function uncertainAnswer(locale: Locale): string {
-  if (locale === "zh-CN") return "找到了可能相关的记录，但没有一条清楚地回答这个问题。";
+function uncertainAnswer(): string {
   return "Possibly related records found, but none clearly answer this.";
 }
 
@@ -200,7 +171,7 @@ export function answerQuestion(
   docs: SearchDoc[],
   pauses: PauseWindow[] = [],
 ): AskResponse {
-  const locale: Locale = request.locale === "en" ? "en" : "zh-CN";
+  const locale: Locale = request.locale ?? "en";
   const day = request.day ?? FEATURED_DAY;
   const norm = normalizeQuestion(request.question);
   const match = precomputed.find((item) => normalizeQuestion(item.question) === norm);
@@ -251,7 +222,7 @@ export function answerQuestion(
   const empty: AskResponse = {
     ...base(request.question),
     status: "not_found",
-    answer: notFoundAnswer(day, locale),
+    answer: notFoundAnswer(day),
     score: 0,
     citations: [],
     evidence_considered: docs.length,
@@ -308,7 +279,7 @@ export function answerQuestion(
   return {
     ...base(request.question),
     status: "uncertain",
-    answer: uncertainAnswer(locale),
+    answer: uncertainAnswer(),
     score: Math.round(best.evidence * 100) / 100,
     citations,
     evidence_considered: docs.length,

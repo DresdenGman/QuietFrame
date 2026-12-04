@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Locale } from "@/lib/api/schemas";
 
 /**
  * The page's one dealt moment (tasteskill, word-highlight): the loop
@@ -11,9 +10,9 @@ import type { Locale } from "@/lib/api/schemas";
  * without script; under reduced motion it stays lit. Unlit words use
  * ink-muted, which keeps 4.5:1 or better at every step.
  */
-export function WordHighlight({ text, locale }: { text: string; locale: Locale }) {
+export function WordHighlight({ text }: { text: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const words = locale === "zh-CN" ? Array.from(text) : text.split(" ");
+  const words = text.split(" ");
   const [lit, setLit] = useState(words.length);
 
   useEffect(() => {
@@ -48,7 +47,7 @@ export function WordHighlight({ text, locale }: { text: string; locale: Locale }
       {words.map((word, i) => (
         <span key={i} className="wh-word" style={{ color: i < lit ? "var(--ink)" : "var(--ink-muted)" }}>
           {word}
-          {locale === "zh-CN" ? "" : i < words.length - 1 ? " " : ""}
+          {i < words.length - 1 ? " " : ""}
         </span>
       ))}
     </span>

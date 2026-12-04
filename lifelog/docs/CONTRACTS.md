@@ -20,7 +20,7 @@ Conformance tests (WP-I) load these files; a package passes only if its outputs 
   readable (`frm_01JRSAMPLE0000000000000042`). Validate with regex `^(dev|frm|aud|cap|det|spk|utt|plc|loc|seg|wli|job|pau|egr|prg|bkp)_[0-9A-Z]{26}$`, never by ULID-decoding.
   Summary item ids are `si_<n>`; golden QA ids `qa_<nn>`.
 * **Scores** are floats in [0, 1], rounded to 2 decimals in API output. **`certainty`** ∈ `confident | uncertain`.
-* **Languages.** UI locales `zh-CN` and `en`. Stored text keeps its original language; `lang` is BCP-47 short (`zh`, `en`).
+* **Languages.** The shipped UIs are English-only; the backend accepts `en` (default) and `zh-CN` for stored text and summaries. Stored text keeps its original language; `lang` is BCP-47 short (`zh`, `en`).
 * **Media paths.** Relative to `LIFELOG_DATA_DIR`: `media/YYYY/MM/DD/<id>.jpg`, thumbnails `media/YYYY/MM/DD/thumbs/<id>.webp`,
   audio `media/YYYY/MM/DD/audio/<id>.<ext>`. SQLite at `LIFELOG_DATA_DIR/lifelog.sqlite`.
 * **JSON.** UTF-8, `snake_case`, no trailing commas, unknown request fields → 422 (`additionalProperties: false`
@@ -51,8 +51,8 @@ packages use the test helper pattern: `conn = sqlite3.connect(":memory:"); conn.
 | key | type | default | changed via |
 |---|---|---|---|
 | `timezone` | IANA string | `America/Los_Angeles` (from `LIFELOG_TIMEZONE`) | PATCH /settings |
-| `locale` | `zh-CN`/`en` | `zh-CN` | PATCH /settings |
-| `summary_language` | `zh-CN`/`en` | `zh-CN` | PATCH /settings |
+| `locale` | `en`/`zh-CN` | `en` | PATCH /settings |
+| `summary_language` | `en`/`zh-CN` | `en` | PATCH /settings |
 | `llm_provider` | `extractive`/`ollama`/`deepseek` | `extractive` | PATCH /settings (deepseek → 409 while local_first) |
 | `ollama_url` | URL | `http://127.0.0.1:11434` | PATCH /settings (must be loopback or RFC1918 while local_first) |
 | `ollama_model` | string | `qwen3:4b` | PATCH /settings |
@@ -326,7 +326,7 @@ quotes and links. Anything the server cannot trace to a row is removed. Below-th
    (`no_evidence` or `below_evidence_min`), no provider call.
 5. **Evidence pack** sent to the provider (the only content that may leave the box when remote):
    ```json
-   {"question":"我螺丝放哪了？","locale":"zh-CN","day":"2026-04-18","timezone":"America/Los_Angeles",
+   {"question":"Where did I put the screws?","locale":"en","day":"2026-04-18","timezone":"America/Los_Angeles",
     "evidence":[
       {"ref":"E1","kind":"detection","time":"15:41:00","label":"screw tray","place":"Workshop","score":0.62,
        "text":"screw tray detected (bbox left-lower) · caption: A red toolbox on a workbench with a small metal tray on its lid."},
@@ -355,7 +355,7 @@ quotes and links. Anything the server cannot trace to a row is removed. Below-th
      - `answer_score < ANSWER_MIN = 0.70` → `uncertain` (`below_answer_min`).
      - otherwise `answered`.
    * `not_found` answer text is the fixed localized sentence:
-     en `I couldn't find this in the records for {day}.` / zh-CN `在 {day} 的记录里没有找到相关内容。`
+     `I couldn't find this in the records for {day}.`
    * Citation objects (timestamps, `open_url`, thumbnails, speaker) are built from the DB rows, never from model text.
 8. **Never** persisted: questions and answers are not stored (no ask log). Only `egress_log` counts when remote.
 
@@ -380,7 +380,7 @@ Process: per segment a short note with evidence refs → day-level JSON from the
 * `quotes[].quote` must be a normalized substring of the referenced utterance; mismatched quotes are dropped.
 * item `certainty = uncertain` if max cited evidence_score < 0.70 or the model flagged it; uncertain items are moved
   from their section into `uncertain[]` with `section` set to the original section (UI shows them under
-  "Uncertain / 不确定", grouped by section). Exception: the headline is never moved; if uncertain it is set to `null`.
+  "Uncertain", grouped by section). Exception: the headline is never moved; if uncertain it is set to `null`.
 * `people[]` only from `speakers` rows of that day: label or owner-given display name; no names inferred from speech.
 * `places[]` from `places` rows (manual or location clusters); a place guessed from captions is `kind=caption_guess`
   and always `uncertain`.
@@ -409,7 +409,7 @@ never inside `pauses.json` intervals.
 | `devices.json` | `id, name, kind` |
 | `frames.json` | `id, device_id, ts_ms, file, thumb, width, height, quality, blurred, faces_detected, place_id\|null, scene` |
 | `detections.json` | `id, frame_id, ts_ms, watch_item_id\|null, label, score, certainty, bbox{x,y,w,h}, model` (`model="fixture"`) |
-| `watchlist.json` | `id, label, display_name{en,zh-CN}, aliases[], enabled` |
+| `watchlist.json` | `id, label, display_name{en}, aliases[], enabled` |
 | `audio_chunks.json` | `id, device_id, started_ms, duration_ms, codec, file\|null` |
 | `speakers.json` | `id, label, is_self` (display names are in locale files) |
 | `pauses.json` | `id, start_ms, end_ms, source` |
@@ -448,12 +448,12 @@ Rules the validator (`tools/sample_day_gen/validate.py`) enforces and CI runs:
 | `/ask` | Ask box, suggested questions, answer card with status badge and citation chips |
 | `/objects` | Watchlist grid: last-seen frame with bbox overlay, time, place; manage watchlist |
 | `/privacy` | Pause (big), retention slider, local-first switch, audio consent flow, face blur, egress log, purge log, delete day |
-| `/settings` | Devices (pair via QR, rotate, revoke), backup target and status, LLM provider, jobs status, language |
+| `/settings` | Devices (pair via QR, rotate, revoke), backup target and status, LLM provider, jobs status |
 | `/capture` | Live: link to `/capture` page served by API; demo: explanation |
 | `/about` | Research-prototype framing, data boundaries, consent, credits (Frigate MIT notice) |
 
 Global: header pause button (always visible in live; demo toggles local state), synthetic label in demo,
-language switch (zh-CN / en), large-text toggle, light/dark.
+large-text toggle, light/dark. The showcase site is English only.
 
 ### 8.2 Data layer
 `src/lib/api/types.ts` generated from `openapi.yaml` with `openapi-typescript`; `src/lib/api/client.ts` exposes one

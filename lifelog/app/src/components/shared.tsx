@@ -1,22 +1,19 @@
-import { useEffect } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { X, CircleDashed, ShieldQuestion } from "lucide-react";
-import { data, t, L } from "../data";
-import { useApp } from "./store";
+import { data, L } from "../data";
 
 export function UncertainBadge() {
-  const { locale } = useApp();
   return (
     <span className="badge badge-uncertain">
-      <CircleDashed size={12} strokeWidth={2} /> {L.uncertain(locale)}
+      <CircleDashed size={12} strokeWidth={2} /> {L.uncertain}
     </span>
   );
 }
 
 export function NotFoundBadge() {
-  const { locale } = useApp();
   return (
     <span className="badge badge-notfound">
-      <ShieldQuestion size={12} strokeWidth={2} /> {L.notFound(locale)}
+      <ShieldQuestion size={12} strokeWidth={2} /> {L.notFound}
     </span>
   );
 }
@@ -42,33 +39,70 @@ export function SectionTitle({ index, title, sub }: { index: string; title: stri
   );
 }
 
-/** Segment detail overlay — opened from Timeline cards and Ask evidence chips. */
-export function SegmentModal({ index, onClose }: { index: number; onClose: () => void }) {
-  const { locale } = useApp();
-  const seg = data.segments[index];
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Accessible modal dialog: labelled by its title, moves focus inside on open,
+ * keeps Tab within the dialog, closes on Escape or backdrop click, and returns
+ * focus to the element that opened it.
+ */
+export function Dialog({ title, onClose, media, eyebrow, children }: {
+  title: string; onClose: () => void; media?: ReactNode; eyebrow?: ReactNode; children: ReactNode;
+}) {
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   useEffect(() => {
-    const fn = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", fn);
-    return () => window.removeEventListener("keydown", fn);
-  }, [onClose]);
-  if (!seg) return null;
-  const framesInSeg = Math.max(1, Math.round((seg.endMs - seg.startMs) / 300000));
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.preventDefault(); onCloseRef.current(); return; }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const items = [...dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      if (opener && opener.isConnected) opener.focus();
+    };
+  }, []);
+
   return (
     <div className="modal-backdrop" onClick={onClose} role="presentation">
-      <div className="modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} aria-label="Close"><X size={18} /></button>
-        <img className="modal-photo" src={seg.photo} alt={t(locale, seg.title)} />
+      <div className="modal" role="dialog" aria-modal="true" aria-labelledby={titleId} ref={dialogRef}
+        onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="modal-close" onClick={onClose} aria-label="Close" ref={closeRef}><X size={18} /></button>
+        {media}
         <div className="modal-body">
-          <p className="mono dim">{seg.start} – {seg.end} · {t(locale, seg.place)}</p>
-          <h3 className="serif">{t(locale, seg.title)}</h3>
-          <p>{t(locale, seg.summary)}</p>
-          <p className="mono dim">
-            {locale === "zh" ? `本片段约 ${framesInSeg} 帧 · 示例数据` : `≈ ${framesInSeg} frames in this segment · showcase data`}
-          </p>
-          {seg.certainty === "uncertain" && <UncertainBadge />}
+          {eyebrow}
+          <h3 className="serif" id={titleId}>{title}</h3>
+          {children}
         </div>
       </div>
     </div>
+  );
+}
+
+/** Segment detail overlay — opened from Timeline cards and the filmstrip. */
+export function SegmentModal({ index, onClose }: { index: number; onClose: () => void }) {
+  const seg = data.segments[index];
+  if (!seg) return null;
+  const framesInSeg = Math.max(1, Math.round((seg.endMs - seg.startMs) / 300000));
+  return (
+    <Dialog title={seg.title} onClose={onClose}
+      media={<img className="modal-photo" src={seg.photo} alt={seg.title} />}
+      eyebrow={<p className="mono dim">{seg.start} – {seg.end} · {seg.place}</p>}>
+      <p>{seg.summary}</p>
+      <p className="mono dim">≈ {framesInSeg} frames in this segment · showcase data</p>
+      {seg.certainty === "uncertain" && <UncertainBadge />}
+    </Dialog>
   );
 }
 

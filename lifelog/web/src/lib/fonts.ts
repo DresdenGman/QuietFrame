@@ -33,32 +33,8 @@ const jetbrains = localFont({
   adjustFontFallback: false,
 });
 
-const notoSerif = localFont({
-  src: [
-    { path: "../../node_modules/@fontsource/noto-serif-sc/files/noto-serif-sc-chinese-simplified-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../../node_modules/@fontsource/noto-serif-sc/files/noto-serif-sc-chinese-simplified-600-normal.woff2", weight: "600", style: "normal" },
-  ],
-  variable: "--font-noto-serif",
-  display: "swap",
-  preload: false,
-  adjustFontFallback: false,
-});
-
-const notoSans = localFont({
-  src: [
-    { path: "../../node_modules/@fontsource/noto-sans-sc/files/noto-sans-sc-chinese-simplified-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../../node_modules/@fontsource/noto-sans-sc/files/noto-sans-sc-chinese-simplified-500-normal.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--font-noto-sans",
-  display: "swap",
-  preload: false,
-  adjustFontFallback: false,
-});
-
 export const fontClassName = [
   newsreader.variable,
   inter.variable,
   jetbrains.variable,
-  notoSerif.variable,
-  notoSans.variable,
 ].join(" ");

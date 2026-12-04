@@ -55,7 +55,7 @@ export function SummaryView({
       <header className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <p className="eyebrow">{copy.day}</p>
-          <h1 className="enter serif mt-3 text-display">{formatKawara(summary.day, locale)}</h1>
+          <h1 className="enter serif mt-3 text-display">{formatKawara(summary.day)}</h1>
           {summary.headline ? <p className="serif mt-6 max-w-measure text-xl italic">{summary.headline.text}</p> : null}
         </div>
         <div className="lg:col-span-4">
@@ -66,11 +66,11 @@ export function SummaryView({
             </div>
             <div>
               <dt>{copy.framesWord}</dt>
-              <dd>{formatNumber(summary.coverage.frames, locale)} · {formatSpan(summary.coverage.audio_seconds, locale)}</dd>
+              <dd>{formatNumber(summary.coverage.frames, locale)} · {formatSpan(summary.coverage.audio_seconds)}</dd>
             </div>
             <div>
               <dt>{copy.expires}</dt>
-              <dd>{summary.day.replace("2026", "2027")}</dd>
+              <dd>{oneYearAfter(summary.day)}</dd>
             </div>
             <div>
               <dt>{copy.validationWord}</dt>
@@ -138,7 +138,7 @@ export function SummaryView({
             {summary.uncertain.map((item) => {
               const chips = claim(item);
               const best = item.citations.reduce((max, citation) => Math.max(max, citation.score), 0);
-              const reason = locale === "zh-CN" ? `证据偏弱（最高 ${best.toFixed(2)}）。` : `Evidence is weak (best match ${best.toFixed(2)}).`;
+              const reason = `Evidence is weak (best match ${best.toFixed(2)}).`;
               return (
                 <li key={item.id} className="uncertain-block border border-dashed border-uncertain-rule bg-paper p-5">
                   <UncertainBadge locale={locale} />
@@ -162,4 +162,12 @@ export function SummaryView({
       </p>
     </article>
   );
+}
+
+/** The showcase keeps a summarised day for one year. Handles any year, including leap days. */
+function oneYearAfter(day: string): string {
+  const date = new Date(`${day}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return "—";
+  date.setUTCFullYear(date.getUTCFullYear() + 1);
+  return date.toISOString().slice(0, 10);
 }

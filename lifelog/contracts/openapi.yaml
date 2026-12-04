@@ -607,7 +607,7 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/AskRequest'}
             examples:
-              screws: {value: {question: "我螺丝放哪了？", day: '2026-04-18', locale: zh-CN}}
+              screws: {value: {question: "Where did I put the screws?", day: '2026-04-18', locale: en}}
               afternoon: {value: {question: "What did that person say this afternoon?", day: '2026-04-18', from_ms: 1776538800000, to_ms: 1776567600000, locale: en}}
       responses:
         '200':
@@ -618,9 +618,9 @@ paths:
               examples:
                 answered:
                   value:
-                    question: "我螺丝放哪了？"
+                    question: "Where did I put the screws?"
                     status: answered
-                    answer: "下午 3:41 装螺丝的小铁盒放在工作台左侧红色工具箱的盖子上。"
+                    answer: "At 3:41 pm the small metal screw tray was on the lid of the red toolbox, on the left of the workbench."
                     score: 0.81
                     citations:
                       - evidence_id: det_01JD3V5W6X7Y8Z9A0B1C2D3E4F
@@ -698,8 +698,8 @@ paths:
                 reanalyze_days: {type: array, items: {type: string, format: date}, maxItems: 7}
             example:
               items:
-                - {label: screw tray, display_name: "螺丝盒", aliases: ["螺丝", screws], enabled: true}
-                - {label: keys, display_name: "钥匙", aliases: [key], enabled: true}
+                - {label: screw tray, display_name: "Screw tray", aliases: [screw, screws], enabled: true}
+                - {label: keys, display_name: "Keys", aliases: [key], enabled: true}
       responses:
         '200': {description: Saved, content: {application/json: {schema: {type: object, properties: {items: {type: array, items: {$ref: '#/components/schemas/WatchItem'}}}}}}}
   /objects/last-seen:
@@ -722,7 +722,7 @@ paths:
               example:
                 searched_days: 1
                 items:
-                  - watch_item: {id: wli_01JD3W0A1B2C3D4E5F6G7H8J9K, label: screw tray, display_name: "螺丝盒", aliases: ["螺丝", screws], enabled: true}
+                  - watch_item: {id: wli_01JD3W0A1B2C3D4E5F6G7H8J9K, label: screw tray, display_name: "Screw tray", aliases: [screw, screws], enabled: true}
                     status: seen
                     last_confident:
                       detection_id: det_01JD3V5W6X7Y8Z9A0B1C2D3E4F
@@ -739,7 +739,7 @@ paths:
                       place: {id: plc_01JD3X0A1B2C3D4E5F6G7H8J9K, name: Workshop, kind: manual}
                       caption: A red toolbox on a workbench with a small metal tray on its lid.
                     newer_uncertain: null
-                  - watch_item: {id: wli_01JD3Y0A1B2C3D4E5F6G7H8J9K, label: keys, display_name: "钥匙", aliases: [key], enabled: true}
+                  - watch_item: {id: wli_01JD3Y0A1B2C3D4E5F6G7H8J9K, label: keys, display_name: "Keys", aliases: [key], enabled: true}
                     status: not_seen
                     last_confident: null
                     newer_uncertain: null
@@ -1170,7 +1170,7 @@ components:
         from_ms: {type: integer}
         to_ms: {type: integer}
         all_days: {type: boolean, default: false, description: Search all retained days (day is ignored).}
-        locale: {type: string, enum: [zh-CN, en], default: zh-CN}
+        locale: {type: string, enum: [en, zh-CN], default: en}
         provider: {$ref: '#/components/schemas/LLMProvider'}
     AskResponse:
       type: object
