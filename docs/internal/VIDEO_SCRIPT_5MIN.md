@@ -1,47 +1,47 @@
-# 5 分钟教学视频脚本 | 5-Minute Build Video Script
+# 5-Minute Build Video Script
 
-> 目标观众：零基础社区老人 / 家属 / 志愿者。语速放慢，关键步骤给特写 + 字幕。
-> 画质要求不高，手机拍摄即可；必须配字幕。
+> Target audience: older community residents / family members / volunteers with no prior experience. Speak slowly; give key steps close-ups + subtitles.
+> Image quality does not need to be high; filming on a phone is fine. Subtitles are mandatory.
 
-## 0:00–0:30｜开场
+## 0:00–0:30 | Opening
 
-- **画面**：讲者出镜，手持组装好的眼镜。
-- **旁白**："大家好，我是 Dresden。这是一副帮助视障人士的 AI 眼镜，硬件成本不到 30 美元，设计和代码全部开源，**你自己也能做出来**。接下来 5 分钟，我带你从零把它组装好。"
-- **字幕条**：开源地址（GitHub 仓库链接）。
+- **Visual**: presenter on camera, holding the assembled glasses.
+- **Narration**: "Hello everyone, I'm Dresden. These are AI glasses that help visually impaired people. The hardware costs under US$30, and the design and code are all open source — **you can build them yourself too**. In the next 5 minutes I'll take you from nothing to a fully assembled pair."
+- **Caption bar**: open-source address (GitHub repository link).
 
-## 0:30–1:15｜物料展示
+## 0:30–1:15 | Parts overview
 
-- **画面**：按 BOM 表把物料一样样摆在桌上，镜头逐个扫过。
-- **旁白**："先点料。对照物料清单：摄像头、主控板、电池、扬声器，还有 3D 打印的下壳和上盖。一样样数齐再动手，装到一半缺件最耽误事。"
-- **备注**：BOM 表打印出来放在画面角落。
+- **Visual**: lay out the parts on the table one by one following the BOM; the camera pans across each item.
+- **Narration**: "First, check the parts. Go through the bill of materials: camera, main board, battery, speaker, and the 3D-printed bottom shell and top cover. Count everything before you start — finding a part missing halfway through wastes the most time."
+- **Note**: print the BOM and place it in a corner of the frame.
 
-## 1:15–3:15｜组装演示（加速 + 关键处暂停）
+## 1:15–3:15 | Assembly demonstration (sped up + paused at key points)
 
-- **画面**：组装过程 2 倍速播放，到下面三处**暂停 + 特写 + 字幕强调**：
-  1. 摄像头对准开口（"镜头歪了，后面识别全偏"）；
-  2. **电池最后接、注意极性**（"极性接反会烧板子，这一步最重要"）；
-  3. 上电自检三步（晃手测试播报 → 遮挡镜头 → 确认只说"我不确定"不给方向）。
-- **旁白**：按《组装步骤卡》Step 2–6 逐句讲解，每句不超过 15 个字。
+- **Visual**: assembly played at 2× speed, with **a pause + close-up + emphasised subtitle** at these three points:
+  1. Aligning the camera with the opening ("if the lens is crooked, all recognition afterwards is off");
+  2. **Connect the battery last, and mind the polarity** ("reversed polarity will burn the board — this is the most important step");
+  3. The three-step power-on self-test (wave a hand to test the announcement → cover the lens → confirm it only says "I'm not sure" and gives no direction).
+- **Narration**: walk through Steps 2–6 of the Assembly Step Card line by line, no more than 15 characters per line.
 
-## 3:15–4:15｜开机演示：三条真实规则
+## 3:15–4:15 | Power-on demonstration: three real rules
 
-- **画面**：第一视角 + 设备播报声音实录。
-- **旁白**："它会三件事：红灯说等待；近距离有障碍会提醒；**拿不准的时候，它只会说'我不确定'，绝不瞎指挥**。这条是它的铁律。"
+- **Visual**: first-person view + live recording of the device's spoken output.
+- **Narration**: "It does three things: a red light means wait; it warns you about obstacles at close range; **when it isn't sure, it only says 'I'm not sure' and never gives blind directions**. That last one is its iron rule."
 
-## 4:15–4:45｜安全声明（必须保留，不许剪掉）
+## 4:15–4:45 | Safety statement (must be kept; do not cut)
 
-- **画面**：讲者正对镜头，语气放稳。
-- **旁白**："重要的话说三遍：它是辅助工具，**不能替代盲杖和导盲犬**；不能帮你做过马路的决定；它不录像、不存你的任何信息。研究原型，安全第一。"
+- **Visual**: presenter facing the camera directly, in a steady tone.
+- **Narration**: "This is important enough to say three times: it is an aid, **it cannot replace a white cane or a guide dog**; it cannot make the decision to cross the road for you; it does not record video and does not store any of your information. It is a research prototype — safety first."
 
-## 4:45–5:00｜结尾
+## 4:45–5:00 | Closing
 
-- **画面**：开源仓库页面 + 社区活动照片。
-- **旁白**："设计文件、代码、今天用的所有清单都在开源仓库里，免费。你做出来了、修好了，欢迎回来告诉我。谢谢大家。"
-- **字幕条**：仓库链接 + 反馈渠道。
+- **Visual**: open-source repository page + photos from community sessions.
+- **Narration**: "The design files, the code and every list we used today are in the open-source repository, free. If you build one or fix one, please come back and tell me. Thank you, everyone."
+- **Caption bar**: repository link + feedback channel.
 
-## 拍摄备注
+## Filming notes
 
-- [ ] 全程字幕（中文，关键术语加英文）
-- [ ] 关键步骤给 3 秒以上特写
-- [ ] 播报声音实录，不要后期配音
-- [ ] 成片发出来后把链接贴到仓库 README
+- [ ] Subtitles throughout (Chinese, with key terms also in English)
+- [ ] At least 3 seconds of close-up on each key step
+- [ ] Record the device's spoken output live; no dubbing in post
+- [ ] Once the video is published, add its link to the repository README

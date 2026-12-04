@@ -1,64 +1,64 @@
-# AI Glasses「最小闭环」回访方案
+# AI Glasses "Minimum Closed Loop" Follow-up Visit Plan
 
-> 状态：草稿 v0.1，2026-09-25。Phase 0 交付物，待用户定稿。
-> 目标：在 10 月底前完成一次有记录的跟进闭环，产出可写入申请活动列表的诚实数字。
+> Status: draft v0.1, 2026-09-25. Phase 0 deliverable, awaiting the user's final sign-off.
+> Goal: complete one documented follow-up loop before the end of October and produce honest numbers that can go into the application activity list.
 
-## 约束
+## Constraints
 
-- 申请季：REA 11 月初 / RD 1 月初，不再参加任何竞赛。
-- 现实：单社区完全符合条件的老人比例不高；部分视障人士不愿参加；产品服务特定群体。方案不回避这些事实。
-- 地理：用户在美国，社区在中国 → 动作必须可远程完成，或有本地人落地。
+- Application season: REA early November / RD early January; no more competitions.
+- Reality: in a single community, the share of older residents who fully meet the criteria is not high; some visually impaired people do not want to take part; the product serves a specific group. The plan does not avoid these facts.
+- Geography: the user is in the US and the community is in China → every action must either be doable remotely or have a local person on the ground.
 
-## 目标
+## Objective
 
-和 **1 个最配合的居委会**完成：教学跟进 → 回访 → 可量化证据。产出 3 个诚实数字。
+With **the single most cooperative residents' committee**, complete: teaching follow-up → follow-up visit → quantifiable evidence. Produce 3 honest numbers.
 
-## 五步走
+## Five steps
 
-### Step 1：选 1 个最配合的居委会（用户定）
-标准：之前参与度最高、有愿意对接的工作人员、有 3–5 位明确表示愿意再参加的老人。
+### Step 1: Choose the single most cooperative residents' committee (the user decides)
+Criteria: highest prior engagement, a staff member willing to act as contact, and 3–5 older residents who have clearly said they would take part again.
 
-### Step 2：准备工具包（已起草，outbox/ 内）
-BOM 双语清单、组装步骤卡、故障一页纸，提前发给对接人。
+### Step 2: Prepare the kit (already drafted, in outbox/)
+Bilingual BOM list, assembly step card, one-page troubleshooting sheet; send them to the contact in advance.
 
-### Step 3：教学跟进（一次，60–90 分钟）
-不从零教，而是"上次教的还记得多少 + 这次解决 1–2 个实际卡点"。
+### Step 3: Teaching follow-up (once, 60–90 minutes)
+Do not teach from scratch; instead, "how much do you remember from last time + solve 1–2 real sticking points this time".
 
-### Step 4：回访（1–2 周后，30 分钟）
-- 请老人**独立复述 / 演示 2–3 个关键步骤**，记录：能独立完成 / 需提示 / 不能完成。
-- 回收匿名问卷（见 QUESTIONNAIRE.md，自愿）。
+### Step 4: Follow-up visit (1–2 weeks later, 30 minutes)
+- Ask the older residents to **independently recount / demonstrate 2–3 key steps**, and record: completed independently / needed prompting / could not complete.
+- Collect the anonymous questionnaire (see QUESTIONNAIRE.md; voluntary).
 
-### Step 5：证据整理（模板待做）
-一页纸：实到人数、独立复述人数、问卷回收数、1–2 句老人原话（匿名、经同意）。
+### Step 5: Compile the evidence (template still to be made)
+One page: number who attended, number who could recount the steps independently, number of questionnaires returned, 1–2 sentences quoted from older residents (anonymous, with consent).
 
-## 时间预算（用户总投入约 5–7 小时，分 4–6 周）
+## Time budget (total user input about 5–7 hours, over 4–6 weeks)
 
-| 环节 | 时间 |
+| Task | Time |
 |---|---|
-| 选社区 + 和对接人沟通 | 1–2 小时 |
-| 审核工具包 | 1 小时 |
-| 教学跟进 | 1.5–2 小时 |
-| 回访 | 1 小时 |
-| 审核证据一页纸 | 0.5 小时 |
+| Choose community + communicate with contact | 1–2 hours |
+| Review the kit | 1 hour |
+| Teaching follow-up | 1.5–2 hours |
+| Follow-up visit | 1 hour |
+| Review the one-page evidence summary | 0.5 hours |
 
-## 地理方案三选一（待用户定）
+## Geography: pick one of three (the user decides)
 
-- **A.** 用户远程视频连线主持，居委会对接人负责现场组织。
-- **B.** 用户写脚本 + 录 5 分钟教学视频，本地人代主持，用户远程回访。
-- **C.** 不做新活动，做"远程回访 + 工具包寄送"，证据为回访记录和签收。
+- **A.** The user hosts remotely by video call; the residents' committee contact organises things on site.
+- **B.** The user writes a script + records a 5-minute teaching video; a local person hosts in the user's place; the user does the follow-up visit remotely.
+- **C.** No new event; do a "remote follow-up visit + mailed kit". Evidence is the follow-up visit records and delivery receipts.
 
-## 证据指标（诚实版，申请用）
+## Evidence metrics (honest version, for applications)
 
-- 实到 X 人（应邀 Y 人，到场率照实写，备注"部分老人不愿参加"）。
-- 能独立复述关键步骤 X 人。
-- 回收匿名问卷 X 份。
-- 一句话：跟进后某位老人能独立完成某个步骤（匿名、经同意）。
+- X people attended (Y invited; report the attendance rate as it is, noting "some older residents did not want to take part").
+- X people could independently recount the key steps.
+- X anonymous questionnaires returned.
+- One sentence: after the follow-up, an older resident could complete a particular step independently (anonymous, with consent).
 
-**不写**：不写"影响 60 人"，不写"部署 X 台"，不写"满意度 100%"。
+**Do not write**: no "impacted 60 people", no "deployed X units", no "100% satisfaction".
 
-## 时间线（对齐总计划）
+## Timeline (aligned with the overall plan)
 
-- Phase 0（9/25–9/28）：本方案定稿，工具包 + Safety Note 上线。
-- Phase 1（9/29–10/5）：视频脚本定稿、问卷定稿、联系居委会。
-- Phase 2（10/6–10/19）：回访执行 + 问卷回收 + 脱敏报告上线。
-- Phase 3（10/20–11/1）：证据汇总 + 活动列表 150 字符版。
+- Phase 0 (9/25–9/28): finalise this plan; kit + Safety Note go live.
+- Phase 1 (9/29–10/5): finalise video script and questionnaire; contact the residents' committee.
+- Phase 2 (10/6–10/19): run the follow-up visit + collect questionnaires + publish the de-identified report.
+- Phase 3 (10/20–11/1): compile evidence + 150-character activity-list version.

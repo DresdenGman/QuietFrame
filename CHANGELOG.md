@@ -1,0 +1,78 @@
+# Changelog
+
+Project-level releases are described in `docs/RELEASE_*.md`. This file records
+changes since the last release.
+
+## Unreleased — English-only repository and a hardening pass (December 2026)
+
+### Language
+- The repository is now English-only. The one exception is a one-page Chinese
+  guide, [docs/README.zh-CN.md](docs/README.zh-CN.md).
+- Guidance messages, the demo dashboard, CLI output and spoken guidance are
+  English (default edge-tts voice: `en-US-AriaNeural`).
+- The Lifelog website and app drop the zh-CN locale and the language toggle.
+- The participant survey export is published as one English column block. The
+  49 Chinese-language responses were mapped to the identical English options
+  (multiple choice) or translated (open-ended answers); every published count
+  reproduces exactly. See [data/feedback/README.md](data/feedback/README.md).
+- Internal and community documents were translated; `docs/one-pagers/users-bilingual.md`
+  is now `docs/one-pagers/users.md`, and the residents'-committee outreach
+  drafts are `docs/internal/COMMUNITY_OFFICE_OUTREACH_*.md`.
+
+### Guidance engine and service
+- `Guidance` carries an explicit `suppressed` flag; speech and the dashboard no
+  longer compare message text to detect a suppressed repeat.
+- Booleans, strings and NaN as confidence or distance are rejected as invalid
+  (a `True` confidence previously counted as 1.0 and could issue a command).
+- Each hardware device has its own repeat-suppression history, so one unit can
+  no longer silence another's red-light warning.
+- Device tokens are compared in constant time.
+- The WebSocket reports invalid JSON or observations and stays open instead of
+  closing with a server error.
+- Camera-frame inference runs off the event loop.
+- `DELETE /api/events` clears the in-memory history and the dashboard cooldown.
+- `/api/health` reports the version, confidence gate and cooldown.
+- The dashboard is served with a strict Content-Security-Policy; all responses
+  carry `X-Content-Type-Options: nosniff`.
+- `AIGLASSES_MODE=hardware` without `DEVICE_INGEST_TOKEN` now fails at start-up
+  with instructions; malformed port and rate-limit values give readable errors.
+- The rate limiter forgets idle devices so memory stays bounded.
+- New regression tests (`tests/test_hardening.py`), including a test that the
+  navigation package never imports Lifelog.
+
+### Demo dashboard
+- Shows each observation's confidence against the 0.70 gate, marks suppressed
+  repeats, lists per-frame observations on the camera path, and restores the
+  event history on load.
+- Keyboard shortcuts 1–4, a skip link, visible focus, a light theme,
+  reduced-motion support, an honest offline state with automatic retry, and
+  camera release when the tab is hidden.
+- Fixed a style collision that laid out "status"-level results in one row.
+- New screen recording: `assets/demo-recording.gif`.
+
+### Lifelog website
+- Every page used to inline ~300 KB of featured-day frames and transcripts; the
+  evidence sheet now fetches `/evidence/en.json` on first open. The static
+  export shrank from about 636 MB to about 54 MB.
+- Navigation highlights the current page (trailing-slash mismatch fixed).
+- The timeline no longer swallows browser shortcuts (Cmd/Ctrl+P, Alt+Arrow) or
+  keys typed in dialogs.
+- Saved theme and large-text preferences apply before first paint.
+- Dark-theme calendar cells have readable text; the waveform follows the theme.
+- Per-page titles, an absolute Open Graph image URL, a generic 404 page, an
+  empty state on days without speakers, lazy-loaded images and thumbnail-sized
+  film-strip frames.
+- Cookies are scoped to the site path; the summary's expiry date is computed
+  instead of string-replaced; lint ignores the build output; CI runs unit tests.
+
+### Lifelog app
+- Version shown from `package.json`; fonts bundled instead of loaded from Google
+  Fonts; a restrictive Tauri CSP; keyboard-operable film strip; accessible
+  dialogs with focus management; system theme follows the OS live; values read
+  from local storage are validated; dead evidence-modal code removed.
+
+### Documentation and tooling
+- README: corrected the battery (36%, not 38%) and audio (28%, not 30%)
+  figures to match the survey data; fixed broken links.
+- Python 3.13 added to CI and classifiers; `ruff` lint runs in CI; console
+  scripts `quietframe-replay` and `quietframe-live`.

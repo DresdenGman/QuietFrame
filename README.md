@@ -11,7 +11,7 @@
 [![App v0.1.1](https://img.shields.io/badge/App-v0.1.1-1D4E46?style=flat-square)](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1)
 [![OSHWA Certified](https://img.shields.io/badge/OSHWA_Certified-US002879-1D4E46?style=flat-square)](https://certification.oshwa.org/list.html)
 
-**[▶ Open the Lifelog demo site](https://dresdengman.github.io/QuietFrame/) · [⬇ Download the app — v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1) · [🔧 Build guide](#64-build-one-yourself) · [中文版](docs/README.zh-CN.md)**
+**[▶ Open the Lifelog demo site](https://dresdengman.github.io/QuietFrame/) · [⬇ Download the app — v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1) · [🔧 Build guide](#64-build-one-yourself) · [Chinese guide](docs/README.zh-CN.md)**
 
 **Jump to:** [Build the glasses](#6-extension-one--navigation-glasses) · [Try Lifelog](#7-extension-two--lifelog) · [Current status](#4-honest-status)
 
@@ -38,7 +38,7 @@ This project exists to prove two things can be done differently:
 | 1 | **Cheap enough to copy** | A complete pair builds for **under US$35** in the US — **US$32.29** itemised part by part — and **under US$20** built in China. If a community cannot afford to replicate it, the design helps no one beyond its first owner — so everything needed to replicate it is published. | [BOM table](#63-cost-what-a-build-actually-runs) |
 | 2 | **Honest by design** | For a user who cannot verify a claim visually, a confident-sounding guess is worse than silence. So the system always states how sure it is, and treats that statement as binding: not sure enough means no guidance and no invented answer. (The **0.70** figure used by the navigation gate is an internal **decision threshold** — a cut-off the system applies to its own confidence score — not a calibrated probability of being correct.) | [One principle, two extensions](#3-one-principle-two-extensions) |
 
-The name says *for Navigation* because navigation is where the need is sharpest and the honesty requirement is strictest — but the project is not limited to navigation, and not limited to one group of people. Blind and low-vision users are its first owners and its final judges: if the system is honest enough for someone who cannot verify it visually, it is honest enough for anyone. [Who it is for →](#2-who-it-is-for)
+The project starts from navigation because that is where the need is sharpest and the honesty requirement is strictest — but the project is not limited to navigation, and not limited to one group of people. Blind and low-vision users are its first owners and its final judges: if the system is honest enough for someone who cannot verify it visually, it is honest enough for anyone. [Who it is for →](#2-who-it-is-for)
 
 This is a **research prototype**. It is not a medical device, and it must not replace a white cane, a guide dog, orientation-and-mobility training, personal judgment or traffic rules.
 
@@ -158,7 +158,7 @@ In August–November 2026, an anonymous bilingual survey collected **85 response
 Three findings set the project's priorities:
 
 - **Prompt accuracy is the central problem.** 48% of users said prompts were inaccurate or missed important information, and "more accurate prompts" was the single most-chosen improvement (29 of 85). A synthetic fixture eval counts false prompts and misses on generated lamps ([EVAL.md](docs/EVAL.md)); a separate local command can score a consented, redacted clip on one machine ([RECORDED_EVAL.md](docs/RECORDED_EVAL.md)). No stronger field claim is warranted — see the [roadmap](docs/ROADMAP.md).
-- **Battery and audio follow.** 38% of users found the battery did not last long enough (one reported under an hour of continuous use), and 30% found the audio or instructions unclear.
+- **Battery and audio follow.** 36% of users found the battery did not last long enough (one reported under an hour of continuous use), and 28% found the audio or instructions unclear.
 - **Continued use is weak, and it is reported here rather than smoothed over.** Of the 64 users, 9 still use the glasses, 19 use them less than before and 35 have stopped (one further response contradicts itself and is flagged in the full report).
 
 > "Reading medicine labels and bus stop signs for me."
@@ -210,7 +210,7 @@ flowchart TD
   <img src="assets/demo.gif" alt="Animation cycling through the demo's four scenes: a red light — 'Red light. Please stop and wait.'; an obstacle close ahead — 'Slow down and steer around it.'; a crosswalk — 'Keep your heading and confirm the signal.'; and a low-confidence detection — 'The situation ahead is uncertain', explicitly not a command" width="860" />
 </p>
 
-*The included demo in four scenes: sample observations and the guidance engine's actual answers, translated from the shipped Chinese interface. The last scene is the point of the project — a low-confidence detection is surfaced as uncertainty, never as a command.*
+*The included demo in four scenes: sample observations and the guidance engine's actual answers. The last scene is the point of the project — a low-confidence detection is surfaced as uncertainty, never as a command.*
 
 **Guidance behaviour** — observations carry a category and a confidence value, plus fields such as traffic-light state, obstacle distance or object label. Deterministic rules then apply:
 
@@ -221,7 +221,7 @@ flowchart TD
 - **Repetition:** the same guidance category is suppressed within a three-second cooldown.
 - **Invalid distances:** negative or non-finite obstacle distances produce a non-actionable status message, including from replay files.
 
-These rules respond to supplied observations; they do not prove a camera read the scene correctly. Guidance messages and the demo interface are in Chinese, as shipped; the documentation is primarily in English. **Data handling:** the demo keeps the latest 100 guidance events in process memory (timestamp, category, confidence, severity, actionability, message text) and clears them on restart; it retains no raw frames, audio, location or device IDs. [Architecture](docs/ARCHITECTURE.md) · [Device gateway](docs/HARDWARE_GATEWAY.md) · [Data boundaries](docs/DATA_BOUNDARIES.md)
+These rules respond to supplied observations; they do not prove a camera read the scene correctly. Guidance messages, the demo interface and all documentation are in English (a [one-page Chinese guide](docs/README.zh-CN.md) is the single exception). **Data handling:** the demo keeps the latest 100 guidance events in process memory (timestamp, category, confidence, severity, actionability, message text) and clears them on restart; it retains no raw frames, audio, location or device IDs. [Architecture](docs/ARCHITECTURE.md) · [Device gateway](docs/HARDWARE_GATEWAY.md) · [Data boundaries](docs/DATA_BOUNDARIES.md)
 
 **What the glasses are intended to help with** — and what this repository actually implements:
 
@@ -304,7 +304,7 @@ cp .env.example .env
 python main.py
 ```
 
-Open the [local dashboard](http://127.0.0.1:8081/) or the [interactive API docs](http://127.0.0.1:8081/docs). The dashboard sends sample observations through the guidance engine; its interface and guidance text are in Chinese, as shipped. An unedited screen recording of a live run is kept at [assets/demo-recording.gif](assets/demo-recording.gif).
+Open the [local dashboard](http://127.0.0.1:8081/) or the [interactive API docs](http://127.0.0.1:8081/docs). The dashboard sends sample observations through the guidance engine (keys <kbd>1</kbd>–<kbd>4</kbd> run the scenes), shows each confidence against the 0.70 gate, and marks repeats suppressed inside the cooldown. A screen recording of a live run is kept at [assets/demo-recording.gif](assets/demo-recording.gif).
 
 ```bash
 python -m aiglasses.replay demo/events.jsonl        # replay the included observations
@@ -397,8 +397,8 @@ Lifelog's interfaces are frozen as published contracts — prepared contract-fir
 | **Participant feedback** | [Results, method and limitations](docs/FEEDBACK.md) · [Raw responses and analysis](data/feedback/) · [Outcome cases](docs/OUTCOME_CASES.md) |
 | **Lifelog companion** | [Overview](lifelog/README.md) · [Demo site](https://dresdengman.github.io/QuietFrame/) · [App and downloads](lifelog/app/README.md) · [Architecture](lifelog/docs/ARCHITECTURE.md) · [Contracts](lifelog/docs/CONTRACTS.md) · [Data boundaries](lifelog/docs/LIFELOG_DATA_BOUNDARIES.md) |
 | **Build guide elsewhere** | [OER Commons](https://oercommons.org/courses/low-cost-ai-navigation-glasses-bilingual-build-guide-for-assistive-makers) · [MERLOT](https://www.merlot.org/merlot/viewMaterial.htm?id=824240304) · [Instructables](https://www.instructables.com/Low-Cost-AI-Navigation-Glasses-Build-an-Open-Sourc/) · [Thingiverse model](https://www.thingiverse.com/thing:7414404) |
-| **One-pagers** | [Users & community (bilingual)](docs/one-pagers/users-bilingual.md) · [Admissions](docs/one-pagers/admissions.md) · [Partners](docs/one-pagers/partners.md) |
-| **中文** | [中文项目介绍](docs/README.zh-CN.md) |
+| **One-pagers** | [Users & community](docs/one-pagers/users.md) · [Admissions](docs/one-pagers/admissions.md) · [Partners](docs/one-pagers/partners.md) |
+| **Chinese** | [One-page Chinese guide](docs/README.zh-CN.md) — the only non-English document in the repository |
 
 **Version labels — easy to mix up, so here they are in one place.**
 
@@ -406,7 +406,7 @@ Lifelog's interfaces are frozen as published contracts — prepared contract-fir
 |---|---|
 | **Package 0.1.0** | `ai-glasses-navigation-prototype` in [`pyproject.toml`](pyproject.toml) — the runnable guidance demo |
 | **Design v0.4** | The Continuous Facets enclosure study ([`design/LATEST.json`](design/LATEST.json) records `0.4.0` for the geometry and its renders, not for the Python package) |
-| **Python 3.10+** | `requires-python` in `pyproject.toml`; CI tests 3.10, 3.11 and 3.12 |
+| **Python 3.10+** | `requires-python` in `pyproject.toml`; CI tests 3.10, 3.11, 3.12 and 3.13 |
 | **Lifelog app 0.1.1** | The companion app in [`lifelog/app/`](lifelog/app/), versioned independently; installers published as [lifelog-v0.1.0](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.0) and [lifelog-v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1) |
 | **Project release v1.9.1** | Project-level releases of the whole repository: v1.8 (November 2026) first bundled the software demo, laptop camera path, v0.4 design, build kit and feedback report; v1.9 added the first measured camera evaluation, the priced reference build, and replication and battery-test protocols; v1.9.1 added the recorded demo and Zenodo archiving. [v1.9.1 notes](docs/RELEASE_v1.9.1.md) · [v1.9 notes](docs/RELEASE_v1.9.md) · [v1.8 notes](docs/RELEASE_v1.8.md) |
 

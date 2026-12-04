@@ -1,38 +1,38 @@
-# 居委会微信邀约（最终版，用户本人发送）
+# Residents' Committee WeChat Invitation (final version, sent by the user personally)
 
-> 使用方法：复制通用开头 + 按你选的方案保留对应段落（删掉另外两段）+ 通用结尾。
-> 把 [括号] 换成实际信息。不要群发，一家一家单独发。
-
----
-
-## 通用开头
-
-[ X]主任您好，我是 Dresden，之前在咱们社区做过 AI 助盲眼镜制作讲解的那个学生。
-
-我想在 10 月中旬左右再做一次小型的跟进，全程不收费，材料我这边准备。主要是想看看上次参加的叔叔阿姨们还记得多少、帮大家解决实际用的时候遇到的问题。
-
-##
-
-形式是这样的：我这边通过视频连线来讲，大概 1 小时，需要麻烦您这边帮忙约一下上次参加的老人、准备一间能投屏/放大画面的活动室，现场音响大一点就行（老人们听得清最重要）。另外需要一位工作人员现场帮忙签到、发一下问卷。
-
-##
-
-形式是这样的：我提前录好一段 5 分钟的教学视频，麻烦[ 代主持人名字]在社区里放给老人们看、再带大家讨论半小时（讨论提纲我写好给他/她，照着来就行）。需要麻烦您这边帮忙约一下上次参加的老人、准备一间能播放视频的活动室。
-
-##
-
-形式是这样的：我把新版的制作讲义和问卷寄给您，麻烦您转交给上次参加的叔叔阿姨们。过两周我再逐个打电话回访，每人十几分钟，问问他们记得多少、用的时候卡在哪。需要麻烦您帮忙转交一下材料、跟老人们先打个招呼。
-
-## 通用结尾
-
-您看 10 月中旬方便吗？对接哪位比较合适，我直接跟他/她对时间。谢谢您！
+> How to use: copy the common opening + keep the paragraph for the plan you chose (delete the other two) + the common closing.
+> Replace the [brackets] with the actual details. Do not mass-send; send to each committee individually.
 
 ---
 
-## 发送后记录
+## Common opening
 
-- 发送日期：
-- 社区 / 对接人：
-- 选用的方案：A / B / C
-- 回复情况：
-- 约定时间：
+Hello Director [ X ], I'm Dresden — the student who ran the session on making AI glasses for blind people here in our community.
+
+Around mid-October I'd like to do another small follow-up session. It's completely free, and I'll prepare the materials. Mainly I want to see how much the older residents who came last time still remember, and help everyone with problems they've run into when actually using it.
+
+## Plan A paragraph (remote video call)
+
+Here's how it would work: I'd teach over a video call, about 1 hour. I'd need to trouble you to help invite the older residents who came last time and prepare an activity room where the screen can be projected/enlarged, with the on-site speakers fairly loud (the most important thing is that the older residents can hear clearly). We'd also need one staff member on site to help with sign-in and hand out the questionnaire.
+
+## Plan B paragraph (recorded video + local host)
+
+Here's how it would work: I'd record a 5-minute teaching video in advance, and ask [ stand-in host's name ] to play it for the older residents in the community and then lead a half-hour discussion (I'll write the discussion outline for him/her — just follow it). I'd need to trouble you to help invite the older residents who came last time and prepare an activity room where the video can be played.
+
+## Plan C paragraph (mailed materials + phone follow-up)
+
+Here's how it would work: I'd mail you the new version of the making handouts and the questionnaire, and ask you to pass them on to the older residents who came last time. Two weeks later I'd call each of them for a follow-up, ten-odd minutes per person, to ask how much they remember and where they got stuck when using it. I'd need to trouble you to help pass on the materials and let the older residents know in advance.
+
+## Common closing
+
+Would mid-October work for you? Who would be the best person to coordinate with? I'll arrange the time with them directly. Thank you!
+
+---
+
+## Record after sending
+
+- Date sent:
+- Community / contact:
+- Plan chosen: A / B / C
+- Response:
+- Agreed time:

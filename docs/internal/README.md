@@ -8,8 +8,8 @@ Public project documentation stays in `docs/` outside this folder (build guide, 
 
 | File | What it is |
 |---|---|
-| [JUWEIHUI_OUTREACH_DRAFT.md](JUWEIHUI_OUTREACH_DRAFT.md) | Early outreach message draft |
-| [JUWEIHUI_OUTREACH_FINAL.md](JUWEIHUI_OUTREACH_FINAL.md) | Later outreach message draft |
+| [COMMUNITY_OFFICE_OUTREACH_DRAFT.md](COMMUNITY_OFFICE_OUTREACH_DRAFT.md) | Early outreach message draft |
+| [COMMUNITY_OFFICE_OUTREACH_FINAL.md](COMMUNITY_OFFICE_OUTREACH_FINAL.md) | Later outreach message draft |
 | [PLAN_A_REMOTE.md](PLAN_A_REMOTE.md) | Remote follow-up option |
 | [PLAN_B_VIDEO.md](PLAN_B_VIDEO.md) | Recorded-video follow-up option |
 | [PLAN_C_MAIL.md](PLAN_C_MAIL.md) | Mail-and-callback follow-up option |

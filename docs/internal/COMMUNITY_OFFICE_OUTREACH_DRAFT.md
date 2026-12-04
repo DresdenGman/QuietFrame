@@ -1,27 +1,27 @@
-# 居委会跟进邀约（微信消息草稿，用户发送）
+# Residents' Committee Follow-up Invitation (WeChat message draft, sent by the user)
 
-> 说明：由用户本人通过微信发给居委会对接人。语气：学生、客气、具体、不给对方压力。
-> 发送前把 [括号] 里的内容换成实际信息。
-
----
-
-[ X ]主任您好，我是 Dresden，之前在咱们社区做过 AI 助盲眼镜制作讲解的那个学生。
-
-我想在 10 月中旬左右，再来做一次小型的跟进活动，大概 1 小时，主要是两件事：
-1. 看看上次参加的叔叔阿姨们还记得多少制作步骤；
-2. 帮大家解决实际用的时候遇到的问题（比如哪里卡住了、哪里不好用）。
-
-全程不收费，材料和讲义我这边准备好带过去，现场大概需要一位工作人员帮忙组织一下签到。
-
-想先问下您这边 10 月中旬方不方便？对接哪位比较合适，我直接跟他/她对时间。
-
-谢谢您！
+> Note: sent by the user personally via WeChat to the residents' committee contact. Tone: a student — polite, specific, no pressure on the recipient.
+> Before sending, replace the content in [brackets] with the actual details.
 
 ---
 
-## 发送后记录（用户填）
+Hello Director [ X ], I'm Dresden — the student who ran the session on making AI glasses for blind people here in our community.
 
-- 发送日期：
-- 对接人：
-- 回复情况：
-- 约定的时间：
+Around mid-October I'd like to come back for a small follow-up session, about 1 hour, mainly for two things:
+1. To see how many of the making steps the older residents who came last time still remember;
+2. To help everyone with problems they've run into when actually using it (for example, where they got stuck or what doesn't work well).
+
+It's completely free of charge. I'll prepare the materials and handouts and bring them along; on the day we'd probably need one staff member to help organise sign-in.
+
+Could I first ask whether mid-October is convenient for you? Who would be the best person to coordinate with? I'll arrange the time with them directly.
+
+Thank you!
+
+---
+
+## Record after sending (filled in by the user)
+
+- Date sent:
+- Contact:
+- Response:
+- Agreed time:
