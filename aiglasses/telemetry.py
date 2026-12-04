@@ -36,4 +36,12 @@ class EventLog:
         return event
 
     def recent(self, limit: int = 20) -> list[dict]:
+        if limit <= 0:
+            return []
         return [asdict(event) for event in list(self._events)[-limit:]][::-1]
+
+    def clear(self) -> None:
+        self._events.clear()
+
+    def __len__(self) -> int:
+        return len(self._events)

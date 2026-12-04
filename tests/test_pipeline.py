@@ -31,31 +31,31 @@ class CollectingSpeech:
 
 def test_selection_prefers_a_red_light_over_a_higher_confidence_obstacle():
     observations = [
-        Observation("obstacle", 0.99, label="行人"),
+        Observation("obstacle", 0.99, label="pedestrian"),
         Observation("traffic_light", 0.80, light_state="red"),
     ]
     guidance, chosen = select_guidance(GuidanceEngine(), observations, now=0)
     assert chosen.kind == "traffic_light"
     assert guidance.actionable
-    assert "红灯" in guidance.message
+    assert "Red light" in guidance.message
 
 
 def test_low_confidence_with_a_tiny_distance_is_still_not_a_command():
     guidance, _chosen = select_guidance(
         GuidanceEngine(),
-        [Observation("obstacle", 0.20, distance_m=0.2, label="不明物体")],
+        [Observation("obstacle", 0.20, distance_m=0.2, label="unknown object")],
         now=0,
     )
     assert not guidance.actionable
-    assert "不确定" in guidance.message
-    assert "近距离" not in guidance.message
+    assert "uncertain" in guidance.message
+    assert "close ahead" not in guidance.message
 
 
 def test_an_empty_frame_is_non_actionable_status():
     guidance, chosen = select_guidance(GuidanceEngine(), [], now=0)
     assert chosen is None
     assert not guidance.actionable
-    assert "没有形成可用观察" in guidance.message
+    assert "No usable observation" in guidance.message
 
 
 def test_uncertainty_is_spoken_but_not_repeated_inside_the_cooldown():
@@ -70,8 +70,8 @@ def test_uncertainty_is_spoken_but_not_repeated_inside_the_cooldown():
     assert [row["actionable"] for row in rows] == [False, False, False]
     assert [row["spoken"] for row in rows] == [True, False, True]
     assert speech.lines == [rows[0]["message"], rows[2]["message"]]
-    assert "不确定" in speech.lines[0]
-    assert "向左" not in speech.lines[0]
+    assert "uncertain" in speech.lines[0]
+    assert "turn left" not in speech.lines[0]
 
 
 def test_repeat_suppression_is_printed_and_not_spoken():
@@ -81,13 +81,13 @@ def test_repeat_suppression_is_printed_and_not_spoken():
     assert rows[0]["actionable"] is True
     assert rows[0]["spoken"] is True
     assert rows[1]["actionable"] is False
-    assert "抑制" in rows[1]["message"]
+    assert "suppressed" in rows[1]["message"]
     assert rows[1]["spoken"] is False
     assert speech.lines == [rows[0]["message"]]
 
 
 def test_suppressed_text_is_not_an_utterance():
-    assert utterance_for(Guidance("status", "相同提示已抑制。", False)) is None
+    assert utterance_for(Guidance("status", "Repeated message suppressed.", False)) is None
 
 
 def test_text_only_runner_does_not_mark_rows_as_spoken():
@@ -176,7 +176,7 @@ def test_synthetic_cli_prints_one_actionable_red_and_no_other_commands(capsys):
     assert "not a certified navigation aid" in captured.err.lower()
     rows = [json.loads(line) for line in captured.out.splitlines() if line.startswith("{")]
     assert rows[0]["actionable"] is True
-    assert "红灯" in rows[0]["message"]
+    assert "Red light" in rows[0]["message"]
     assert all(row["actionable"] is False for row in rows[1:])
     assert all(row["spoken"] is False for row in rows)
     assert all(item["distance_m"] is None for row in rows for item in row["observations"])

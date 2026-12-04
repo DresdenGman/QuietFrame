@@ -1,7 +1,7 @@
 import pytest
 
 from aiglasses.adapters import ObservationSource, VisionAdapter
-from aiglasses.guidance import GuidanceEngine, Observation
+from aiglasses.guidance import GuidanceEngine
 from aiglasses.pipeline import FrameObservationSource
 from aiglasses.vision import (
     Detection,
@@ -42,19 +42,19 @@ def test_person_box_omits_distance_and_does_not_warn_as_near():
         Detection("person", 0.91, bbox=(0, 0, 20, 40)),
     ])
     assert observations[0].kind == "obstacle"
-    assert observations[0].label == "行人"
+    assert observations[0].label == "pedestrian"
     assert observations[0].distance_m is None
     result = GuidanceEngine().assess(observations[0], now=0)
     assert result.actionable
-    assert "近距离" not in result.message
+    assert "close ahead" not in result.message
 
 
 def test_low_confidence_person_is_not_a_command():
     observation = map_detections_to_observations([Detection("person", 0.42)])[0]
     result = GuidanceEngine().assess(observation, now=0)
     assert not result.actionable
-    assert "不确定" in result.message
-    assert "向左" not in result.message and "向右" not in result.message
+    assert "uncertain" in result.message
+    assert "turn left" not in result.message and "turn right" not in result.message
 
 
 def test_traffic_light_without_a_color_stays_unknown():
@@ -64,7 +64,7 @@ def test_traffic_light_without_a_color_stays_unknown():
     assert observation.light_state == "unknown"
     result = GuidanceEngine().assess(observation, now=0)
     assert not result.actionable
-    assert "请停下" not in result.message
+    assert "stop and wait" not in result.message
 
 
 def test_auto_detector_uses_yolox_only_when_the_file_exists(tmp_path):
@@ -122,13 +122,13 @@ def test_clear_red_lamp_is_actionable_and_a_green_lamp_is_not():
     assert red_rows[0].confidence >= 0.70
     red_guidance = GuidanceEngine().assess(red_rows[0], now=0)
     assert red_guidance.actionable
-    assert "红灯" in red_guidance.message
+    assert "Red light" in red_guidance.message
 
     assert green_rows[0].light_state == "green"
     assert green_rows[0].confidence >= 0.70
     green_guidance = GuidanceEngine().assess(green_rows[0], now=0)
     assert not green_guidance.actionable
-    assert "无法判断" in green_guidance.message
+    assert "cannot be confirmed" in green_guidance.message
 
 
 def test_weak_or_ambiguous_lamps_do_not_become_stop_commands():
@@ -138,7 +138,7 @@ def test_weak_or_ambiguous_lamps_do_not_become_stop_commands():
     for frame in (yellow, speck, red_square(), conflicting_lamps()):
         guidance, observations = _guide(adapter, frame)
         assert not guidance.actionable
-        assert "请停下" not in guidance.message
+        assert "stop and wait" not in guidance.message
         assert all(item.distance_m is None for item in observations)
 
 
@@ -149,7 +149,7 @@ def test_encoded_red_lamp_round_trips_through_analyze():
     observations = LocalVisionAdapter().analyze(encoded.tobytes())
     guidance = GuidanceEngine().assess(observations[0], now=0)
     assert guidance.actionable
-    assert "红灯" in guidance.message
+    assert "Red light" in guidance.message
 
 
 def test_garbage_bytes_do_not_invent_an_observation():
@@ -195,7 +195,7 @@ def test_yellow_crop_cannot_authorize_a_crossing():
     result = GuidanceEngine().assess(observation, now=0)
     assert observation.light_state == "unknown"
     assert not result.actionable
-    assert "请停下" not in result.message
+    assert "stop and wait" not in result.message
 
 
 def test_oversized_decoded_image_is_rejected():
@@ -232,7 +232,7 @@ def test_missing_yolox_weights_do_not_fall_back_to_a_silent_command(tmp_path):
 
 
 def _blank():
-    cv2 = require_opencv()
+    require_opencv()
     import numpy as np
 
     return np.zeros((32, 32, 3), dtype=np.uint8)

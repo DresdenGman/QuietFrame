@@ -16,7 +16,6 @@ from aiglasses.eval.harness import (
 from aiglasses.guidance import GuidanceEngine
 from tests.conftest import require_opencv
 
-
 CLEAR_LAMP_CLIPS = ("red-lamp-center", "red-lamp-offset", "green-lamp", "conflicting-lamps")
 
 
@@ -110,7 +109,7 @@ def test_red_square_stays_a_weak_detection_blocked_by_the_rule(report):
     assert frame["confidence"] == pytest.approx(0.446, abs=0.05)
     assert frame["confidence"] < 0.70
     assert frame["guidance"]["actionable"] is False
-    assert "请停下" not in frame["guidance"]["message"]
+    assert "stop and wait" not in frame["guidance"]["message"]
 
 
 def test_green_lamp_is_seen_and_withheld_by_the_rule(report):
@@ -120,7 +119,7 @@ def test_green_lamp_is_seen_and_withheld_by_the_rule(report):
     assert frame["guidance_outcome"] == "true_negative"
     assert frame["separation"] == "rule_withheld"
     assert frame["guidance"]["actionable"] is False
-    assert "无法判断" in frame["guidance"]["message"]
+    assert "cannot be confirmed" in frame["guidance"]["message"]
 
 
 def test_repeat_cooldown_suppresses_only_the_middle_frame(report):
@@ -131,8 +130,8 @@ def test_repeat_cooldown_suppresses_only_the_middle_frame(report):
     ]
     assert clip["actionable_messages"] == 2
     assert clip["suppressed_repeats"] == 1
-    assert "红灯" in clip["frames"][0]["guidance"]["message"]
-    assert "抑制" in clip["frames"][1]["guidance"]["message"]
+    assert "Red light" in clip["frames"][0]["guidance"]["message"]
+    assert "suppressed" in clip["frames"][1]["guidance"]["message"]
     assert clip["frames"][2]["guidance"]["actionable"] is True
 
 
@@ -141,7 +140,7 @@ def test_green_cooldown_does_not_suppress_a_later_red(report):
     assert clip["frames"][0]["separation"] == "rule_withheld"
     assert clip["frames"][1]["guidance_outcome"] == "true_positive"
     assert clip["frames"][1]["guidance"]["actionable"] is True
-    assert "红灯" in clip["frames"][1]["guidance"]["message"]
+    assert "Red light" in clip["frames"][1]["guidance"]["message"]
 
 
 def test_object_absence_frames_invent_nothing(report):

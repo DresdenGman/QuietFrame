@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         # Floor is requires-python in pyproject.toml. Keep this list in sync.
-        python-version: ["3.10", "3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -21,6 +21,7 @@ jobs:
       - run: python -m pip install '.[dev,vision]'
       # Installation verifies the distributable package; `python -m` keeps
       # the invocation consistent with local development.
+      - run: python -m ruff check aiglasses tests scripts data/feedback main.py
       - run: python -m pytest -p no:cacheprovider
       # Generated lamp fixtures only. No weight download. Exit 1 if locked counts move.
       - run: python -m aiglasses.eval --output demo_output/perception_eval.json --csv demo_output/perception_eval.csv

@@ -5,7 +5,6 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-
 import pytest
 
 from aiglasses.eval.harness import SUMMARY_KEYS, load_manifest, validate_manifest
@@ -442,16 +441,16 @@ def test_generated_stills_reuse_the_synthetic_counters(tmp_path):
     assert [frame["source_name"] for frame in signals["frames"]] == ["00.png", "01.png", "02.png"]
     assert signals["frames"][0]["confidence"] == pytest.approx(0.873, abs=0.03)
     assert signals["frames"][0]["guidance_outcome"] == "true_positive"
-    assert "红灯" in signals["frames"][0]["guidance"]["message"]
+    assert "Red light" in signals["frames"][0]["guidance"]["message"]
     assert signals["frames"][1]["separation"] == "rule_withheld"
-    assert "无法判断" in signals["frames"][1]["guidance"]["message"]
+    assert "cannot be confirmed" in signals["frames"][1]["guidance"]["message"]
     assert signals["frames"][2]["perception_outcome"] == "true_negative"
     assert signals["frames"][2]["label_confidence"] == "uncertain"
     repeat = report["clips"][1]
     assert [frame["guidance_outcome"] for frame in repeat["frames"]] == [
         "true_positive", "suppressed_repeat", "true_positive",
     ]
-    assert "抑制" in repeat["frames"][1]["guidance"]["message"]
+    assert "suppressed" in repeat["frames"][1]["guidance"]["message"]
     square = report["clips"][2]["frames"][0]
     assert square["perception_outcome"] == "weak_spurious"
     assert square["separation"] == "rule_blocked_weak"

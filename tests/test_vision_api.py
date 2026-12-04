@@ -23,11 +23,11 @@ def test_health_keeps_the_demo_hardware_free_and_refuses_a_certification_claim()
 def test_dashboard_still_has_the_scenario_buttons_and_the_camera_trial():
     page = client().get("/")
     assert page.status_code == 200
-    assert "安全提示演示台" in page.text
-    assert "红灯" in page.text
-    assert "低置信度" in page.text
-    assert "使用摄像头拍一帧" in page.text
-    assert "不是经过认证的导航辅助" in page.text
+    assert "Safety guidance demo" in page.text
+    assert "Red light" in page.text
+    assert "Low confidence" in page.text
+    assert "Capture one camera frame" in page.text
+    assert "not a certified navigation aid" in page.text
 
 
 def test_json_sent_to_the_frame_endpoint_is_not_treated_as_guidance():
@@ -90,14 +90,14 @@ def test_red_lamp_upload_returns_an_urgent_prompt_without_pixels_in_the_log(monk
     assert first.status_code == 200
     payload = first.json()
     assert payload["actionable"] is True
-    assert "红灯" in payload["message"]
+    assert "Red light" in payload["message"]
     assert "notice" in payload
-    assert "认证" in payload["notice"]
+    assert "certified" in payload["notice"]
     assert payload["observations"][0]["distance_m"] is None
     assert set(payload["event"]) == {"timestamp", "kind", "confidence", "level", "actionable", "message"}
     assert second.status_code == 200
     assert second.json()["actionable"] is False
-    assert "抑制" in second.json()["message"]
+    assert "suppressed" in second.json()["message"]
 
 
 def test_speck_upload_is_not_a_command():
@@ -105,7 +105,7 @@ def test_speck_upload_is_not_a_command():
     response = client().post("/api/vision/frame", content=body, headers={"content-type": "image/png"})
     assert response.status_code == 200
     assert response.json()["actionable"] is False
-    assert "请停下" not in response.json()["message"]
+    assert "stop and wait" not in response.json()["message"]
 
 
 def test_garbage_image_is_a_client_error():

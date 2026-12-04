@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from dataclasses import asdict
 from pathlib import Path
 
 from .guidance import GuidanceEngine, Observation
@@ -18,7 +19,7 @@ def replay_events(path: Path, engine: GuidanceEngine | None = None) -> list[dict
             observation = Observation(**json.loads(line))
         except (TypeError, json.JSONDecodeError) as error:
             raise ValueError(f"Invalid event on line {number}") from error
-        outputs.append({"line": number, **engine.assess(observation).__dict__})
+        outputs.append({"line": number, **asdict(engine.assess(observation))})
     return outputs
 
 

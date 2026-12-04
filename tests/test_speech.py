@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from aiglasses.adapters import SpeechSink
 from aiglasses.speech import (
     EdgeSpeech,
     Pyttsx3Speech,
@@ -9,7 +10,6 @@ from aiglasses.speech import (
     SpeechDependencyError,
     resolve_speech,
 )
-from aiglasses.adapters import SpeechSink
 
 
 def test_silent_speech_is_the_default_and_matches_the_contract():
@@ -17,7 +17,7 @@ def test_silent_speech_is_the_default_and_matches_the_contract():
     assert isinstance(speech, SilentSpeech)
     assert isinstance(speech, SpeechSink)
     assert speech.enabled is False
-    speech.speak("红灯，请停下等待。")
+    speech.speak("Red light. Please stop and wait.")
 
 
 def test_unknown_tts_is_rejected():
@@ -47,9 +47,9 @@ def test_edge_speech_plays_injected_audio_without_a_network_call():
         Path(path).write_bytes(b"ID3fake")
 
     played = []
-    speech = EdgeSpeech(voice="zh-CN-XiaoxiaoNeural", synthesizer=synthesize, player=played.append)
-    speech.speak("红灯，请停下等待。")
-    assert seen["text"] == "红灯，请停下等待。"
+    speech = EdgeSpeech(voice="en-US-AriaNeural", synthesizer=synthesize, player=played.append)
+    speech.speak("Red light. Please stop and wait.")
+    assert seen["text"] == "Red light. Please stop and wait."
     assert played[0].endswith(".mp3")
 
 
@@ -66,8 +66,8 @@ def test_pyttsx3_uses_the_injected_engine():
             self.waited = True
 
     engine = FakeEngine()
-    Pyttsx3Speech(factory=lambda: engine).speak("请谨慎确认。")
-    assert engine.said == ["请谨慎确认。"]
+    Pyttsx3Speech(factory=lambda: engine).speak("Please check carefully.")
+    assert engine.said == ["Please check carefully."]
     assert engine.waited
 
 

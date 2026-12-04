@@ -45,15 +45,15 @@ COCO_LABELS = (
 # the guidance engine already includes them (the near-obstacle warning). The
 # camera path leaves distance empty, so that warning cannot fire from vision.
 OBSTACLE_LABELS = {
-    "person": "行人",
-    "bicycle": "自行车",
-    "car": "汽车",
-    "motorcycle": "摩托车",
-    "bus": "公交车",
-    "train": "火车",
-    "truck": "卡车",
-    "dog": "狗",
-    "stop sign": "停车标志",
+    "person": "pedestrian",
+    "bicycle": "bicycle",
+    "car": "car",
+    "motorcycle": "motorcycle",
+    "bus": "bus",
+    "train": "train",
+    "truck": "truck",
+    "dog": "dog",
+    "stop sign": "stop sign",
 }
 TRAFFIC_LIGHT_LABELS = {"traffic light", "traffic_light"}
 
