@@ -53,7 +53,7 @@ changes since the last release.
 ### Lifelog website
 - Every page used to inline ~300 KB of featured-day frames and transcripts; the
   evidence sheet now fetches `/evidence/en.json` on first open. The static
-  export shrank from about 636 MB to about 54 MB.
+  export shrank from about 636 MB to about 46 MB.
 - Navigation highlights the current page (trailing-slash mismatch fixed).
 - The timeline no longer swallows browser shortcuts (Cmd/Ctrl+P, Alt+Arrow) or
   keys typed in dialogs.

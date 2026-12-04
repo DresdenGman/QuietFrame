@@ -41,9 +41,17 @@ Perspective camera, revised lighting, material variation and more detailed gener
 ![Housing and camera detail](../design/v0.4/presentation/11_material_detail.png)
 [Editable scene, render script and consistency record](../design/v0.4/presentation/README.md).
 
+## Worn concept studies
+
+These two are **generated design-study images**, not Blender renders of the v0.4 mesh and not photographs. They explore how a future one-piece enclosure could look when worn; the person shown is not a project participant. The current hardware remains the earlier prototype and the v0.4 enclosure study above.
+
+![Concept render of the wraparound bar worn, front view](../assets/concept/worn-concept-front.jpg)
+
+![Concept render of the wraparound bar worn, side view](../assets/concept/worn-concept-side.jpg)
+
 ## Image provenance
 
-The concept drawing was made during design exploration. Every image above was subsequently rendered from the actual v0.4 mesh, with consistent geometry across angles. The scenes, [original nine-image manifest](../design/v0.4/render_manifest.json) and [two-image photography manifest](../design/v0.4/presentation/photography_manifest.json) are included so that others can inspect or reproduce them. No identifiable community participants or fabricated endorsements appear in this gallery.
+The concept drawing was made during design exploration. Every numbered image above was subsequently rendered from the actual v0.4 mesh, with consistent geometry across angles. The scenes, [original nine-image manifest](../design/v0.4/render_manifest.json) and [two-image photography manifest](../design/v0.4/presentation/photography_manifest.json) are included so that others can inspect or reproduce them. No identifiable community participants or fabricated endorsements appear in this gallery.
 
 ## Social preview
 
