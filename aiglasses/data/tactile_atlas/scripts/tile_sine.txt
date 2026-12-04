@@ -1,0 +1,5 @@
+This is the sine tile, for the swap frame. Braille reads: sine.
+The cord is one period of sine, from negative pi to pi. It crosses the axis at the origin, rises to the right, and falls to the left.
+Cosine is not a separate tile. Both waves are on the full trig plate.
+
+This plate is a prototype. It has not been tested with students.

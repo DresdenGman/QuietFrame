@@ -1,0 +1,9 @@
+This is the saddle. Large print: SADDLE. Braille: saddle.
+The function is z equals x squared minus y squared.
+Find the cone. It sits on the pass in the middle. That point is not a peak and not a pit.
+From the cone, two opposite directions climb, and the other two descend. The high corners and the low corners alternate around the edge.
+If you trace a path that stays high, you are on the ridge. If you trace a path that falls away, you are in the channel. Both paths cross at the cone.
+The post at the near left is the height gauge, with rings, same idea as on the bowl.
+The tone file is the slice through the middle of the patch.
+
+This plate is a prototype. It has not been tested with students.

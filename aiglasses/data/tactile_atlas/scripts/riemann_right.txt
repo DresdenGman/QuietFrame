@@ -1,0 +1,9 @@
+This is the right sum. Large print: RIGHT SUM. Braille: right sum.
+Same cord, y equals x squared, from 0 to 4. Four flat rectangles, with a gap between them. This time the height comes from the right end of each interval: 1, 4, 9, and 16. A filled rectangle shorter than 6 millimeters is drawn at 6, so the first one is a little taller than the true height 1. Each filled rectangle is at least 3 millimeters taller than the one before it.
+The cord is still the round line. The rectangles are the flat blocks. Because the curve is climbing, each flat top is above the cord on that interval, except where they meet at the right edge.
+As on the left sum, the horizontal ticks are at 1, 2, 3, and 4, and only 1 has a braille number; there was no clear room for 2, 3, and 4. The vertical axis is marked 4, 8, and 16.
+The sum is 30, which is more than 64 thirds. The left plate was short. This one is tall.
+The tone file plays the cord, then the four heights.
+AP Calculus Unit 6, topic 6.2.
+
+This plate is a prototype. It has not been tested with students.

@@ -1,0 +1,9 @@
+This is the zeta surface. Large print: ZETA SURFACE. Braille: zeta surface.
+The patch is part of the critical strip. Left to right is the real part, sigma, from near 0 to near 1. Near to far is the imaginary part, t, from 12 to 30.
+Height is not the raw size of zeta. It is a logarithm of one plus that size, stretched to about twelve millimeters. The logarithm keeps the trenches feelable. Without it, the peaks would swamp them.
+The trenches that run across the middle of the patch are the zeros on the critical line. Your finger drops into a trench and climbs out the other side.
+The pole of zeta, at 1, is outside this window on purpose.
+The post at the near left gauges the compressed height, not a raw modulus.
+The tone file is one left-to-right slice through the middle of the strip. The plate is a visualization.
+
+This plate is a prototype. It has not been tested with students.

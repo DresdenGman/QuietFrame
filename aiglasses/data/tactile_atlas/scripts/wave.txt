@@ -1,0 +1,9 @@
+This is the wave. Large print: WAVE. Braille: wave.
+The function is z equals sine of x, times cosine of y.
+Trace a row from left to right, about halfway back. You should feel a rise and a fall, like the sine cord on the trig plate.
+Move one valley farther from you and trace again. The rise and the fall have swapped. Peaks and pits alternate across the patch.
+There is no single high point. There is a grid of them.
+The post at the near left gauges the height from a pit floor to a peak.
+The tone file is the slice closest to y equals zero, which is a sine wave.
+
+This plate is a prototype. It has not been tested with students.

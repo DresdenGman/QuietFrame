@@ -1,0 +1,8 @@
+This is the swap frame. Large print: SWAP FRAME. Braille: frame.
+The middle of the plate is a shallow bay. A function tile drops into it.
+Three round pins stand in the bay. Each tile has three holes. The tile's clipped corner matches the clipped corner of the bay, so the tile only sits one way: braille toward you.
+The fit clearance was drawn for a 0.4 millimeter nozzle and has not been checked on a real printer. If a tile is tight, do not sand the braille. The notes explain the clearance.
+The tiles in this set are linear, quadratic, cubic, and sine. Swap them to feel how the cord changes while the frame stays put.
+There is no tone file for the empty frame. Each tile has its own.
+
+This plate is a prototype. It has not been tested with students.

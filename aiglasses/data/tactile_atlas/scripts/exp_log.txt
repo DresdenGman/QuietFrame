@@ -1,0 +1,8 @@
+This is the exponential and logarithm plate. Large print: EXP AND LOG. Braille: exp and log.
+Three textures share the window. The smooth cord is the exponential, e to the x. The beads are the natural log, only on the right of the vertical axis, where x is positive. The ladder of crossbars is the straight line y equals x. The key calls that ladder rule.
+The scales match, so the ladder really is the mirror line. Where you can feel both the cord and the beads, they are reflections of each other across the ladder.
+The exponential is always above the horizontal axis. It climbs and leaves through the top of the window. The log crosses the horizontal axis at x equals 1, and it falls as you move left toward the vertical axis. It is not drawn for negative x.
+Ticks mark units. Braille marks minus 1 on the horizontal axis and 1 on the vertical axis. The ticks at x equals 1, and at y equals minus 1 and 2, have no number, because there was no clear room for them.
+The tone file plays the exponential, then the log, then the mirror line.
+
+This plate is a prototype. It has not been tested with students.

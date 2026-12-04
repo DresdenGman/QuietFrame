@@ -1,0 +1,9 @@
+This is the zeta line. Large print: ZETA LINE. Braille: zeta line.
+The cord is the size of the Riemann zeta function along the critical line, the numbers one half plus i t, for t from 10 to 40.
+When the cord comes down to the horizontal axis, zeta is zero there. A cone marks each of those dips. In this window there are six cones. They are the first six zeros on the critical line.
+Between the cones the cord rises into hills. The hills are not the same height. That unevenness is part of the function, not a printing flaw.
+The horizontal axis runs from t equals 10 at the left end to t equals 40 at the right end, with ticks at 20 and 30. None of these numbers is written in braille on this plate. 10 and 40 are the ends of the axis, and there was no clear room for 20 and 30. The cones are where to count from.
+The vertical scale is fit to the window. A hill that feels twice as tall is about twice the modulus, within that scaling.
+The tone file follows the cord from t equals 10 to t equals 40. Pitch drops toward each cone. This is a picture. It is not a proof about where the zeros lie.
+
+This plate is a prototype. It has not been tested with students.

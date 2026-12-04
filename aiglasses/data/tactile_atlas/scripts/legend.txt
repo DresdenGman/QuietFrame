@@ -1,0 +1,17 @@
+This is the legend. It teaches the textures used on every other plate.
+Hold the plate with the notch on the near edge, toward you, a little to the right.
+The clipped corner is then the far right corner.
+At the near left, a round dome is the home mark. It is on every full plate.
+Just above that dome, braille reads: legend. Above the braille, the large print reads LEGEND.
+The empty square at the far left is a label window. The inside is flat on purpose, so a sticker or a tag can be added later. Nothing is fixed there now.
+To the right of the window is a raised bar exactly twenty millimeters long, with the large print 20 beside it.
+In the middle are the textures, each with a braille name.
+The low flat bar is the axis.
+The taller smooth cord is the main curve.
+The separate round beads are a second curve, so two graphs can share a plate.
+The short crossbars, like a ladder, are a third line. On the exponential plate that ladder is the mirror line.
+The round dome in the last row is the origin, where the axes cross.
+The pointed cone is a special point: a place a tangent touches, or a zero.
+The left edge has two dovetail slots and the right edge has two tongues. Tongues fit the next plate's slots. Any full plate fits any other. A suggested order is in the project notes.
+
+This plate is a prototype. It has not been tested with students.

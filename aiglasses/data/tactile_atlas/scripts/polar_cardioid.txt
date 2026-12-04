@@ -1,0 +1,8 @@
+This is the cardioid. Large print: CARDIOID. Braille: cardioid.
+This plate is a polar graph. The origin dome is the pole. Two low rings sit at r equals 1 and r equals 2. Eight low spokes run out from the pole, one every 45 degrees. The rings and the spokes are thinner and shorter than the cord.
+Theta 0 is the ray to the right. Angles increase counterclockwise. 90 degrees is the ray pointing away from you. Braille numbers mark 0 and 180. 90 and 270 do not get numbers. Each would have to sit straight past the end of its own spoke, and there is no room there: 90 would sit on the scale bar, and 270 would run into the space kept clear above the title. The spokes are still there.
+The tall cord is r equals 1 plus cosine theta. At the right, r is 2, the outer ring. At the far ray, r is 1. At the left, r is 0, so the cord comes into the pole and makes a cusp.
+The tone file plays the radius as the angle goes from 0 to a full turn. Pitch follows r. It is not a left-to-right sweep of x.
+AP Calculus BC, Unit 9, Parametric Equations, Polar Coordinates, and Vector-Valued Functions, topic 9.7. Calculus AB does not include this unit.
+
+This plate is a prototype. It has not been tested with students.

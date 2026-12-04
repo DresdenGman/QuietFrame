@@ -1,0 +1,9 @@
+This is the scatter plate. Large print: SCATTER. Braille: scatter.
+Beside the title, the large print reads MADE UP, and the braille reads: made up. These eight points are not measurements. They were typed in so the least-squares line would be exactly y equals x plus 1.
+The domes are the points. Reading x from 1 through 8, the y values are 3, 2, 3, 6, 7, 6, 7, and 10.
+The ladder is the least-squares line, y equals x plus 1. It is lower than the domes, and it stops short of each dome so you can feel the point by itself. The scales match, so that slope feels like 45 degrees.
+On the horizontal axis, ticks sit at 2, 4, 6, and 8. Braille marks 6 and 8; there was no clear room for 2 and 4. On the vertical axis, braille marks 2, 6, and 10.
+The tone file plays the eight points as separate notes, left to right, then the line.
+AP Statistics, from the Course and Exam Description effective Fall 2026, Unit 5, Regression Analysis, topic 5.5, Least-Squares Regression. The 2019 description called this Unit 2, Exploring Two-Variable Data.
+
+This plate is a prototype. It has not been tested with students.

@@ -1,0 +1,9 @@
+This is the tangent plate. Large print: TANGENT. Braille: tangent.
+The smooth cord is the parabola y equals x squared. The ladder is a straight line, the tangent at x equals 1.
+Find the cone. That point is where the ladder touches the cord. They meet at one place and do not cross there. The value is 1, and the slope of the ladder is 2, because the derivative of x squared is 2 x, and x is 1.
+Trace the cord. It is curved. Trace the ladder. It is straight, and it keeps that same steepness on both sides of the cone.
+The key names them: curve, and slope.
+On the vertical axis, braille marks 2. The tick at y equals 4, and the tick at x equals 2, have no number, and the cone has no braille word beside it, because there was no clear room.
+The tone file plays the parabola first, then the straight tangent.
+
+This plate is a prototype. It has not been tested with students.

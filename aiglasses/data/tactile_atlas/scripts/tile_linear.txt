@@ -1,0 +1,7 @@
+This is the linear tile. It drops into the swap frame. The clipped corner of the tile matches the clipped corner of the bay, and the braille faces you.
+Braille reads: linear.
+The cord is y equals x, the same identity line as the full linear plate, on a smaller window.
+Three holes take the three pins. Do not force a tile that does not sit flat.
+The tone file is the same line, left to right.
+
+This plate is a prototype. It has not been tested with students.

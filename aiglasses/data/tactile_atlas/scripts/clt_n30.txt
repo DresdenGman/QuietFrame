@@ -1,0 +1,8 @@
+This is the thirty-draw plate. Large print: THIRTY DRAWS. Braille: thirty draws.
+Same population, same axis, same exact convolution, now for the mean of 30 draws. The variance is the population variance divided by 30.
+The bars make a narrow mound near 1.05: short, then taller, then tallest, then shorter again. That is the bell. The same 25 and 50 percent ticks are on this plate, so a bar here that matches a bar on the population plate is the same probability, not a bar that was stretched to fill the plate.
+The mean is still exactly 21 twentieths. Bins are one fifth wide, centered on multiples of one fifth, so the tallest bar sits on the 1 tick. Bins under probability 0.01 are omitted. The variance is the population variance divided by 30.
+The tone file plays the remaining bins from left to right.
+AP Statistics, Fall 2026 Unit 2, topic 2.12, Sampling Distributions and the Central Limit Theorem.
+
+This plate is a prototype. It has not been tested with students.
