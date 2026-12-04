@@ -15,7 +15,7 @@ from .speech import SilentSpeech, utterance_for
 
 NO_OBSERVATION = Guidance(
     "status",
-    "这一帧没有形成可用观察，请谨慎确认周围环境。",
+    "No usable observation in this frame. Please check your surroundings carefully.",
     False,
 )
 
@@ -135,6 +135,7 @@ def iter_guidance(
             "level": guidance.level,
             "message": guidance.message,
             "actionable": guidance.actionable,
+            "suppressed": guidance.suppressed,
             "spoken": spoken,
         }
 

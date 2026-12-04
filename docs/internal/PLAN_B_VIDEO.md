@@ -1,41 +1,41 @@
-# 方案 B：录播视频 + 本地人代主持（一页纸）
+# Plan B: Recorded Video + Local Stand-in Host (one-pager)
 
-> 状态：待用户拍板。证据强度：中强。
+> Status: awaiting the user's decision. Evidence strength: moderately strong.
 
-## 流程
+## Process
 
-1. 用户按《5 分钟教学视频脚本》录制教学视频（手机拍即可，配字幕）。
-2. 本地代主持人（家人/朋友/之前认识的志愿者）在社区播放视频 + 带 30 分钟讨论：回忆步骤、收集卡点问题。
-3. 1–2 周后用户远程回访 30 分钟：独立复述 2–3 个关键步骤（记录：能独立完成 / 需提示 / 不能完成），回收问卷。
+1. The user records the teaching video following the 5-Minute Build Video Script (filming on a phone is fine; add subtitles).
+2. A local stand-in host (family member/friend/a volunteer known from before) plays the video in the community + leads a 30-minute discussion: recalling the steps and collecting sticking points.
+3. 1–2 weeks later the user does a 30-minute remote follow-up visit: independently recount 2–3 key steps (record: completed independently / needed prompting / could not complete) and collect the questionnaires.
 
-## 谁做什么
+## Who does what
 
-| 角色 | 负责 |
+| Role | Responsible for |
 |---|---|
-| 用户 | 录制视频、写讨论提纲、远程回访、整理证据 |
-| 本地代主持人 | 播放视频、带讨论、发问卷、拍照记录（需经同意） |
-| 居委会对接人 | 约老人、场地 |
+| User | Recording the video, writing the discussion outline, remote follow-up visit, compiling evidence |
+| Local stand-in host | Playing the video, leading the discussion, handing out questionnaires, taking photos (with consent) |
+| Residents' committee contact | Inviting older residents, venue |
 
-## 时间线
+## Timeline
 
-- 9/28 前：定社区、定代主持人（最好是之前就认识、靠谱的人）
-- 10/5 前：视频录好、工具包寄达、代主持人看过讨论提纲
-- 10/12–10/16：播放 + 讨论（60 分钟）
-- 10/20–10/26：远程回访（30 分钟）
-- 10/31 前：脱敏证据成稿
+- By 9/28: settle the community and the stand-in host (ideally someone known from before and reliable)
+- By 10/5: video recorded, kit delivered, stand-in host has read the discussion outline
+- 10/12–10/16: screening + discussion (60 minutes)
+- 10/20–10/26: remote follow-up visit (30 minutes)
+- By 10/31: de-identified evidence write-up finished
 
-## 需要的材料
+## Materials needed
 
-- 教学视频文件（U 盘 + 网盘链接双备份）
-- 讨论提纲打印版（给代主持人，写细：每个问题怎么问、答不上来怎么记）
-- 工具包打印版 × 应邀人数 + 2 备用、问卷纸质版、签到表、笔
-- 现场：播放设备 + 音响
+- Teaching video file (USB drive + cloud-drive link, double backup)
+- Printed discussion outline (for the stand-in host; written in detail: how to ask each question, how to record it when nobody can answer)
+- Printed kit × number invited + 2 spares, paper questionnaires, sign-in sheet, pens
+- On site: playback device + speakers
 
-## 风险 / 注意事项
+## Risks / points to watch
 
-- 代主持人讲解深度不如用户本人 → 讨论提纲要写到"照着念就行"的程度；留"答不上来就记下来、转交 Dresden"的口子。
-- 视频是单向的 → 现场讨论至少 30 分钟，不能放完就散。
-- 代主持人的时间/意愿是最大变量 → 提前确认，准备一个备选人。
-- **诚实备注**：单社区完全符合条件的老人不多、有人会拒绝参加——应邀/实到人数照实记录，不美化。
+- The stand-in host can't explain things in as much depth as the user → write the discussion outline to the level of "just read it out"; leave an outlet of "if you can't answer, write it down and pass it to Dresden".
+- The video is one-way → on-site discussion must be at least 30 minutes; people should not just leave once it finishes.
+- The stand-in host's time/willingness is the biggest variable → confirm in advance and have a backup person.
+- **Honesty note**: a single community has few older residents who fully meet the criteria, and some will decline to take part — record the numbers invited/attending as they are, without embellishment.
 
-## 用户时间投入：约 4–5 小时（含录制）
+## User time required: about 4–5 hours (including recording)

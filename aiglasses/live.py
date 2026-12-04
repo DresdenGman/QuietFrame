@@ -92,7 +92,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--detector", choices=("heuristic", "yolox", "auto"))
     parser.add_argument("--weights", type=Path, help="Optional YOLOX ONNX file")
     parser.add_argument("--tts", choices=("none", "edge", "pyttsx3"))
-    parser.add_argument("--voice", help="Voice name for edge-tts, such as zh-CN-XiaoxiaoNeural")
+    parser.add_argument("--voice", help="Voice name for edge-tts, such as en-US-AriaNeural")
     parser.add_argument("--max-frames", type=int, default=0, help="Stop after this many processed frames. 0 runs until the source ends.")
     parser.add_argument("--stride", type=int, default=8, help="Process every Nth captured frame. Ignored for a still image.")
     parser.add_argument("--min-confidence", type=float, default=0.70)

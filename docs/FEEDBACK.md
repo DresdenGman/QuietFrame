@@ -133,7 +133,7 @@ These three findings — accuracy first, battery second, audio clarity third —
 
 ## What respondents said
 
-Quoted only where the respondent agreed to anonymous quotation (see above). Chinese answers are given in the original with an English translation.
+Quoted only where the respondent agreed to anonymous quotation (see above). Answers written in Chinese are given in English translation and marked "(translated from Chinese)".
 
 **Where it helped**
 
@@ -146,13 +146,11 @@ Quoted only where the respondent agreed to anonymous quotation (see above). Chin
 > "Finding my cup and keys on the dining table quickly."
 > — Respondent who kept a pair, rated 5/5, still using
 
-> "在楼道里走路能提前报前面堆着的纸箱，摸着确实在那，免得踢到绊脚。"
-> — *"Walking along the corridor, it told me about the stacked boxes ahead in time — I felt them, and they were there — so I did not trip over them."*
-> — Respondent who kept a pair, rated 5/5, still using
+> "Walking along the corridor, it told me about the stacked boxes ahead in time — I felt them, and they were there — so I did not trip over them."
+> — Respondent who kept a pair, rated 5/5, still using (translated from Chinese)
 
-> "最近在家里找东西，会先听它说，再自己确认。不是每次都急着问家人了，算是多一个办法。"
-> — *"When I look for things at home now, I listen to it first and then check myself. I no longer have to rush to ask my family every time — it is one more way to manage."*
-> — Home user, rated 5/5, still using
+> "When I look for things at home now, I listen to it first and then check myself. I no longer have to rush to ask my family every time — it is one more way to manage."
+> — Home user, rated 5/5, still using (translated from Chinese)
 
 > "Followed the README to build a working prototype; the 1.5m obstacle alert works reliably for indoor walking."
 > — Builder who used the online guide, rated 4/5
@@ -161,9 +159,8 @@ Quoted only where the respondent agreed to anonymous quotation (see above). Chin
 
 The guidance rules treat a green light as informational only — the device must never decide that crossing is safe. One respondent describes exactly that behaviour, and their reaction is the point:
 
-> "过马路只说绿灯请自己看，心里还是犯嘀咕，不敢光凭它走。"
-> — *"At the crossing it only says 'green light — check for yourself'. I still feel uneasy about it; I would not cross on its word alone."*
-> — Respondent who tried the glasses, rated 3/5
+> "At the crossing it only says 'green light — check for yourself'. I still feel uneasy about it; I would not cross on its word alone."
+> — Respondent who tried the glasses, rated 3/5 (translated from Chinese)
 
 A navigation aid that leaves the crossing decision with the user is less impressive in a demo and safer in the street. This response is evidence the boundary is visible to users, not just written in the code.
 
@@ -175,9 +172,8 @@ A navigation aid that leaves the crossing decision with the user is less impress
 > "Ribbon cables come loose easily when handling the frames, and wrong screw torque can split the printed brow."
 > — Assembly-session participant, rated 5/5
 
-> "就试了那一次，桌上的东西没有全报出来。中间连接还断了一下，工作人员弄好才接着试，回来以后就没再用了。"
-> — *"I only tried it that once. It did not name everything on the table, and the connection dropped in the middle — a staff member fixed it before I could continue. I have not used it since I came home."*
-> — Assembly-session participant, rated 1/5, stopped using
+> "I only tried it that once. It did not name everything on the table, and the connection dropped in the middle — a staff member fixed it before I could continue. I have not used it since I came home."
+> — Assembly-session participant, rated 1/5, stopped using (translated from Chinese)
 
 ## Limitations of this data
 
@@ -194,9 +190,9 @@ Read these results with the following in mind:
 
 | File | Contents |
 |---|---|
-| [participant-feedback-survey-responses-2026.csv](../data/feedback/participant-feedback-survey-responses-2026.csv) | Raw survey export, byte-for-byte as provided (85 responses, bilingual columns; the complete export replaced the earlier 72-response file on 5 November 2026) |
+| [participant-feedback-survey-responses-2026.csv](../data/feedback/participant-feedback-survey-responses-2026.csv) | Survey export, 85 responses in one English column block (the complete export replaced the earlier 72-response file on 5 November 2026). The 49 Chinese-language responses are published in English: multiple-choice answers mapped to the identical English option, open-ended answers translated — see the [data README](../data/feedback/README.md). Every count below reproduces exactly |
 | [summary.json](../data/feedback/summary.json) | Every count published on this page |
-| [analyze_feedback.py](../data/feedback/analyze_feedback.py) | Standard-library script that merges the bilingual columns and regenerates the summary |
+| [analyze_feedback.py](../data/feedback/analyze_feedback.py) | Standard-library script that normalises the answer labels and regenerates the summary |
 | [make_charts.py](../data/feedback/make_charts.py) | Chart script (matplotlib) that renders the four charts from `summary.json` |
 
 Individual moments behind these numbers: [Outcome cases](OUTCOME_CASES.md) — seven cases from consenting respondents, each published with the friction the same respondent reported.

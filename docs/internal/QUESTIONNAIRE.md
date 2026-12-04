@@ -1,41 +1,41 @@
-# 回访问卷（草稿 v0.1，2026-09-25）
+# Follow-up Questionnaire (draft v0.1, 2026-09-25)
 
-> 设计原则：匿名、自愿、不记名；问题短、字大，适合老人；**诚实反映现实**——有人不愿参加、有人记不住，都是正常数据，照实记录。
-> 形式：纸质为主（字大），也可由志愿者代读代填。回收后脱敏汇总，原始问卷不公开。
+> Design principles: anonymous, voluntary, no names; short questions in large type, suitable for older residents; **reflect reality honestly** — some people not wanting to take part and some not remembering are both normal data, recorded as they are.
+> Format: mainly paper (large type); a volunteer may also read the questions aloud and fill in answers on the respondent's behalf. After collection, results are de-identified and summarised; the original questionnaires are not made public.
 
-**卷首语（印在问卷顶部）：**
-> 这份问卷匿名、自愿填写，不记名字，不影响您参加任何活动。我们想了解上次的眼镜制作讲解对您有没有用、哪里不清楚，以便改进。谢谢您！
+**Opening note (printed at the top of the questionnaire):**
+> This questionnaire is anonymous and voluntary. It does not ask for your name and will not affect your participation in any activity. We would like to know whether last time's session on making the glasses was useful to you and what was unclear, so we can improve. Thank you!
 
-## 问卷题目
+## Questions
 
-**Q1. 您之前参加过我们的 AI 眼镜制作讲解吗？**
-□ 参加过　　□ 没参加过
+**Q1. Have you previously attended our session on making the AI glasses?**
+□ Yes    □ No
 
-**Q2. 如果没参加或没继续，是什么原因？（可多选）**
-□ 时间不方便　　□ 不太感兴趣　　□ 觉得自己用不上
-□ 身体原因　　□ 其他：________
+**Q2. If you didn't attend or didn't continue, why not? (Select all that apply)**
+□ Time not convenient    □ Not very interested    □ Don't think I'd use it
+□ Health reasons    □ Other: ________
 
-**Q3. 您现在能独立说出组装的关键步骤吗？**
-□ 能说出 3 步以上　　□ 能说出 1–2 步　　□ 说不出来
+**Q3. Can you now name the key assembly steps on your own?**
+□ I can name 3 or more steps    □ I can name 1–2 steps    □ I can't name any
 
-**Q4. 上次讲解后，您自己动手试过吗？**
-□ 试过，成功了　　□ 试过，卡住了（卡在哪一步：________）
-□ 还没试过
+**Q4. After the last session, did you try it hands-on yourself?**
+□ Tried it, and it worked    □ Tried it, but got stuck (at which step: ________)
+□ Haven't tried yet
 
-**Q5. 您觉得这个眼镜在什么情况下最有用？（开放，可代填）**
+**Q5. In what situations do you think these glasses are most useful? (Open-ended; may be filled in on your behalf)**
 ________________________________________
 
-**Q6. 您觉得它在什么情况下帮不上忙？（开放，可代填）**
+**Q6. In what situations do you think they can't help? (Open-ended; may be filled in on your behalf)**
 ________________________________________
 
-**Q7. 如果有下一次活动，您愿意参加吗？**
-□ 愿意　　□ 不愿意　　□ 看情况
+**Q7. If there is another session, would you be willing to attend?**
+□ Yes    □ No    □ Depends
 
 ---
 
-## 回收与记录规范
+## Collection and recording rules
 
-- 只记录：**发出 X 份、回收 X 份**；每题的选项分布如实统计。
-- 开放题原话引用需经本人同意，匿名处理（如"某位 70 岁的参与者"）。
-- **不计算"满意度百分比"**，不写"好评率"——样本小、自愿填写，算出来也没有意义，招生官看得出。
-- 原始问卷由居委会对接人保管，不上传公开仓库；公开的只是脱敏汇总数字。
+- Record only: **X issued, X returned**; tally the answer distribution for each question as it is.
+- Quoting answers to open-ended questions requires the person's consent and is anonymised (e.g. "a 70-year-old participant").
+- **Do not calculate a "satisfaction percentage"** and do not write a "positive-review rate" — the sample is small and voluntary, so such a figure would be meaningless, and admissions officers can tell.
+- The original questionnaires are kept by the residents' committee contact and are not uploaded to the public repository; only the de-identified summary numbers are made public.

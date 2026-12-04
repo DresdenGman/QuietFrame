@@ -1,145 +1,312 @@
-const result = document.querySelector('#result');
-const statusText = document.querySelector('#status-text');
-const mode = document.querySelector('#mode');
-const history = document.querySelector('#history');
-const fileInput = document.querySelector('#frame-file');
-const preview = document.querySelector('#preview');
-const still = document.querySelector('#still');
-const snap = document.querySelector('#snap');
-const cameraButton = document.querySelector('#use-camera');
-const speakToggle = document.querySelector('#speak-toggle');
+'use strict';
 
-const levelTitle = { urgent: '需要立即注意', navigation: '导航提示', status: '状态提示' };
-const actionableNote = '此提示通过置信度与重复提醒策略。';
-const withheldNote = '系统没有把此结果作为确定动作指令。';
+const $ = (selector) => document.querySelector(selector);
 
+const el = {
+  result: $('#result'),
+  resultLabel: $('#result-label'),
+  resultTitle: $('#result-title'),
+  resultDetail: $('#result-detail'),
+  meter: $('#result-meter'),
+  meterFill: $('#meter-fill'),
+  meterGate: $('#meter-gate'),
+  meterText: $('#meter-text'),
+  statusDot: $('#status-dot'),
+  statusText: $('#status-text'),
+  mode: $('#mode'),
+  gate: $('#gate'),
+  version: $('#version'),
+  history: $('#history'),
+  clearHistory: $('#clear-history'),
+  fileInput: $('#frame-file'),
+  preview: $('#preview'),
+  still: $('#still'),
+  snap: $('#snap'),
+  observations: $('#observations'),
+  cameraButton: $('#use-camera'),
+  speakToggle: $('#speak-toggle'),
+};
+
+const LEVEL_TITLE = { urgent: 'Needs attention now', navigation: 'Navigation', status: 'Status' };
+const LEVEL_SHORT = { urgent: 'URGENT', navigation: 'NAV', status: 'STATUS' };
+const KIND_NAME = { traffic_light: 'traffic light', obstacle: 'obstacle', crosswalk: 'crosswalk' };
+const NOTE = {
+  actionable: 'Passed the confidence gate and repeat suppression, so it was issued as guidance.',
+  withheld: 'The system did not turn this result into an instruction.',
+  suppressed: 'The same guidance was issued within the cooldown, so it is not repeated.',
+};
+const SPEAK_KEY = 'quietframe.speak';
+
+let minConfidence = 0.7;
 let cameraStream = null;
 let stillUrl = '';
+let healthTimer = null;
 
-function renderResult(level, title, message, detail) {
-  result.className = `result ${level}`;
-  result.replaceChildren();
-  const label = document.createElement('p');
-  label.className = 'label';
-  label.textContent = title;
-  const heading = document.createElement('h2');
-  heading.textContent = message;
-  const note = document.createElement('p');
-  note.textContent = detail;
-  result.append(label, heading, note);
+// ---------- rendering ----------
+
+function renderResult({ level = 'neutral', label, title, detail, confidence, suppressed = false }) {
+  el.result.className = `result ${level}${suppressed ? ' suppressed' : ''}`;
+  el.resultLabel.textContent = label;
+  el.resultTitle.textContent = title;
+  el.resultDetail.textContent = detail;
+  renderMeter(confidence);
 }
 
-function showGuidance(guidance) {
-  renderResult(
-    guidance.level,
-    levelTitle[guidance.level] || '状态提示',
-    guidance.message,
-    guidance.actionable ? actionableNote : withheldNote,
-  );
+function renderMeter(confidence) {
+  if (typeof confidence !== 'number' || Number.isNaN(confidence)) {
+    el.meter.hidden = true;
+    return;
+  }
+  const pass = confidence >= minConfidence;
+  el.meter.hidden = false;
+  el.meterFill.style.width = `${Math.round(confidence * 100)}%`;
+  el.meterFill.classList.toggle('pass', pass);
+  el.meterGate.style.left = `${minConfidence * 100}%`;
+  el.meterText.textContent = `Confidence ${confidence.toFixed(2)} ${pass ? '≥' : '<'} gate ${minConfidence.toFixed(2)}${pass ? '' : ' — reported as uncertain only'}`;
 }
 
-async function checkHealth() {
-  const response = await fetch('/api/health');
-  if (!response.ok) throw new Error('health unavailable');
-  const health = await response.json();
-  statusText.textContent = '系统就绪';
-  mode.textContent = `${health.mode.toUpperCase()} MODE`;
-}
-
-async function sendObservation(payload) {
-  const response = await fetch('/api/observations', {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload),
+function showGuidance(guidance, confidence) {
+  const detail = guidance.suppressed
+    ? NOTE.suppressed
+    : guidance.actionable ? NOTE.actionable : NOTE.withheld;
+  renderResult({
+    level: guidance.level,
+    label: guidance.suppressed ? 'Repeat suppressed' : (LEVEL_TITLE[guidance.level] || 'Status'),
+    title: guidance.message,
+    detail,
+    confidence,
+    suppressed: guidance.suppressed,
   });
-  if (!response.ok) throw new Error('observation rejected');
-  return response.json();
+}
+
+function showError(title, detail) {
+  renderResult({ label: 'No guidance', title, detail });
+}
+
+function formatTime(iso) {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime())
+    ? ''
+    : date.toLocaleTimeString('en-GB', { hour12: false });
+}
+
+function historyItem(event) {
+  const item = document.createElement('li');
+  const time = document.createElement('span');
+  time.className = 'time';
+  time.textContent = formatTime(event.timestamp);
+  const level = document.createElement('span');
+  level.className = `lvl ${event.level}`;
+  level.textContent = LEVEL_SHORT[event.level] || event.level;
+  const text = document.createElement('span');
+  const kind = KIND_NAME[event.kind] || event.kind;
+  text.textContent = `${event.message} (${kind} · ${Number(event.confidence).toFixed(2)})`;
+  item.append(time, level, text);
+  return item;
+}
+
+function setEmptyHistory() {
+  const empty = document.createElement('li');
+  empty.className = 'empty';
+  empty.textContent = 'No guidance events yet';
+  el.history.replaceChildren(empty);
 }
 
 function addHistory(event) {
   if (!event) return;
-  if (history.textContent.includes('尚无提示事件')) history.replaceChildren();
-  const item = document.createElement('li');
-  item.textContent = `${event.level.toUpperCase()} · ${event.message}`;
-  history.prepend(item);
+  el.history.querySelector('.empty')?.remove();
+  el.history.prepend(historyItem(event));
+  while (el.history.children.length > 100) el.history.lastElementChild.remove();
+}
+
+function renderObservations(observations) {
+  el.observations.replaceChildren();
+  if (!Array.isArray(observations) || observations.length === 0) {
+    el.observations.hidden = true;
+    return;
+  }
+  for (const observation of observations) {
+    const item = document.createElement('li');
+    const kind = KIND_NAME[observation.kind] || observation.kind;
+    const extra = observation.light_state ? ` · ${observation.light_state}` : '';
+    item.textContent = `${kind}${extra} · confidence ${Number(observation.confidence).toFixed(2)}`;
+    el.observations.append(item);
+  }
+  el.observations.hidden = false;
+}
+
+// ---------- network ----------
+
+async function api(path, options = {}) {
+  const response = await fetch(path, options);
+  const payload = response.status === 204 ? null : await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const detail = typeof payload?.detail === 'string' ? payload.detail : `Request rejected (HTTP ${response.status})`;
+    const error = new Error(detail);
+    error.status = response.status;
+    throw error;
+  }
+  return payload;
+}
+
+function setStatus(state, text) {
+  el.statusDot.dataset.state = state;
+  el.statusText.textContent = text;
+}
+
+async function checkHealth() {
+  try {
+    const health = await api('/api/health');
+    minConfidence = typeof health.min_confidence === 'number' ? health.min_confidence : minConfidence;
+    setStatus('ok', 'Ready');
+    el.mode.textContent = `${String(health.mode).toUpperCase()} MODE`;
+    el.gate.textContent = `Gate ${minConfidence.toFixed(2)}`;
+    el.mode.hidden = false;
+    el.gate.hidden = false;
+    el.version.textContent = health.version ? `v${health.version}` : '';
+    if (healthTimer) {
+      clearInterval(healthTimer);
+      healthTimer = null;
+      loadHistory();
+    }
+    return true;
+  } catch {
+    setStatus('offline', 'Service not reachable — run python main.py in a terminal. Retrying…');
+    if (!healthTimer) healthTimer = setInterval(checkHealth, 5000);
+    return false;
+  }
+}
+
+async function loadHistory() {
+  try {
+    const events = await api('/api/events?limit=100');
+    if (!events.length) return setEmptyHistory();
+    el.history.replaceChildren(...events.map(historyItem));
+  } catch {
+    // History is a convenience; the page still works without it.
+  }
 }
 
 function setBusy(busy) {
-  document.querySelectorAll('button').forEach((item) => { item.disabled = busy; });
+  document.querySelectorAll('main button').forEach((button) => { button.disabled = busy; });
+  el.result.setAttribute('aria-busy', String(busy));
 }
 
-function speakIfEnabled(message) {
-  if (!speakToggle.checked || !message || message === '相同提示已抑制。' || !window.speechSynthesis) return;
+function speakIfEnabled(guidance) {
+  if (!el.speakToggle.checked || guidance.suppressed || !guidance.message || !window.speechSynthesis) return;
   try {
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(message);
-    utterance.lang = 'zh-CN';
+    const utterance = new SpeechSynthesisUtterance(guidance.message);
+    utterance.lang = 'en-US';
     window.speechSynthesis.speak(utterance);
   } catch {
     // Browser speech is optional. The text result remains on the page.
   }
 }
 
+function handleGuidance(guidance, confidence) {
+  showGuidance(guidance, confidence);
+  addHistory(guidance.event);
+  speakIfEnabled(guidance);
+}
+
+// ---------- scenarios ----------
+
+const scenes = [...document.querySelectorAll('.scene')];
+
+async function runScene(button) {
+  stopCamera();
+  renderObservations([]);
+  scenes.forEach((scene) => scene.classList.toggle('active', scene === button));
+  const payload = JSON.parse(button.dataset.payload);
+  setBusy(true);
+  try {
+    const guidance = await api('/api/observations', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    handleGuidance(guidance, payload.confidence);
+  } catch (error) {
+    if (error.status) showError('Request rejected', error.message);
+    else { showError('Service unavailable', 'Check that the service is running.'); checkHealth(); }
+  } finally {
+    setBusy(false);
+  }
+}
+
+scenes.forEach((button) => button.addEventListener('click', () => runScene(button)));
+
+document.addEventListener('keydown', (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]')) return;
+  const scene = scenes.find((item) => item.dataset.key === event.key);
+  if (scene && !scene.disabled) {
+    event.preventDefault();
+    scene.focus();
+    runScene(scene);
+  }
+});
+
+el.clearHistory.addEventListener('click', async () => {
+  try {
+    await api('/api/events', { method: 'DELETE' });
+    setEmptyHistory();
+    renderResult({ label: 'History cleared', title: 'Pick a scene', detail: 'Event history and repeat-suppression timers were reset.' });
+  } catch {
+    showError('Could not clear history', 'Check that the service is running.');
+  }
+});
+
+// ---------- camera and still images ----------
+
 function rememberStill(blob) {
   if (stillUrl) URL.revokeObjectURL(stillUrl);
   stillUrl = URL.createObjectURL(blob);
-  still.src = stillUrl;
-  still.hidden = false;
-  preview.hidden = true;
+  el.still.src = stillUrl;
+  el.still.hidden = false;
+  el.preview.hidden = true;
 }
 
 function stopCamera() {
   if (!cameraStream) return;
   cameraStream.getTracks().forEach((track) => track.stop());
   cameraStream = null;
-  preview.srcObject = null;
-  preview.hidden = true;
-  cameraButton.textContent = '使用摄像头拍一帧';
+  el.preview.srcObject = null;
+  el.preview.hidden = true;
+  el.cameraButton.textContent = 'Capture one camera frame';
 }
 
 async function analyzeBlob(blob) {
+  if (blob.size > 5_000_000) {
+    showError('Image too large', 'Choose a JPEG, PNG or WebP image under 5 MB.');
+    return;
+  }
+  scenes.forEach((scene) => scene.classList.remove('active'));
   setBusy(true);
   try {
-    const response = await fetch('/api/vision/frame', {
+    const payload = await api('/api/vision/frame', {
       method: 'POST',
       headers: { 'content-type': blob.type || 'image/jpeg' },
       body: blob,
     });
-    const payload = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      const detail = typeof payload.detail === 'string' ? payload.detail : '请求被拒绝';
-      renderResult('neutral', '无法分析', '没有产生引导', detail);
-      return;
-    }
-    showGuidance(payload);
-    addHistory(payload.event);
-    speakIfEnabled(payload.message);
-  } catch {
-    renderResult('neutral', '服务不可用', '无法获取提示', '请确认服务正在运行。');
+    const best = Array.isArray(payload.observations) && payload.observations.length
+      ? Math.max(...payload.observations.map((item) => Number(item.confidence) || 0))
+      : undefined;
+    handleGuidance(payload, payload.event ? payload.event.confidence : best);
+    renderObservations(payload.observations);
+  } catch (error) {
+    if (error.status) showError('No guidance produced', error.message);
+    else showError('Service unavailable', 'Check that the service is running.');
   } finally {
     setBusy(false);
   }
 }
 
-document.querySelectorAll('[data-payload]').forEach((button) => {
-  button.addEventListener('click', async () => {
-    stopCamera();
-    setBusy(true);
-    try {
-      const guidance = await sendObservation(JSON.parse(button.dataset.payload));
-      showGuidance(guidance);
-      addHistory(guidance.event);
-      speakIfEnabled(guidance.message);
-    } catch {
-      renderResult('neutral', '服务不可用', '无法获取提示', '请确认服务正在运行。');
-    } finally {
-      setBusy(false);
-    }
-  });
-});
-
-cameraButton.addEventListener('click', async () => {
+el.cameraButton.addEventListener('click', async () => {
   if (!cameraStream) {
     if (!navigator.mediaDevices?.getUserMedia) {
-      renderResult('neutral', '无法使用摄像头', '这个浏览器没有提供摄像头接口', '可以选择一张图片继续试验。');
+      showError('This browser has no camera interface', 'Choose an image to continue.');
       return;
     }
     try {
@@ -148,39 +315,54 @@ cameraButton.addEventListener('click', async () => {
       try {
         cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
       } catch {
-        renderResult('neutral', '无法使用摄像头', '没有获得摄像头权限', '可以选择一张图片继续试验。');
+        showError('Camera permission was not granted', 'Choose an image to continue.');
         return;
       }
     }
-    preview.srcObject = cameraStream;
-    preview.hidden = false;
-    still.hidden = true;
-    cameraButton.textContent = '分析当前画面';
+    el.preview.srcObject = cameraStream;
+    el.preview.hidden = false;
+    el.still.hidden = true;
+    el.cameraButton.textContent = 'Analyse the current view';
     return;
   }
-  const width = preview.videoWidth || 640;
-  const height = preview.videoHeight || 480;
-  snap.width = width;
-  snap.height = height;
-  snap.getContext('2d').drawImage(preview, 0, 0, width, height);
-  const blob = await new Promise((resolve) => snap.toBlob(resolve, 'image/jpeg', 0.92));
+  const width = el.preview.videoWidth || 640;
+  const height = el.preview.videoHeight || 480;
+  el.snap.width = width;
+  el.snap.height = height;
+  el.snap.getContext('2d').drawImage(el.preview, 0, 0, width, height);
+  const blob = await new Promise((resolve) => el.snap.toBlob(resolve, 'image/jpeg', 0.92));
   stopCamera();
   if (!blob) {
-    renderResult('neutral', '无法分析', '没有得到画面', '请再试一次，或选择一张图片。');
+    showError('No frame captured', 'Try again, or choose an image.');
     return;
   }
   rememberStill(blob);
   await analyzeBlob(blob);
 });
 
-document.querySelector('#choose-image').addEventListener('click', () => fileInput.click());
-fileInput.addEventListener('change', () => {
-  const file = fileInput.files && fileInput.files[0];
-  fileInput.value = '';
+$('#choose-image').addEventListener('click', () => el.fileInput.click());
+el.fileInput.addEventListener('change', () => {
+  const file = el.fileInput.files && el.fileInput.files[0];
+  el.fileInput.value = '';
   if (!file) return;
   stopCamera();
   rememberStill(file);
   analyzeBlob(file);
 });
 
-checkHealth().catch(() => { statusText.textContent = '服务未连接'; });
+// Release the camera when the tab is hidden or closed.
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopCamera(); });
+window.addEventListener('pagehide', stopCamera);
+
+// ---------- preferences and start-up ----------
+
+try {
+  el.speakToggle.checked = localStorage.getItem(SPEAK_KEY) === '1';
+  el.speakToggle.addEventListener('change', () => {
+    localStorage.setItem(SPEAK_KEY, el.speakToggle.checked ? '1' : '0');
+  });
+} catch {
+  // Storage may be unavailable (private mode); the toggle still works for this visit.
+}
+
+checkHealth().then((ok) => { if (ok) loadHistory(); });

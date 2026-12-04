@@ -1,47 +1,47 @@
-# 回访脱敏记录（模板 v0.1）
+# De-identified Follow-up Visit Record (template v0.1)
 
-> 用途：B线"最小闭环"完成后，脱敏公开到仓库。原始问卷由居委会对接人保管，不公开。
-> 原则：只写可验证的事实；人数照实；不写"满意度%"。
+> Purpose: after Track B's "minimum closed loop" is completed, publish this de-identified record in the repository. The original questionnaires are kept by the residents' committee contact and are not made public.
+> Principles: only write verifiable facts; report head counts as they are; do not write "satisfaction %".
 
-## 基本信息
+## Basic information
 
-- 日期：
-- 社区代号（如"社区A"，不写真实小区名）：
-- 对接人职务（如"居委会工作人员"，不记名）：
-- 活动形式（如：远程视频连线 / 本地志愿者主持）：
+- Date:
+- Community code name (e.g. "Community A"; do not write the real neighbourhood name):
+- Contact's role (e.g. "residents' committee staff member"; no names):
+- Format (e.g. remote video call / hosted by a local volunteer):
 
-## 量化结果
+## Quantitative results
 
-| 指标 | 数字 |
+| Metric | Number |
 |---|---|
-| 应邀人数 | |
-| 实到人数 | |
-| 能独立复述 3 步以上 | |
-| 能独立复述 1–2 步 | |
-| 不能独立复述 | |
-| 问卷发出 / 回收 | / |
+| Invited | |
+| Attended | |
+| Could independently recount 3+ steps | |
+| Could independently recount 1–2 steps | |
+| Could not independently recount any steps | |
+| Questionnaires issued / returned | / |
 
-## 未参加 / 未记住的原因分布（问卷 Q2 汇总，照实）
+## Reasons for not attending / not remembering (summary of questionnaire Q2, as reported)
 
-- 时间不方便： 人
-- 不太感兴趣： 人
-- 觉得用不上： 人
-- 身体原因： 人
-- 其他： 人
+- Time not convenient: people
+- Not very interested: people
+- Don't think I'd use it: people
+- Health reasons: people
+- Other: people
 
-## 故障与修复记录
+## Faults and fixes
 
-| 现象 | 原因 | 怎么修好的 |
+| Symptom | Cause | How it was fixed |
 |---|---|---|
 | | | |
 
-## 参与者原话（匿名，需经本人同意）
+## Participants' own words (anonymous; requires the person's consent)
 
-- "……"（某位 70 岁的参与者）
-- "……"（某位家属）
+- "……" (a 70-year-old participant)
+- "……" (a family member)
 
-## 诚实备注
+## Honesty notes
 
-- 本记录中所有数字为现场如实统计，未做美化。
-- 未参加者中"不愿参加"是真实存在的，本记录不回避。
-- 本次回访为单次小规模跟进，不代表大规模部署或长期效果。
+- Every number in this record was counted on site as it actually was, with no embellishment.
+- "Did not want to take part" is a real reason among those who did not attend, and this record does not avoid it.
+- This follow-up visit was a single small-scale follow-up and does not represent large-scale deployment or long-term effects.

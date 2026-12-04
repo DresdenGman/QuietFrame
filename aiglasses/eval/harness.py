@@ -42,7 +42,7 @@ HONESTY = (
 FREQUENCY_NOTE = (
     "actionable_messages counts GuidanceEngine results with actionable=true. "
     "suppressed_repeats counts results whose message is the engine cooldown "
-    "('相同提示已抑制'), using each clip's own clock. Clips do not share cooldown "
+    "('Repeated message suppressed.'), using each clip's own clock. Clips do not share cooldown "
     "state. Speech de-duplication is not measured; TTS is off."
 )
 
@@ -430,7 +430,7 @@ def _guidance_outcome(guidance, chosen, expect, *, perception_matched: bool) -> 
     if expect.get("repeat_suppressed"):
         if guidance.actionable:
             return "false_positive"
-        if "抑制" in guidance.message:
+        if guidance.suppressed:
             return "suppressed_repeat"
         if perception_matched:
             return "suppression_failure"

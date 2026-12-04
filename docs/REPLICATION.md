@@ -10,7 +10,7 @@ Everything else in this repository is published by the project itself. This page
 
 ## Log template
 
-Copy this into the [replication issue](../../issues) or a pull request adding your log under `docs/replications/`:
+Copy this into the [replication issue](https://github.com/DresdenGman/QuietFrame/issues) or a pull request adding your log under `docs/replications/`:
 
 ```markdown
 ## Replication log

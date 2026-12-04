@@ -33,23 +33,44 @@ def _choice(name: str, value: str, allowed: set[str]) -> str:
     return value
 
 
+def _int(name: str, default: int, *, minimum: int, maximum: int) -> int:
+    raw = (os.getenv(name) or "").strip()
+    if not raw:
+        return default
+    try:
+        value = int(raw)
+    except ValueError:
+        raise ValueError(f"{name} must be a whole number, got {raw!r}") from None
+    if not minimum <= value <= maximum:
+        raise ValueError(f"{name} must be between {minimum} and {maximum}, got {value}")
+    return value
+
+
 def load_settings() -> Settings:
     if load_dotenv:
         load_dotenv()
-    mode = os.getenv("AIGLASSES_MODE", "demo").strip().lower()
+    mode = os.getenv("AIGLASSES_MODE", "demo").strip().lower() or "demo"
     if mode not in {"demo", "hardware"}:
         raise ValueError("AIGLASSES_MODE must be 'demo' or 'hardware'")
+    token = (os.getenv("DEVICE_INGEST_TOKEN") or "").strip() or None
+    if mode == "hardware" and not token:
+        raise ValueError(
+            "AIGLASSES_MODE=hardware needs DEVICE_INGEST_TOKEN. Set a long random value in .env, "
+            "for example: python -c \"import secrets; print(secrets.token_urlsafe(32))\""
+        )
     tts = os.getenv("AIGLASSES_TTS", "none").strip().lower()
     if tts in {"", "off", "text"}:
         tts = "none"
     vision = os.getenv("AIGLASSES_VISION", "heuristic").strip().lower() or "heuristic"
     return Settings(
         mode=mode,
-        host=os.getenv("AIGLASSES_HOST", "127.0.0.1"),
-        port=int(os.getenv("AIGLASSES_PORT", "8081")),
+        host=os.getenv("AIGLASSES_HOST", "127.0.0.1").strip() or "127.0.0.1",
+        port=_int("AIGLASSES_PORT", 8081, minimum=1, maximum=65535),
         dashscope_api_key=os.getenv("DASHSCOPE_API_KEY") or None,
-        device_ingest_token=os.getenv("DEVICE_INGEST_TOKEN") or None,
-        device_max_requests_per_minute=int(os.getenv("DEVICE_MAX_REQUESTS_PER_MINUTE", "120")),
+        device_ingest_token=token,
+        device_max_requests_per_minute=_int(
+            "DEVICE_MAX_REQUESTS_PER_MINUTE", 120, minimum=1, maximum=100_000,
+        ),
         tts=_choice("AIGLASSES_TTS", tts, {"none", "edge", "pyttsx3"}),
         vision_detector=_choice("AIGLASSES_VISION", vision, {"heuristic", "yolox", "auto"}),
         vision_weights=os.getenv("AIGLASSES_WEIGHTS") or None,

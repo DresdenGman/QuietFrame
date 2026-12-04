@@ -29,4 +29,4 @@ The lines are the ones already on the README's first screen, shortened only so t
 
 "Under $35 to build" is the existing phrase for the creator's US hardware estimate. It does not add a supplier quotation or a cost for fabricating v0.4. Scope stays as written in [Hardware cost](COMMUNITY_AND_COST.md#hardware-cost).
 
-The card is in English so those lines can stay large. The Chinese introduction is the [Chinese README](README.zh-CN.md).
+The card is in English so those lines can stay large. Chinese readers have a [one-page Chinese guide](README.zh-CN.md).

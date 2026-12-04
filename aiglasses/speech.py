@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .guidance import Guidance
+from .guidance import SUPPRESSED_MESSAGE, Guidance
 
 
 class SpeechDependencyError(RuntimeError):
@@ -22,11 +22,9 @@ class SpeechDependencyError(RuntimeError):
 
 def utterance_for(guidance: Guidance) -> str | None:
     """Return the sentence to speak, or None when the engine suppressed a repeat."""
-    if guidance.message == "相同提示已抑制。":
+    if guidance.suppressed or guidance.message == SUPPRESSED_MESSAGE:
         return None
-    if not guidance.message:
-        return None
-    return guidance.message
+    return guidance.message or None
 
 
 def edge_tts_available() -> bool:
@@ -55,7 +53,7 @@ class SilentSpeech:
 
 
 class EdgeSpeech:
-    def __init__(self, voice: str = "zh-CN-XiaoxiaoNeural", synthesizer=None, player=None) -> None:
+    def __init__(self, voice: str = "en-US-AriaNeural", synthesizer=None, player=None) -> None:
         self.voice = voice
         self.enabled = True
         self._synthesizer = synthesizer
@@ -105,7 +103,7 @@ def resolve_speech(name: str, voice: str | None = None):
                 "edge-tts is not installed. Install the audio extra: pip install -e '.[audio]'. "
                 "This sends the guidance sentence, not the image, to Microsoft's speech service."
             )
-        return EdgeSpeech(voice=voice or "zh-CN-XiaoxiaoNeural")
+        return EdgeSpeech(voice=voice or "en-US-AriaNeural")
     if cleaned == "pyttsx3":
         if not pyttsx3_available():
             raise SpeechDependencyError(
@@ -118,6 +116,7 @@ def resolve_speech(name: str, voice: str | None = None):
 def _edge_synthesize(text: str, voice: str, path: str) -> None:
     try:
         import asyncio
+
         import edge_tts
     except ImportError as error:
         raise SpeechDependencyError(
