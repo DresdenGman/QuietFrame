@@ -4,8 +4,6 @@
 Source of truth: lifelog/web/showcase-data (same fictional showcase set the
 website uses). Output: lifelog/app/src/data/demo.json + photos copied into
 lifelog/app/public/photos/. Re-run after showcase-data changes.
-
-The app is English-only: only the `en` locale of the showcase data is read.
 """
 import json, shutil
 from pathlib import Path
@@ -46,7 +44,13 @@ PT = timezone(timedelta(hours=-7))
 def hm_from_ms(ms):
     return datetime.fromtimestamp(ms / 1000, PT).strftime("%H:%M")
 
-segments_out = segments("en")
+segs_en = segments("en"); segs_zh = segments("zh-CN")
+segments_out = []
+for e, z in zip(segs_en, segs_zh):
+    segments_out.append({**{k: e[k] for k in ("id", "startMs", "endMs", "start", "end", "certainty", "photo")},
+                         "title": {"en": e["title"], "zh": z["title"]},
+                         "summary": {"en": e["summary"], "zh": z["summary"]},
+                         "place": {"en": e["place"], "zh": z["place"]}})
 
 def seg_index_for(ms):
     for i, s in enumerate(segments_out):
@@ -94,13 +98,14 @@ def sight(s):
             "score": s["score"], "certainty": s["certainty"],
             "bbox": s.get("bbox"), "frame": s.get("frame_label")}
 
-obj_loc_en = load(SD / "locales/en/objects.json")
+obj_loc_en = load(SD / "locales/en/objects.json"); obj_loc_zh = load(SD / "locales/zh-CN/objects.json")
 objects_out = []
 for o in load(SD / "objects.json"):
     k = o["key"]
     objects_out.append({
-        "key": k, "name": obj_loc_en[k]["display_name"], "note": obj_loc_en[k]["note"],
-        "status": o["status"], "photo": OBJ_PHOTO[k],
+        "key": k, "name": {"en": obj_loc_en[k]["display_name"], "zh": obj_loc_zh[k]["display_name"]},
+        "note": {"en": obj_loc_en[k]["note"], "zh": obj_loc_zh[k]["note"]},
+        "aliases": o.get("aliases", []), "status": o["status"], "photo": OBJ_PHOTO[k],
         "last": sight(o.get("last_confident")), "newerUncertain": sight(o.get("newer_uncertain")),
         "sightings": [sight(s) for s in o.get("sightings", [])[:4]],
     })
@@ -120,8 +125,8 @@ for c in (caps if isinstance(caps, list) else [])[:14]:
 demo = {
     "day": "2026-04-18", "today": load(SD / "meta.json")["today"],
     "segments": segments_out,
-    "summary": summary("en"),
-    "answers": answers("en"),
+    "summary": {"en": summary("en"), "zh": summary("zh-CN")},
+    "answers": {"en": answers("en"), "zh": answers("zh-CN")},
     "objects": objects_out,
     "guideFeed": [g for g in guide_feed if g["text"]],
     "backups": [{ "started": b["started_local"][:16].replace("T", " "), "state": b["state"],
@@ -148,5 +153,5 @@ copies = [WEB / "public/showcase/photos/hero" / p.name for p in hero_photos] + [
 ]
 for c in copies: shutil.copy2(c, dst / c.name)
 print("demo.json bytes:", (APP / "src/data/demo.json").stat().st_size)
-print("answers:", len(demo["answers"]), "| guide feed:", len(demo["guideFeed"]))
+print("answers en/zh:", len(demo["answers"]["en"]), len(demo["answers"]["zh"]), "| guide feed:", len(demo["guideFeed"]))
 print("photos copied:", len(list(dst.iterdir())))

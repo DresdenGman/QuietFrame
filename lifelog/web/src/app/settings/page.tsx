@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
 import { SettingsPanel } from "@/components/settings-panel";
 import { getClient } from "@/lib/api/client";
 import { showcase } from "@/lib/api/showcase";
 import { t } from "@/lib/i18n";
 import { getUi } from "@/lib/request";
-
-export const metadata: Metadata = { title: "Settings" };
 
 export default async function SettingsPage() {
   const { locale } = await getUi();

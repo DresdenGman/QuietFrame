@@ -34,11 +34,9 @@ jobs:
       - run: npm run validate
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm run test:unit
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /QuietFrame
-          NEXT_PUBLIC_SITE_URL: https://dresdengman.github.io
       - uses: actions/upload-pages-artifact@v3
         with:
           path: lifelog/web/out

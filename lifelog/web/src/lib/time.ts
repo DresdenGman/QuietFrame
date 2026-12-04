@@ -47,8 +47,7 @@ export function captureLevel(hours: number): 1 | 2 | 3 | 4 {
   return 4;
 }
 
-const INTL_LOCALES: Record<Locale, string> = { en: "en-GB" };
-const intlLocale = (locale: Locale) => INTL_LOCALES[locale];
+const intlLocale = (locale: Locale) => (locale === "zh-CN" ? "zh-CN" : "en-GB");
 
 export function formatClock(ms: number, locale: Locale): string {
   return new Intl.DateTimeFormat(intlLocale(locale), {
@@ -59,11 +58,17 @@ export function formatClock(ms: number, locale: Locale): string {
   }).format(ms);
 }
 
-export function formatKawara(day: string): string {
+export function formatKawara(day: string, locale: Locale): string {
   const [y, m, d] = day.split("-").map(Number);
   const year = y ?? 2026;
   const month = m ?? 1;
   const date = d ?? 1;
+  if (locale === "zh-CN") {
+    const weekday = new Intl.DateTimeFormat("zh-CN", { weekday: "long", timeZone: "UTC" }).format(
+      new Date(Date.UTC(year, month - 1, date)),
+    );
+    return `${year}年${month}月${date}日 ${weekday}`;
+  }
   const weekday = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"][
     new Date(Date.UTC(year, month - 1, date)).getUTCDay()
   ];
@@ -95,9 +100,12 @@ export function formatDateTime(ms: number, locale: Locale): string {
   }).format(ms);
 }
 
-export function formatSpan(seconds: number): string {
+export function formatSpan(seconds: number, locale: Locale): string {
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.round((seconds % 3600) / 60);
+  if (locale === "zh-CN") {
+    return hours > 0 ? `${hours} 小时 ${minutes} 分` : `${minutes} 分`;
+  }
   return hours > 0 ? `${hours} h ${minutes} min` : `${minutes} min`;
 }
 

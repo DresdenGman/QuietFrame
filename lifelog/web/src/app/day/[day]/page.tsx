@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArchiveDay } from "@/components/archive-day";
 import { TimelineView } from "@/components/timeline-view";
@@ -9,11 +8,6 @@ import { getUi } from "@/lib/request";
 
 export function generateStaticParams() {
   return showcase.year().days.map(({ day }) => ({ day }));
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ day: string }> }): Promise<Metadata> {
-  const { day } = await params;
-  return { title: `Timeline · ${day}` };
 }
 
 export default async function TimelinePage({

@@ -15,12 +15,6 @@ export function withBasePath(url: string): string {
   return `${BASE_PATH}${url}`;
 }
 
-/** Drop a trailing slash (except for the root) so "/ask/" matches "/ask". */
-export function normalizePath(path: string | null): string {
-  if (!path) return "/";
-  return path.length > 1 ? path.replace(/\/+$/, "") : path;
-}
-
 /** Prefix every candidate URL inside a srcSet string, not just the first. */
 export function withBasePathSrcSet(srcSet: string): string {
   return srcSet

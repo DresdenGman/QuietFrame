@@ -5,6 +5,8 @@ Fonts, self-hosted, SIL Open Font License 1.1:
 - Newsreader
 - Inter
 - JetBrains Mono
+- Noto Serif SC
+- Noto Sans SC
 
 The license text ships inside each font package. Font files are not committed.
 

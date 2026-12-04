@@ -5,12 +5,12 @@ import { t } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { formatDateTime, formatNumber } from "@/lib/time";
 
-const kindName: Record<Device["kind"], string> = {
-  esp32_glasses: "Glasses",
-  apple_watch: "Watch",
-  iphone_relay: "Phone relay",
-  phone_web: "Phone page",
-  shortcut: "Shortcut",
+const kindName: Record<Device["kind"], { en: string; "zh-CN": string }> = {
+  esp32_glasses: { en: "Glasses", "zh-CN": "眼镜" },
+  apple_watch: { en: "Watch", "zh-CN": "手表" },
+  iphone_relay: { en: "Phone relay", "zh-CN": "手机中继" },
+  phone_web: { en: "Phone page", "zh-CN": "手机页面" },
+  shortcut: { en: "Shortcut", "zh-CN": "快捷指令" },
 };
 
 export function SettingsPanel({
@@ -31,12 +31,13 @@ export function SettingsPanel({
   return (
     <div className="max-w-3xl">
       <p className="text-sm text-ink-muted">{copy.showcaseWrites}</p>
+      <p className="mt-3 max-w-measure text-sm">{copy.languageNote}</p>
       <section className="mt-10">
         <h2 className="serif text-3xl">{copy.devices}</h2>
         <ul className="mt-4 divide-y divide-rule border-y border-rule">
           {devices.map((device) => (
             <li key={device.id} className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-4">
-              <p className="serif text-xl">{kindName[device.kind]}</p>
+              <p className="serif text-xl">{kindName[device.kind][locale]}</p>
               <p>
                 {copy.battery}{" "}
                 <span className="mono">{device.status?.battery_pct == null ? "—" : `${device.status.battery_pct}%`}</span>

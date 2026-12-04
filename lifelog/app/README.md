@@ -19,16 +19,15 @@ Tauri 2 native shell + React + Vite + TypeScript front-end.
 | **Today** | Recording status (glasses capturing / watch recording / sync), one-tap pause & resume, day stats, device list |
 | **Timeline** | Hour-by-hour replay of the sample day: filmstrip + segment cards, tap for segment detail |
 | **Summary** | AI daily summary in four parts (went / did / met / said) + year-in-numbers |
-| **Ask** | Ask-your-day search over 46 preset Q&A; answers carry evidence timestamp chips that jump to the segment; uncertain answers get the amber dashed treatment; no evidence → it says "not in records" |
+| **Ask** | Ask-your-day search over 46 preset Q&A per language (EN / 中文）; answers carry evidence timestamp chips that jump to the segment; uncertain answers get the amber dashed treatment; no evidence → it says "not in records" |
 | **Objects** | Tracked items with last confirmed sighting (time, place, the frame itself, bounding outline); later shaky sightings labelled *uncertain* |
 | **Guide** | The glasses' own live scene narration, simulated from the sample day's captions; below the confidence threshold it announces "Uncertain: …" instead of guessing |
 | **Backup** | Cloud vs home-NAS target cards, storage meter, recent backup runs |
 | **Privacy** | Pause switch, local-first switch, auto-delete retention (30/90/180/365 days), full egress log, permanent-delete flow with audit history |
-| **Settings** | Theme (light / dark / system, follows the OS live), confidence threshold slider (default **0.70**, matching the glasses), prototype statement |
+| **Settings** | Language （中文/EN), theme (light / dark / system), confidence threshold slider (default **0.70**, matching the glasses), prototype statement |
 
 Design language is shared with the website (`lifelog/web/design-tokens.json`):
-museum-archive style — Inter + Newsreader + JetBrains Mono (bundled locally via
-`@fontsource-variable/*`, no font CDN requests), paper/ink palette,
+museum-archive style — Inter + Newsreader + JetBrains Mono, paper/ink palette,
 amber dashed = *uncertain*. Mobile-first layout: bottom tab bar on small
 screens, left rail on desktop.
 

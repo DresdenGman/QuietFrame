@@ -33,8 +33,8 @@
     }
   },
   "font": {
-    "serif": "Newsreader, 'Source Serif 4', serif",
-    "sans": "Inter, system-ui, sans-serif",
+    "serif": "Newsreader, 'Source Serif 4', 'Noto Serif SC', serif",
+    "sans": "Inter, 'Noto Sans SC', system-ui, sans-serif",
     "mono": "'JetBrains Mono', ui-monospace, monospace",
     "licenses": "All SIL OFL 1.1, self-hosted via next/font; no third-party font CDN at runtime."
   },
@@ -47,8 +47,8 @@
   "layout": {"grid_columns": 12, "max_width_px": 1440, "gutter_px": 24, "reading_measure_ch": 68},
   "contrast": "Body text ≥ 7:1 (AAA) on paper; UI text and badges ≥ 4.5:1; focus ring 2 px solid focus + 2 px offset.",
   "badge": {
-    "uncertain": {"label_en": "uncertain", "fg": "uncertain-fg", "bg": "uncertain-bg", "border": "1px dashed uncertain-rule", "icon": "dashed circle"},
-    "not_found": {"label_en": "not in records", "fg": "ink-muted", "bg": "transparent", "border": "1px solid rule"},
-    "synthetic": {"label_en": "Synthetic sample day · research prototype"}
+    "uncertain": {"label_en": "uncertain", "label_zh-CN": "不确定", "fg": "uncertain-fg", "bg": "uncertain-bg", "border": "1px dashed uncertain-rule", "icon": "dashed circle"},
+    "not_found": {"label_en": "not in records", "label_zh-CN": "记录中未找到", "fg": "ink-muted", "bg": "transparent", "border": "1px solid rule"},
+    "synthetic": {"label_en": "Synthetic sample day · research prototype", "label_zh-CN": "合成示例日 · 研究原型"}
   }
 }

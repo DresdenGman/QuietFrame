@@ -1,16 +1,15 @@
 /* Lifelog app — museum archive design language.
    Tokens mirror lifelog/web/design-tokens.json (v2, studio polish). */
-/* Fonts are bundled via @fontsource-variable/* (imported in src/main.tsx):
-   no runtime requests to third-party font CDNs, works offline. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap");
 
 :root {
   --paper: #f6f3ec; --paper-raised: #efece3; --paper-inset: #e7e2d6; --ink: #161513; --ink-muted: #47433c; --ink-faint: #5e5950;
   --rule: #d5cfc2; --rule-strong: #a9a192; --accent: #1d4e46; --focus: #1d4e46;
   --uncertain-fg: #6e3f00; --uncertain-bg: #fbf2df; --uncertain-rule: #a66300;
   --paused-hatch: #b5ac97; --speech: #1d4e46; --detection: #7a2e3a; --danger: #9b1c1c;
-  --font-serif: "Newsreader Variable", "Newsreader", "Source Serif 4", Georgia, serif;
-  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Newsreader", "Source Serif 4", "Noto Serif SC", serif;
+  --font-sans: "Inter", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --ease-archive: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease: var(--ease-archive);
   color-scheme: light;
@@ -82,7 +81,6 @@ img { display: block; max-width: 100%; }
     border-right: 1px solid var(--rule); background: var(--paper);
   }
   .sidebar .brand { margin-bottom: 26px; }
-  .sidebar nav { display: flex; flex-direction: column; gap: 2px; }
   .sidebar button {
     display: flex; align-items: center; gap: 11px; padding: 9px 10px; text-align: left;
     color: var(--ink-muted); border-left: 2px solid transparent; font-size: 0.98rem;
@@ -141,15 +139,15 @@ img { display: block; max-width: 100%; }
 
 /* ---------- timeline ---------- */
 .filmstrip { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; scrollbar-width: thin; }
-.filmstrip .film-item { flex: none; width: 148px; padding: 0; text-align: left; cursor: pointer; }
-.filmstrip img { display: block; width: 148px; height: 100px; object-fit: cover; border: 1px solid var(--rule); border-radius: 2px; filter: saturate(0.85) contrast(1.04); }
-.filmstrip .film-cap { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-muted); margin-top: 4px; display: flex; justify-content: space-between; }
-.filmstrip .film-item[aria-pressed="true"] img { outline: 2.5px solid var(--accent); outline-offset: 3px; }
+.filmstrip figure { margin: 0; flex: none; width: 148px; cursor: pointer; }
+.filmstrip img { width: 148px; height: 100px; object-fit: cover; border: 1px solid var(--rule); border-radius: 2px; filter: saturate(0.85) contrast(1.04); }
+.filmstrip figcaption { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-muted); margin-top: 4px; display: flex; justify-content: space-between; }
+.filmstrip figure.active img { outline: 2.5px solid var(--accent); outline-offset: 3px; }
 .hour-group h3 { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.1em; color: var(--ink-muted); margin: 18px 0 8px; font-weight: 500; }
 .seg-card { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); cursor: pointer; text-align: left; width: 100%; }
 .seg-card img { width: 112px; height: 82px; object-fit: cover; border: 1px solid var(--rule); border-radius: 2px; filter: saturate(0.85) contrast(1.04); }
-.seg-card .seg-title { display: block; font-family: var(--font-serif); font-size: 1.12rem; font-weight: 500; margin: 0 0 2px; line-height: 1.25; }
-.seg-card .seg-summary { color: var(--ink-muted); font-size: 0.9rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.seg-card h4 { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 500; margin: 0 0 2px; line-height: 1.25; }
+.seg-card p { color: var(--ink-muted); font-size: 0.9rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ---------- ask ---------- */
 .ask-input { display: flex; gap: 8px; }
@@ -168,8 +166,7 @@ img { display: block; max-width: 100%; }
   display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.8125rem;
   border: 1px solid var(--rule); border-radius: 999px; padding: 4px 10px; background: var(--paper);
 }
-.ev-chip:disabled { cursor: default; opacity: 0.7; }
-.ev-chip:not(:disabled):hover { border-color: var(--focus); color: var(--focus); }
+.ev-chip:hover { border-color: var(--focus); color: var(--focus); }
 .ev-chip.unc { border-style: dashed; border-width: 1.5px; border-color: var(--uncertain-rule); color: var(--uncertain-fg); }
 
 /* ---------- objects ---------- */
@@ -179,7 +176,7 @@ img { display: block; max-width: 100%; }
 .obj-card .obj-imgwrap { position: relative; }
 .obj-card img { width: 100%; height: 110px; object-fit: cover; filter: saturate(0.85) contrast(1.04); }
 .obj-card .obj-body { padding: 10px 12px 12px; }
-.obj-card .obj-name { display: block; font-family: var(--font-serif); font-size: 1.05rem; margin: 0; font-weight: 500; }
+.obj-card h4 { font-family: var(--font-serif); font-size: 1.05rem; margin: 0; font-weight: 500; }
 .bbox { position: absolute; border: 2px solid var(--uncertain-rule); background: color-mix(in srgb, var(--uncertain-bg) 25%, transparent); }
 
 /* ---------- modal ---------- */

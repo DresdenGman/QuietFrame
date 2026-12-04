@@ -5,25 +5,28 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Pause } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
+import type { FrameDetail, Utterance } from "@/lib/api/schemas";
 import { EvidenceProvider } from "@/components/evidence";
 import { usePrefs } from "@/lib/prefs";
 import { t } from "@/lib/i18n";
 import { FEATURED_DAY, formatClock, formatDate } from "@/lib/time";
-import { normalizePath } from "@/lib/base-path";
 
 export function SiteChrome({
   children,
+  frames,
+  utterances,
   consentMs,
   lastSyncMs,
 }: {
   children: React.ReactNode;
+  frames: FrameDetail[];
+  utterances: Utterance[];
   consentMs: number | null;
   lastSyncMs: number | null;
 }) {
   const prefs = usePrefs();
   const copy = t(prefs.locale);
-  // trailingSlash: true makes usePathname() return "/ask/"; nav hrefs have no slash.
-  const path = normalizePath(usePathname());
+  const path = usePathname();
   const links = [
     ["/", copy.year],
     [`/day/${FEATURED_DAY}/summary`, copy.day],
@@ -51,7 +54,7 @@ export function SiteChrome({
       : `${copy.paused} · ${clock} · ${copy.resume}`
     : copy.pause;
   return (
-    <EvidenceProvider locale={prefs.locale}>
+    <EvidenceProvider frames={frames} utterances={utterances} locale={prefs.locale}>
       <a className="skip" href="#content">{copy.skip}</a>
       <header className="museum-header sticky top-0 z-30 border-b border-rule">
         <div className="mx-auto flex min-h-14 max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 md:px-8">
@@ -85,6 +88,8 @@ export function SiteChrome({
           <Link href="/privacy" className="status-optional">{copy.keepDays} {prefs.overrides.retentionDays}</Link>
           <Link href="/settings" className="status-optional">{copy.lastSync} {sync}</Link>
           <span className="ml-auto flex flex-wrap gap-2">
+            <button type="button" className="min-h-11 px-2" aria-pressed={prefs.locale === "en"} onClick={() => prefs.setLocale("en")}>{copy.english}</button>
+            <button type="button" className="min-h-11 px-2" aria-pressed={prefs.locale === "zh-CN"} onClick={() => prefs.setLocale("zh-CN")}>{copy.chinese}</button>
             <button type="button" className="min-h-11 px-2" onClick={() => prefs.setTheme(prefs.theme === "dark" ? "light" : "dark")}>{prefs.theme === "dark" ? copy.themeToLight : copy.themeToDark}</button>
             <button type="button" className="min-h-11 px-2" aria-pressed={prefs.large} onClick={prefs.toggleLarge}>{prefs.large ? copy.largeOn : copy.largeOff}</button>
           </span>

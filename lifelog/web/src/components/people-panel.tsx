@@ -4,8 +4,7 @@ import { useState } from "react";
 import type { Locale, SpeakerDay } from "@/lib/api/schemas";
 import { t } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import Link from "next/link";
-import { FEATURED_DAY, formatClock } from "@/lib/time";
+import { formatClock } from "@/lib/time";
 import { speakerName } from "@/lib/text";
 
 export function PeoplePanel({ locale, speakers }: { locale: Locale; speakers: SpeakerDay[] }) {
@@ -13,15 +12,7 @@ export function PeoplePanel({ locale, speakers }: { locale: Locale; speakers: Sp
   return (
     <div>
       <p className="max-w-measure">{copy.peopleHelp}</p>
-      {speakers.length === 0 ? (
-        <p className="mt-8 border-y border-rule py-6">
-          No speakers were kept for this day. The showcase records voices for the featured day only.{" "}
-          <Link href={`/day/${FEATURED_DAY}/people`} className="underline">
-            See people on the featured day
-          </Link>
-        </p>
-      ) : null}
-      <ul hidden={speakers.length === 0} className="mt-8 divide-y divide-rule border-y border-rule">
+      <ul className="mt-8 divide-y divide-rule border-y border-rule">
         {speakers.map((speaker) => (
           <PersonRow key={speaker.id} speaker={speaker} locale={locale} />
         ))}

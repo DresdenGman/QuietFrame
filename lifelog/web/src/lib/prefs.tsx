@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { Locale } from "@/lib/api/schemas";
-import { BASE_PATH } from "@/lib/base-path";
 
 const STORAGE_KEY = "ll_showcase_state";
 
@@ -30,6 +30,7 @@ type PrefsValue = {
   large: boolean;
   overrides: ShowcaseOverrides;
   dialog: DialogName;
+  setLocale: (locale: Locale) => void;
   setTheme: (theme: "light" | "dark") => void;
   toggleLarge: () => void;
   pause: () => void;
@@ -48,8 +49,7 @@ type PrefsValue = {
 const PrefsContext = createContext<PrefsValue | null>(null);
 
 function writeCookie(name: string, value: string) {
-  // Scope to the site prefix so other project sites on the same github.io host never see these.
-  document.cookie = `${name}=${encodeURIComponent(value)}; Path=${BASE_PATH || "/"}; Max-Age=31536000; SameSite=Lax`;
+  document.cookie = `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=31536000; SameSite=Lax`;
 }
 
 export function PrefsProvider({
@@ -65,7 +65,8 @@ export function PrefsProvider({
   initialOverrides: ShowcaseOverrides;
   children: React.ReactNode;
 }) {
-  const locale = initialLocale;
+  const router = useRouter();
+  const [locale, setLocaleState] = useState(initialLocale);
   const [theme, setThemeState] = useState(initialTheme);
   const [large, setLarge] = useState(initialLarge);
   const [overrides, setOverrides] = useState(initialOverrides);
@@ -73,7 +74,7 @@ export function PrefsProvider({
   const [ready, setReady] = useState(false);
 
   // The static export cannot read cookies on the server, so the provider
-  // restores theme / large-text from cookies once on mount.
+  // restores theme / locale / large-text from cookies once on mount.
   // Without this, every full page load silently reset dark mode and
   // large text — core preferences for low-vision readers.
   useEffect(() => {
@@ -82,15 +83,17 @@ export function PrefsProvider({
         .split(";")
         .map((part) => part.trim().split("=") as [string, string])
         .filter(([name]) => name)
-        // Browsers list the most specific path first; reverse so it wins over a
-        // legacy Path=/ cookie with the same name when the Map is built.
-        .reverse()
         .map(([name, value]) => [name, decodeURIComponent(value ?? "")] as [string, string]),
     );
     const savedTheme = jar.get("ll_theme");
     if (savedTheme === "dark" || savedTheme === "light") {
       setThemeState(savedTheme);
       document.documentElement.classList.toggle("dark", savedTheme === "dark");
+    }
+    const savedLocale = jar.get("ll_locale");
+    if (savedLocale === "en" || savedLocale === "zh-CN") {
+      setLocaleState(savedLocale);
+      document.documentElement.lang = savedLocale;
     }
     if (jar.get("ll_large") === "1") {
       setLarge(true);
@@ -143,6 +146,12 @@ export function PrefsProvider({
       large,
       overrides,
       dialog,
+      setLocale: (next) => {
+        writeCookie("ll_locale", next);
+        document.documentElement.lang = next;
+        setLocaleState(next);
+        router.refresh();
+      },
       setTheme: (next) => {
         writeCookie("ll_theme", next);
         document.documentElement.classList.toggle("dark", next === "dark");
@@ -185,7 +194,7 @@ export function PrefsProvider({
         }));
       },
     };
-  }, [dialog, large, locale, overrides, theme]);
+  }, [dialog, large, locale, overrides, router, theme]);
 
   return <PrefsContext.Provider value={value}>{children}</PrefsContext.Provider>;
 }

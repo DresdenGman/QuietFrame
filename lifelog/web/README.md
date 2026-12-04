@@ -2,7 +2,7 @@
 
 Unpublished end-state demo for the Lifelog research prototype: a year of timed frames and watch audio, read as a contact sheet. It is not a navigation aid and not a medical device.
 
-The site is a Next.js app. `LIFELOG_MODE` defaults to showcase. `src/lib/api/showcase.ts` reads `showcase-data/` (see `meta.json` for the file map). Frame ids map to scene slots in `image-registry.json`. A scene with a photograph uses `public/showcase/photos/`; other scenes use a neutral plate in `public/showcase/placeholders/`. Ask reads `answers/en.json`: 24 hero-day questions and 22 year questions, each with `status` (`answered`, `uncertain`, or `not_found`), sentences, and evidence handles. The site is English only.
+The site is a Next.js app. `LIFELOG_MODE` defaults to showcase. `src/lib/api/showcase.ts` reads `showcase-data/` (see `meta.json` for the file map). Frame ids map to scene slots in `image-registry.json`. A scene with a photograph uses `public/showcase/photos/`; other scenes use a neutral plate in `public/showcase/placeholders/`. Ask reads `answers/{locale}.json`: 24 hero-day questions and 22 year questions, each with `status` (`answered`, `uncertain`, or `not_found`), sentences, and evidence handles. Locales can disagree on status; the page follows the file.
 
 ## Provenance
 

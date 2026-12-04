@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --font-serif: var(--font-newsreader), "Source Serif 4", serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), var(--font-noto-serif), "Source Serif 4", serif;
+  --font-sans: var(--font-inter), var(--font-noto-sans), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --motion-fast: 160ms;
   --motion-base: 220ms;
@@ -489,6 +489,11 @@ html.dark .level-4 { background: #b8a98e; color: #131210; }
   line-height: 1.45;
 }
 
+html[lang="zh-CN"] .eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .e-chip {
   display: inline-flex;
   align-items: center;
@@ -541,6 +546,11 @@ html.dark .level-4 { background: #b8a98e; color: #131210; }
 .status-dot.is-paused {
   background: transparent;
   border: 1.5px dashed var(--ink-muted);
+}
+
+html[lang="zh-CN"] .status-line {
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .status-line a {
@@ -738,6 +748,11 @@ main {
   min-height: 44px;
   display: flex;
   align-items: center;
+}
+
+html[lang="zh-CN"] .keyboard-note summary {
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .site-footer {

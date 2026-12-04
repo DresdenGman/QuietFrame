@@ -7,7 +7,7 @@
   "license": "MIT (same as repository)",
   "day": "2026-04-18",
   "timezone": "America/Los_Angeles",
-  "locales": ["en"],
+  "locales": ["en", "zh-CN"],
   "default_locale": "en",
   "window": {
     "first_ms": 1776520800000,
@@ -16,7 +16,7 @@
     "last_local": "2026-04-18T20:55:00-07:00"
   },
   "persona": {
-    "description": "A fictional hobbyist repairer who wears the glasses for one Saturday. Never named in content; referred to as 'you'.",
+    "description": "A fictional hobbyist repairer who wears the glasses for one Saturday. Never named in content; referred to as 'you' / '你'.",
     "fictional_places": ["Home (sample)", "Fernhollow Repair Cafe", "Tram line 4", "Quill Street Bakery", "Larkspur Community Library"]
   },
   "devices": "devices.json",

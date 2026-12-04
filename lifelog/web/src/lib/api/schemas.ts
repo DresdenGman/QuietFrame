@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const id = (prefix: string) => z.string().regex(new RegExp(`^${prefix}_[0-9A-Z]{26}$`));
 
-export const LocaleSchema = z.enum(["en"]);
+export const LocaleSchema = z.enum(["zh-CN", "en"]);
 export const CertaintySchema = z.enum(["confident", "uncertain"]);
 
 export const BBoxSchema = z.object({
@@ -236,6 +236,7 @@ export const ArchiveDaySchema = DayInfoSchema.extend({
 
 const LocalizedSchema = z.object({
   en: z.string(),
+  "zh-CN": z.string(),
 });
 
 export const YearArchiveSchema = z.object({

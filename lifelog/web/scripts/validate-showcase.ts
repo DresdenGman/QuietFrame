@@ -22,9 +22,12 @@ assert(showcase.listFrames(FEATURED_DAY, "en").frames.length === 162, "frame lis
 assert(showcase.listUtterances(FEATURED_DAY, "en").utterances.length === 214, "utterances");
 assert(showcase.getSettings().default_frame_interval_s === 300, "5 minute capture");
 const asks = showcase.preparedAsks("en");
+const asksZh = showcase.preparedAsks("zh-CN");
 assert(asks.length === 46, "46 prepared questions");
 assert(asks.filter((item) => item.mode === "hero").length === 24, "24 hero questions");
 assert(asks.filter((item) => item.mode === "year").length === 22, "22 year questions");
+assert(asksZh.length === asks.length, "both locales list the same questions");
+assert(asksZh.every((item, index) => item.id === asks[index]?.id), "locale files share ids");
 assert(asks.every((item) => item.status === "not_found" ? item.citations.length === 0 : true), "not found abstains");
 assert(asks.find((item) => item.id === "qa_03")?.citations.length, "screws cites");
 assert(asks.some((item) => item.status === "uncertain" && item.ui_tone === "amber"), "uncertain stays amber");
@@ -50,7 +53,7 @@ assert(statsRaw.last_day === year.days[year.days.length - 1]?.day, "stats.last_d
 const settingsRaw = readData<{ audio_consent_ack_ms: number }>("settings.json");
 const consentDay = new Date(settingsRaw.audio_consent_ack_ms).toISOString().slice(0, 10);
 assert(consentDay >= statsRaw.first_day && consentDay <= statsRaw.last_day, "audio consent date falls inside the archive span");
-for (const locale of ["en"] as const) {
+for (const locale of ["en", "zh-CN"] as const) {
   for (const item of showcase.preparedAsks(locale)) {
     for (const citation of item.citations) {
       assert(dayIds.has(citation.day), `ask ${item.id} cites a day in the archive (${citation.day})`);

@@ -10,7 +10,8 @@
       "width": 1536,
       "height": 1024,
       "alt": {
-        "en": "Breakfast and coffee by the kitchen window"
+        "en": "Breakfast and coffee by the kitchen window",
+        "zh-CN": "厨房窗边的早餐和咖啡"
       }
     },
     "home-desk-packing": {
@@ -21,7 +22,8 @@
       "width": 1448,
       "height": 1086,
       "alt": {
-        "en": "Hands wrapping a worn metal desk lamp in a towel beside an open canvas tote, with a red toolbox and a tray of screwdrivers on the desk"
+        "en": "Hands wrapping a worn metal desk lamp in a towel beside an open canvas tote, with a red toolbox and a tray of screwdrivers on the desk",
+        "zh-CN": "双手用毛巾包住一只旧台灯，旁边是帆布袋、红色工具箱和一盒螺丝刀"
       },
       "srcSet": "/showcase/photos/hero/hero-01-home-desk-packing-720.jpg 720w, /showcase/photos/hero/hero-01-home-desk-packing-1448.jpg 1448w"
     },
@@ -33,7 +35,8 @@
       "width": 1448,
       "height": 1086,
       "alt": {
-        "en": "A hand holding a closed umbrella in a hallway, with coats on hooks, keys by the open front door, and daylight outside"
+        "en": "A hand holding a closed umbrella in a hallway, with coats on hooks, keys by the open front door, and daylight outside",
+        "zh-CN": "手握一把收起的伞，门厅里挂着外套，敞开的门外是日光，钥匙挂在门边"
       },
       "srcSet": "/showcase/photos/hero/hero-02-home-hallway-leaving-720.jpg 720w, /showcase/photos/hero/hero-02-home-hallway-leaving-1448.jpg 1448w"
     },
@@ -45,7 +48,8 @@
       "width": 1448,
       "height": 1086,
       "alt": {
-        "en": "A sidewalk under cherry blossoms leading to a tram shelter and the tracks"
+        "en": "A sidewalk under cherry blossoms leading to a tram shelter and the tracks",
+        "zh-CN": "樱花树下的人行道，通向电车站和轨道"
       },
       "srcSet": "/showcase/photos/hero/hero-03-street-walk-to-tram-720.jpg 720w, /showcase/photos/hero/hero-03-street-walk-to-tram-1448.jpg 1448w"
     },
@@ -57,7 +61,8 @@
       "width": 1536,
       "height": 1024,
       "alt": {
-        "en": "Sunlit tram ride through the city"
+        "en": "Sunlit tram ride through the city",
+        "zh-CN": "阳光里的电车，穿过城市"
       }
     },
     "cafe-entrance-signin": {
@@ -68,7 +73,8 @@
       "width": 1448,
       "height": 1086,
       "alt": {
-        "en": "Signing in at a clipboard beside a sign that reads Fernhollow Repair Cafe, Saturdays, with the workshop through the open door"
+        "en": "Signing in at a clipboard beside a sign that reads Fernhollow Repair Cafe, Saturdays, with the workshop through the open door",
+        "zh-CN": "在写着「Fernhollow Repair Cafe — Saturdays」的牌子旁签到，门内是修理工坊"
       },
       "srcSet": "/showcase/photos/hero/hero-04-cafe-entrance-signin-720.jpg 720w, /showcase/photos/hero/hero-04-cafe-entrance-signin-1448.jpg 1448w"
     },
@@ -80,7 +86,8 @@
       "width": 1448,
       "height": 1086,
       "alt": {
-        "en": "Two people at a workbench with the lamp base open, a multimeter, and a few screws in a small dish"
+        "en": "Two people at a workbench with the lamp base open, a multimeter, and a few screws in a small dish",
+        "zh-CN": "工作台上灯座已经打开，旁边有万用表和小碟里的几颗螺丝"
       },
       "srcSet": "/showcase/photos/hero/hero-05-cafe-lamp-diagnosis-720.jpg 720w, /showcase/photos/hero/hero-05-cafe-lamp-diagnosis-1448.jpg 1448w"
     },
@@ -92,7 +99,8 @@
       "width": 1448,
       "height": 1086,
       "alt": {
-        "en": "Hands testing a lamp plug with a multimeter that reads 0.8, the lamp and a coil of solder on the bench"
+        "en": "Hands testing a lamp plug with a multimeter that reads 0.8, the lamp and a coil of solder on the bench",
+        "zh-CN": "双手用万用表测灯的插头，读数是 0.8，台上有台灯和一卷焊锡"
       },
       "srcSet": "/showcase/photos/hero/hero-06-cafe-continuity-test-720.jpg 720w, /showcase/photos/hero/hero-06-cafe-continuity-test-1448.jpg 1448w"
     },
@@ -104,7 +112,8 @@
       "width": 1448,
       "height": 1086,
       "alt": {
-        "en": "A coffee urn, stacked cups, and a tin of cookies on a side table, with people at the workshop benches beyond"
+        "en": "A coffee urn, stacked cups, and a tin of cookies on a side table, with people at the workshop benches beyond",
+        "zh-CN": "侧桌上的咖啡壶、纸杯和饼干盒，远处是工位上的人"
       },
       "srcSet": "/showcase/photos/hero/hero-07-cafe-coffee-corner-720.jpg 720w, /showcase/photos/hero/hero-07-cafe-coffee-corner-1448.jpg 1448w"
     },
@@ -116,7 +125,8 @@
       "width": 1448,
       "height": 1086,
       "alt": {
-        "en": "Hands choosing a replacement switch from a parts bin, the open lamp and red toolbox on the bench"
+        "en": "Hands choosing a replacement switch from a parts bin, the open lamp and red toolbox on the bench",
+        "zh-CN": "从零件盒里挑选开关，台上是打开的台灯和红色工具箱"
       },
       "srcSet": "/showcase/photos/hero/hero-08-cafe-parts-bin-720.jpg 720w, /showcase/photos/hero/hero-08-cafe-parts-bin-1448.jpg 1448w"
     },
@@ -128,7 +138,8 @@
       "width": 1536,
       "height": 1024,
       "alt": {
-        "en": "Repair cafe workbench with screws on a red toolbox"
+        "en": "Repair cafe workbench with screws on a red toolbox",
+        "zh-CN": "修理小馆的工作台"
       }
     },
     "cafe-rewiring-base": {
@@ -139,7 +150,8 @@
       "width": 1448,
       "height": 1086,
       "alt": {
-        "en": "Hands tying a new wire into the open lamp base, with solder, pliers, and a lit work lamp nearby"
+        "en": "Hands tying a new wire into the open lamp base, with solder, pliers, and a lit work lamp nearby",
+        "zh-CN": "双手把新线接到打开的灯座上，旁边有焊锡、钳子和一盏亮着的工作灯"
       },
       "srcSet": "/showcase/photos/hero/hero-09-cafe-rewiring-base-720.jpg 720w, /showcase/photos/hero/hero-09-cafe-rewiring-base-1448.jpg 1448w"
     },
@@ -151,7 +163,8 @@
       "width": 1536,
       "height": 1024,
       "alt": {
-        "en": "Repair cafe workbench with screws on a red toolbox"
+        "en": "Repair cafe workbench with screws on a red toolbox",
+        "zh-CN": "修理小馆的工作台"
       }
     },
     "cafe-shelf-packup": {
@@ -162,7 +175,8 @@
       "width": 1448,
       "height": 1086,
       "alt": {
-        "en": "The desk lamp on a wooden shelf under a label that reads waiting for parts, with a tag on the cord"
+        "en": "The desk lamp on a wooden shelf under a label that reads waiting for parts, with a tag on the cord",
+        "zh-CN": "台灯放在木架上，架子标着 waiting for parts，电线上挂着标签"
       },
       "srcSet": "/showcase/photos/hero/hero-10-cafe-shelf-packup-720.jpg 720w, /showcase/photos/hero/hero-10-cafe-shelf-packup-1448.jpg 1448w"
     },
@@ -174,7 +188,8 @@
       "width": 1536,
       "height": 1024,
       "alt": {
-        "en": "A walk along a park path"
+        "en": "A walk along a park path",
+        "zh-CN": "沿公园小路走"
       }
     },
     "bakery-counter": {
@@ -185,7 +200,8 @@
       "width": 1536,
       "height": 1024,
       "alt": {
-        "en": "Bakery display counter"
+        "en": "Bakery display counter",
+        "zh-CN": "面包柜台"
       }
     },
     "street-walk-to-library": {
@@ -196,7 +212,8 @@
       "width": 1536,
       "height": 1024,
       "alt": {
-        "en": "A walk along a park path"
+        "en": "A walk along a park path",
+        "zh-CN": "沿公园小路走"
       }
     },
     "library-holds-desk": {
@@ -207,7 +224,8 @@
       "width": 1448,
       "height": 1086,
       "alt": {
-        "en": "A library holds desk with a stack of reserved books, a library card, and a staff member at the keyboard"
+        "en": "A library holds desk with a stack of reserved books, a library card, and a staff member at the keyboard",
+        "zh-CN": "图书馆预约台，桌上是一叠预约的书和借书卡，馆员在键盘前"
       },
       "srcSet": "/showcase/photos/hero/hero-11-library-holds-desk-720.jpg 720w, /showcase/photos/hero/hero-11-library-holds-desk-1448.jpg 1448w"
     },
@@ -219,7 +237,8 @@
       "width": 1536,
       "height": 1024,
       "alt": {
-        "en": "Library aisle toward daylight"
+        "en": "Library aisle toward daylight",
+        "zh-CN": "图书馆过道，通向日光"
       }
     },
     "tram-line4-evening": {
@@ -230,7 +249,8 @@
       "width": 1448,
       "height": 1086,
       "alt": {
-        "en": "An evening tram seat with a bakery bag on the lap and rain on the window"
+        "en": "An evening tram seat with a bakery bag on the lap and rain on the window",
+        "zh-CN": "傍晚的电车座位，膝上是面包纸袋，窗外在下雨"
       },
       "srcSet": "/showcase/photos/hero/hero-12-tram-line4-evening-720.jpg 720w, /showcase/photos/hero/hero-12-tram-line4-evening-1448.jpg 1448w"
     },
@@ -242,7 +262,8 @@
       "width": 640,
       "height": 480,
       "alt": {
-        "en": "No photograph yet for home hallway evening"
+        "en": "No photograph yet for home hallway evening",
+        "zh-CN": "这一场景还没有照片：home-hallway-evening"
       }
     },
     "home-kitchen-dinner": {
@@ -253,7 +274,8 @@
       "width": 1448,
       "height": 1086,
       "alt": {
-        "en": "Dinner at the kitchen table: soup, sliced bread, and a roll under a warm lamp"
+        "en": "Dinner at the kitchen table: soup, sliced bread, and a roll under a warm lamp",
+        "zh-CN": "厨房餐桌上的晚饭：汤、切片面包和一只卷饼，台灯暖黄"
       },
       "srcSet": "/showcase/photos/hero/hero-13-home-kitchen-dinner-720.jpg 720w, /showcase/photos/hero/hero-13-home-kitchen-dinner-1448.jpg 1448w"
     },
@@ -265,7 +287,8 @@
       "width": 1448,
       "height": 1086,
       "alt": {
-        "en": "An evening desk with a notebook, a pencil, a mug, and a small lamp switched on"
+        "en": "An evening desk with a notebook, a pencil, a mug, and a small lamp switched on",
+        "zh-CN": "晚上的书桌，笔记本和铅笔、一只杯子，小台灯开着"
       },
       "srcSet": "/showcase/photos/hero/hero-14-home-desk-evening-720.jpg 720w, /showcase/photos/hero/hero-14-home-desk-evening-1448.jpg 1448w"
     }

@@ -24,7 +24,6 @@ export function FramePlate({
   className = "",
   variant = "full",
   locale,
-  priority = false,
 }: {
   frameId: string | null | undefined;
   alt: string;
@@ -32,11 +31,9 @@ export function FramePlate({
   className?: string;
   variant?: "full" | "thumb";
   locale?: Locale;
-  /** Above-the-fold plates load eagerly; everything else is lazy. */
-  priority?: boolean;
 }) {
   const asset = frameAsset(frameId);
-  const described = alt === "No description" ? "" : alt;
+  const described = alt === "No description" || alt === "无描述" ? "" : alt;
   if (!asset) {
     if (variant === "thumb") {
       return (
@@ -70,8 +67,6 @@ export function FramePlate({
         alt={text}
         width={asset.width}
         height={asset.height}
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
         className="h-full w-full object-cover"
       />
       {time ? (
@@ -85,28 +80,28 @@ export function FramePlate({
   );
 }
 
-const kindLabel: Record<Citation["kind"], string> = {
-  utterance: "speech",
-  caption: "frame",
-  ocr: "text in frame",
-  detection: "object",
-  frame: "frame",
-  segment: "stretch",
-  highlight: "highlight",
-  sighting: "sighting",
-  day: "day",
+const kindLabel: Record<Citation["kind"], { en: string; "zh-CN": string }> = {
+  utterance: { en: "speech", "zh-CN": "语音" },
+  caption: { en: "frame", "zh-CN": "画面" },
+  ocr: { en: "text in frame", "zh-CN": "画面中的字" },
+  detection: { en: "object", "zh-CN": "物件" },
+  frame: { en: "frame", "zh-CN": "画面" },
+  segment: { en: "stretch", "zh-CN": "一段时间" },
+  highlight: { en: "highlight", "zh-CN": "片段" },
+  sighting: { en: "sighting", "zh-CN": "看见" },
+  day: { en: "day", "zh-CN": "一天" },
 };
 
 export function CitationChip({ citation, locale }: { citation: Citation; locale: Locale }) {
   const copy = t(locale);
   const time = formatClock(citation.ts_ms, locale);
-  const label = `${copy.citeLabel}, ${time}, ${kindLabel[citation.kind]}`;
+  const label = `${copy.citeLabel}, ${time}, ${kindLabel[citation.kind][locale]}`;
   return (
     <Link href={citation.open_url} className="chip" aria-label={label}>
       <FramePlate frameId={citation.frame_id} alt="" time={time} variant="thumb" locale={locale} className="h-14 w-20" />
       <span>
         <span className="mono block text-sm">{time}</span>
-        <span className="block text-sm text-ink-muted">{kindLabel[citation.kind]}</span>
+        <span className="block text-sm text-ink-muted">{kindLabel[citation.kind][locale]}</span>
       </span>
     </Link>
   );

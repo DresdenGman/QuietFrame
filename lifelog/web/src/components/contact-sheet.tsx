@@ -135,7 +135,7 @@ export function ContactSheet({ days, locale }: { days: ArchiveDay[]; locale: Loc
 }
 
 function cellName(day: ArchiveDay, locale: Locale, copy: ReturnType<typeof t>): string {
-  const date = formatKawara(day.day);
+  const date = formatKawara(day.day, locale);
   const state = day.cell_state === "paused" ? copy.legendPaused : day.cell_state === "deleted" ? copy.legendDeleted : day.cell_state === "expired" ? copy.legendExpired : `${formatNumber(day.frames, locale)} ${copy.framesWord}`;
   const uncertain = day.uncertain_items > 0 ? `, ${day.uncertain_items} ${copy.uncertain}` : "";
   return `${date}, ${state}${uncertain}`;
@@ -151,7 +151,7 @@ function cellName(day: ArchiveDay, locale: Locale, copy: ReturnType<typeof t>): 
 function CalendarView({ days, locale, theme }: { days: ArchiveDay[]; locale: Locale; theme: "light" | "dark" }) {
   const copy = t(locale);
   const heat = theme === "dark" ? dark : light;
-  const intl = "en-GB";
+  const intl = locale === "zh-CN" ? "zh-CN" : "en-GB";
   const months = [...new Set(days.map((day) => day.day.slice(0, 7)))];
   const weekdays = Array.from({ length: 7 }, (_, i) =>
     new Intl.DateTimeFormat(intl, { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 0, 5 + i))),
@@ -182,8 +182,7 @@ function CalendarView({ days, locale, theme }: { days: ArchiveDay[]; locale: Loc
               {rows.map((day) => {
                 const level = Math.min(4, Math.max(0, day.level));
                 const recorded = day.cell_state === "recorded";
-                // Levels 3-4 are the high-contrast end of either scale, so they take paper-coloured text.
-                const onDarkCell = recorded && level >= 3;
+                const onDarkCell = recorded && ((theme === "light" && level >= 3) || (theme === "dark" && level <= 2));
                 return (
                   <a
                     key={day.day}
@@ -235,7 +234,7 @@ function DayTable({ days, locale }: { days: ArchiveDay[]; locale: Locale }) {
               <tr key={day.day} className="border-t border-rule">
                 <th scope="row" className="py-2 text-left font-normal">
                   <a href={withBasePath(day.has_summary ? `/day/${day.day}/summary` : `/day/${day.day}`)} className="underline">
-                    {formatKawara(day.day)}
+                    {formatKawara(day.day, locale)}
                   </a>
                 </th>
                 <td className="mono py-2">{day.frames}</td>

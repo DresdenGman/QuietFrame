@@ -10,12 +10,12 @@ const eslintConfig = [
   {
     ignores: [
       ".next/**",
-      "out/**",
       "node_modules/**",
       "public/**",
       "showcase-data/**",
       "playwright-report/**",
       "test-results/**",
+      "scripts/generate-showcase-data.mjs",
       "scripts/link-showcase.mjs",
       "next-env.d.ts",
     ],

@@ -693,8 +693,8 @@ export const showcase = {
     const current = settings();
     return {
       timezone: current.timezone,
-      locale: "en",
-      summary_language: "en",
+      locale: "zh-CN",
+      summary_language: "zh-CN",
       llm_provider: "extractive",
       ollama_url: "http://127.0.0.1:11434",
       ollama_model: "qwen3:4b",
@@ -756,7 +756,7 @@ export const showcase = {
     return answers(locale).answers.map((item) => toAsk(item));
   },
   ask(request: AskRequest): AskResponse {
-    const locale: Locale = request.locale ?? "en";
+    const locale: Locale = request.locale === "en" ? "en" : "zh-CN";
     const day = request.day ?? FEATURED_DAY;
     if (!this.hasDay(day)) throw new ShowcaseNotFound(day);
     const prepared = day === FEATURED_DAY ? this.preparedAsks(locale) : [];
