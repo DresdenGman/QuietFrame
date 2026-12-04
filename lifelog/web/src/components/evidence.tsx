@@ -8,6 +8,7 @@ import { FramePlate } from "@/components/media";
 import { t } from "@/lib/i18n";
 import { FEATURED_DAY, formatClock, formatDate } from "@/lib/time";
 import { noDescription, speakerName } from "@/lib/text";
+import { withBasePath } from "@/lib/base-path";
 
 type OpenState = { citation: Citation; label: string };
 
@@ -21,6 +22,11 @@ export function useEvidence(): EvidenceApi {
   const value = useContext(EvidenceContext);
   if (!value) throw new Error("Evidence chips must sit inside the page chrome");
   return value;
+}
+
+/** Read a design-token colour so the waveform stays legible in dark mode. */
+function cssVar(element: HTMLElement, name: string, fallback: string): string {
+  return getComputedStyle(element).getPropertyValue(name).trim() || fallback;
 }
 
 function silentWavUrl(seconds: number): string {
@@ -76,18 +82,45 @@ export function EvidenceChip({
   );
 }
 
+type EvidenceData = { frames: FrameDetail[]; utterances: Utterance[] };
+const EMPTY_EVIDENCE: EvidenceData = { frames: [], utterances: [] };
+const evidenceCache = new Map<Locale, Promise<EvidenceData>>();
+
+/** Featured-day frames and utterances, fetched once per locale on first use. */
+function loadEvidence(locale: Locale): Promise<EvidenceData> {
+  let pending = evidenceCache.get(locale);
+  if (!pending) {
+    pending = fetch(withBasePath(`/evidence/${locale}.json`))
+      .then((response) => (response.ok ? (response.json() as Promise<EvidenceData>) : EMPTY_EVIDENCE))
+      .catch(() => {
+        evidenceCache.delete(locale);
+        return EMPTY_EVIDENCE;
+      });
+    evidenceCache.set(locale, pending);
+  }
+  return pending;
+}
+
 export function EvidenceProvider({
-  frames,
-  utterances,
   locale,
   children,
 }: {
-  frames: FrameDetail[];
-  utterances: Utterance[];
   locale: Locale;
   children: React.ReactNode;
 }) {
   const [active, setActive] = useState<OpenState | null>(null);
+  const [data, setData] = useState<EvidenceData>(EMPTY_EVIDENCE);
+  const wanted = active !== null;
+  useEffect(() => {
+    if (!wanted) return;
+    let cancelled = false;
+    void loadEvidence(locale).then((loaded) => {
+      if (!cancelled) setData(loaded);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [wanted, locale]);
   const trigger = useRef<HTMLElement | null>(null);
   const api = useMemo<EvidenceApi>(
     () => ({
@@ -103,8 +136,8 @@ export function EvidenceProvider({
       {children}
       <ClipSheet
         active={active}
-        frames={frames}
-        utterances={utterances}
+        frames={data.frames}
+        utterances={data.utterances}
         locale={locale}
         onClose={() => {
           setActive(null);
@@ -171,9 +204,9 @@ function ClipSheet({
       wave = WaveSurfer.create({
         container: host,
         height: 48,
-        waveColor: "#4A4843",
-        progressColor: "#111111",
-        cursorColor: "#111111",
+        waveColor: cssVar(host, "--ink-muted", "#4A4843"),
+        progressColor: cssVar(host, "--ink", "#111111"),
+        cursorColor: cssVar(host, "--ink", "#111111"),
         peaks: [peaks],
         duration,
         url: objectUrl,
@@ -243,7 +276,7 @@ function ClipSheet({
           </div>
           <ol className="mt-4 max-h-48 space-y-3 overflow-auto">
             {nearbySpeech.map((utterance) => (
-              <li key={utterance.id} lang={utterance.lang === "zh" ? "zh-CN" : "en"}>
+              <li key={utterance.id} lang="en">
                 <span className="eyebrow">{formatClock(utterance.start_ms, locale)} {speakerName(utterance.speaker, locale)}</span>
                 <p className={citation?.quote && utterance.text.includes(citation.quote) ? "underline decoration-2 underline-offset-4" : ""}>
                   {utterance.text}

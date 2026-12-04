@@ -27,8 +27,8 @@ function* jsonFiles(dir: string): Generator<string> {
 
 /**
  * Every object with a string `id`, from every showcase data file.
- * Ids are shared across locales (the same caption id exists in the en
- * and zh-CN files), so each id maps to all of its records.
+ * An id can appear in more than one file (a frame and its caption), so
+ * each id maps to all of its records.
  */
 const recordsById = new Map<string, unknown[]>();
 for (const file of jsonFiles(DATA_DIR)) {
@@ -49,19 +49,14 @@ for (const file of jsonFiles(DATA_DIR)) {
   walk(parsed);
 }
 
-test("prepared questions: 46 per locale, ids aligned across locales", () => {
+test("prepared questions: 46 with unique ids", () => {
   const en = showcase.preparedAsks("en");
-  const zh = showcase.preparedAsks("zh-CN");
   assert.equal(en.length, 46);
-  assert.equal(zh.length, 46);
-  assert.deepEqual(
-    zh.map((item) => item.id),
-    en.map((item) => item.id),
-  );
+  assert.equal(new Set(en.map((item) => item.id)).size, 46);
 });
 
 test("prepared questions: three-state distribution stays 23 / 12 / 11", () => {
-  for (const locale of ["en", "zh-CN"] as const) {
+  for (const locale of ["en"] as const) {
     const counts = { answered: 0, uncertain: 0, not_found: 0 };
     for (const item of showcase.preparedAsks(locale)) counts[item.status] += 1;
     assert.deepEqual(counts, { answered: 23, uncertain: 12, not_found: 11 }, locale);
@@ -76,7 +71,7 @@ test("prepared questions: not_found abstains, uncertain stays amber", () => {
 });
 
 test("prepared questions: every citation resolves to a real record", () => {
-  for (const locale of ["en", "zh-CN"] as const) {
+  for (const locale of ["en"] as const) {
     for (const item of showcase.preparedAsks(locale)) {
       for (const citation of item.citations) {
         assert.ok(recordsById.has(citation.evidence_id), `${item.id} -> ${citation.evidence_id}`);
@@ -86,7 +81,7 @@ test("prepared questions: every citation resolves to a real record", () => {
 });
 
 test("prepared questions: every quote is verbatim in its source record", () => {
-  for (const locale of ["en", "zh-CN"] as const) {
+  for (const locale of ["en"] as const) {
     for (const item of showcase.preparedAsks(locale)) {
       for (const citation of item.citations) {
         if (citation.quote === null) continue;
@@ -146,22 +141,16 @@ test("free question: a moment inside the pause is refused as paused", () => {
   assert.match(r.answer, /paused/i);
 });
 
-test("free question: the pause refusal works in Chinese too", () => {
-  const r = showcase.ask({ question: "我12点45分在做什么？", locale: "zh-CN", day: FEATURED_DAY });
+test("free question: the pause refusal also reads a 12-hour clock", () => {
+  const r = showcase.ask({ question: "What was I doing at 12:45 pm?", locale: "en", day: FEATURED_DAY });
   assert.equal(r.status, "not_found");
   assert.deepEqual(r.validation.reasons, ["paused_window"]);
 });
 
-test("free question: Chinese retrieval answers from the record", () => {
-  const r = showcase.ask({ question: "我把螺丝放在哪里了？", locale: "zh-CN", day: FEATURED_DAY });
-  assert.equal(r.status, "answered");
-  assert.ok(r.citations.length >= 1);
-});
-
-test("parseQuestionTime: colon, meridiem and Chinese forms; none when absent", () => {
+test("parseQuestionTime: colon and meridiem forms; none when absent", () => {
   const midnight = midnightMs(FEATURED_DAY);
   assert.equal(parseQuestionTime("What was I doing at 12:45?", FEATURED_DAY), midnight + 12 * 3_600_000 + 45 * 60_000);
   assert.equal(parseQuestionTime("Did I leave at 3 pm?", FEATURED_DAY), midnight + 15 * 3_600_000);
-  assert.equal(parseQuestionTime("我下午3点半在做什么？", FEATURED_DAY), midnight + 15 * 3_600_000 + 30 * 60_000);
+  assert.equal(parseQuestionTime("Where was I at 3:30 pm?", FEATURED_DAY), midnight + 15 * 3_600_000 + 30 * 60_000);
   assert.equal(parseQuestionTime("What did I have for breakfast?", FEATURED_DAY), null);
 });

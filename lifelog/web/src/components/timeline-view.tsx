@@ -62,7 +62,11 @@ export function TimelineView({
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
+      // Never steal browser shortcuts (Cmd/Ctrl+P print, Alt+Arrow history) or keys
+      // meant for a dialog, menu or form control.
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
+      if (target?.closest('[role="dialog"], select')) return;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable || target.getAttribute("role") === "slider")) return;
       const index = frame ? ordered.findIndex((item) => item.id === frame.id) : 0;
       if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
@@ -150,7 +154,7 @@ export function TimelineView({
             {strip.map((item, index) => (
               <li key={item.id} className="snap-start">
                 <button type="button" className="w-28 text-left" onClick={() => setTime(item.ts_ms)} aria-current={frame?.id === item.id ? "true" : undefined}>
-                  <FramePlate frameId={item.id} alt={item.caption ?? noDescription(locale)} className={`aspect-[4/3] ${frame?.id === item.id ? "film-frame-current" : ""}`} />
+                  <FramePlate variant="thumb" frameId={item.id} alt={item.caption ?? noDescription(locale)} className={`aspect-[4/3] ${frame?.id === item.id ? "film-frame-current" : ""}`} />
                   <span className="mt-1 flex items-baseline justify-between">
                     <span className="mono text-xs">{String(index + 1).padStart(2, "0")}</span>
                     <span className="mono text-xs">{formatClock(item.ts_ms, locale)}</span>

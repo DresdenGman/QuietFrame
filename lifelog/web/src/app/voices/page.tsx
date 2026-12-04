@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { showcase } from "@/lib/api/showcase";
 import { t } from "@/lib/i18n";
 import { getUi } from "@/lib/request";
+
+export const metadata: Metadata = { title: "Voices" };
 
 export default async function VoicesPage() {
   const { locale } = await getUi();
