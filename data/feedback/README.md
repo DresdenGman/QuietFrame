@@ -24,8 +24,8 @@ the 49 Chinese-language responses are published in English:
   session name) were translated into English by the project. Quotations in the
   report that came from these answers are translations.
 
-The original-language export is kept by the project creator and is not
-published here.
+The original bilingual export (Chinese and English column blocks) remains
+available in this repository's git history, in commits before December 2026.
 
 Quotations from open-ended answers are published in the report only for
 respondents who agreed to anonymous quotation (68 of 85).
