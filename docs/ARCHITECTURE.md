@@ -38,8 +38,11 @@ Laptop webcam, video, or still image
   observations from this adapter omit distance, so a bounding box cannot
   become a near-field urgent warning.
 - `aiglasses.pipeline`: chooses one engine result when a frame contains
-  several observations, preferring an actionable urgent result, and applies
-  optional speech de-duplication without rewriting the engine's text.
+  several observations, preferring an actionable urgent result (or a silent
+  repeat of one that is still in view), then an
+  uncertainty status about a traffic light or obstacle, then navigation
+  messages. Only the chosen result starts a repeat-suppression cooldown. It
+  applies optional speech de-duplication without rewriting the engine's text.
 - `aiglasses.speech`: silent by default. `edge-tts` and `pyttsx3` are explicit
   opt-ins.
 - `aiglasses.live`: command-line runner for `--synthetic`, a webcam index, a
