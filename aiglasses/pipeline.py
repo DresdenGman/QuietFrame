@@ -1,8 +1,22 @@
 """Connect observations to GuidanceEngine and optional speech.
 
-Selection prefers an actionable urgent result over a milder one. It does not
-rewrite messages: low confidence, unknown signals, and green lights stay
-whatever the engine already returns.
+``select_guidance`` picks one message per frame in this order:
+
+1. actionable urgent guidance (a red light, a near obstacle);
+2. an uncertainty status about a hazard: a traffic light or obstacle below the
+   confidence gate, a traffic light in an unknown state, or an obstacle with an
+   invalid distance;
+3. other actionable guidance (navigation messages such as a crosswalk or a far
+   obstacle);
+4. every other non-actionable status.
+
+Ties go to the higher-confidence observation. An uncertain traffic light
+therefore is never dropped in favour of a navigation message.
+
+Selection does not rewrite messages: low confidence, unknown signals, and green
+lights stay whatever the engine already returns. Every observation is evaluated
+without being recorded, and only the selected guidance starts a cooldown window,
+so a message that was never output cannot be suppressed as a repeat later.
 """
 
 from __future__ import annotations
@@ -10,7 +24,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from time import monotonic
 
-from .guidance import Guidance, GuidanceEngine, Observation
+from .guidance import Assessment, Guidance, GuidanceEngine, Observation
 from .speech import SilentSpeech, utterance_for
 
 NO_OBSERVATION = Guidance(
@@ -18,6 +32,9 @@ NO_OBSERVATION = Guidance(
     "No usable observation in this frame. Please check your surroundings carefully.",
     False,
 )
+
+HAZARD_KINDS = frozenset({"traffic_light", "obstacle"})
+UNCERTAINTY_KEYS = frozenset({"low_confidence", "traffic_unknown", "invalid_distance"})
 
 
 @dataclass(frozen=True)
@@ -46,20 +63,24 @@ def select_guidance(
         return NO_OBSERVATION, None
     moment = monotonic() if now is None else now
     ranked = sorted(observations, key=lambda item: item.confidence, reverse=True)
-    assessed = [(item, engine.assess(item, now=moment)) for item in ranked]
+    assessed = [(item, engine.evaluate(item, now=moment)) for item in ranked]
 
-    def sort_key(pair: tuple[Observation, Guidance]) -> tuple[int, float]:
-        item, guidance = pair
+    def sort_key(pair: tuple[Observation, Assessment]) -> tuple[int, float]:
+        item, assessment = pair
+        guidance = assessment.guidance
         if guidance.actionable and guidance.level == "urgent":
             band = 0
-        elif guidance.actionable:
+        elif item.kind in HAZARD_KINDS and assessment.key in UNCERTAINTY_KEYS:
             band = 1
-        else:
+        elif guidance.actionable:
             band = 2
+        else:
+            band = 3
         return (band, -item.confidence)
 
-    chosen, guidance = min(assessed, key=sort_key)
-    return guidance, chosen
+    chosen, assessment = min(assessed, key=sort_key)
+    engine.commit(assessment, now=moment)
+    return assessment.guidance, chosen
 
 
 def analyze_frame(
