@@ -65,11 +65,14 @@ class Assessment:
     ``key`` names the ``MESSAGES`` entry behind the guidance. ``cooldown_key``
     is set only when outputting this guidance should start a cooldown window;
     it is ``None`` for plain status messages and for suppressed repeats.
+    ``repeat_of`` names the message a suppressed repeat stands in for, so a
+    caller can still tell that an urgent hazard is in view.
     """
 
     guidance: Guidance
     key: str
     cooldown_key: str | None = None
+    repeat_of: str | None = None
 
 
 def _is_number(value: object) -> bool:
@@ -147,7 +150,9 @@ class GuidanceEngine:
     def _emit(self, key: str, level: str, message: str, now: float, actionable: bool = True) -> Assessment:
         previous = self._last_spoken.get(key)
         if previous is not None and now - previous < self.cooldown_seconds:
-            return Assessment(Guidance("status", SUPPRESSED_MESSAGE, False, suppressed=True), "suppressed")
+            return Assessment(
+                Guidance("status", SUPPRESSED_MESSAGE, False, suppressed=True), "suppressed", repeat_of=key,
+            )
         return Assessment(Guidance(level, message, actionable), key, cooldown_key=key)
 
 
