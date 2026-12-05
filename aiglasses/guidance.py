@@ -4,6 +4,12 @@ The engine never treats weak vision as fact: anything below the confidence
 gate, any invalid value and any unknown signal becomes a non-actionable status
 message. Every sentence lives in
 ``MESSAGES`` so tests, speech and the dashboard can refer to it by key.
+
+Repeat suppression is recorded only for guidance that is actually output.
+``assess`` evaluates one observation and records it in the same step, because
+its callers output every result. ``evaluate`` only looks: it returns what
+``assess`` would return without recording anything, and ``commit`` records
+the one result a caller chose to output (see ``pipeline.select_guidance``).
 """
 
 from __future__ import annotations
@@ -52,6 +58,20 @@ class Guidance:
     suppressed: bool = False
 
 
+@dataclass(frozen=True)
+class Assessment:
+    """The result of ``GuidanceEngine.evaluate``. Nothing has been recorded yet.
+
+    ``key`` names the ``MESSAGES`` entry behind the guidance. ``cooldown_key``
+    is set only when outputting this guidance should start a cooldown window;
+    it is ``None`` for plain status messages and for suppressed repeats.
+    """
+
+    guidance: Guidance
+    key: str
+    cooldown_key: str | None = None
+
+
 def _is_number(value: object) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
@@ -73,6 +93,14 @@ class GuidanceEngine:
         self._last_spoken: dict[str, float] = {}
 
     def assess(self, observation: Observation, now: float | None = None) -> Guidance:
+        """Evaluate one observation and record it as output."""
+        now = monotonic() if now is None else now
+        assessment = self.evaluate(observation, now=now)
+        self.commit(assessment, now=now)
+        return assessment.guidance
+
+    def evaluate(self, observation: Observation, now: float | None = None) -> Assessment:
+        """Return what ``assess`` would return, without recording anything."""
         now = monotonic() if now is None else now
         confidence = observation.confidence
         # NaN, strings and booleans are rejected here rather than raising later.
@@ -110,13 +138,18 @@ class GuidanceEngine:
         """Forget repeat-suppression history (for example when a session restarts)."""
         self._last_spoken.clear()
 
-    def _emit(self, key: str, level: str, message: str, now: float, actionable: bool = True) -> Guidance:
+    def commit(self, assessment: Assessment, now: float | None = None) -> None:
+        """Record that ``assessment`` was output, starting its cooldown window."""
+        if assessment.cooldown_key is None:
+            return
+        self._last_spoken[assessment.cooldown_key] = monotonic() if now is None else now
+
+    def _emit(self, key: str, level: str, message: str, now: float, actionable: bool = True) -> Assessment:
         previous = self._last_spoken.get(key)
         if previous is not None and now - previous < self.cooldown_seconds:
-            return Guidance("status", SUPPRESSED_MESSAGE, False, suppressed=True)
-        self._last_spoken[key] = now
-        return Guidance(level, message, actionable)
+            return Assessment(Guidance("status", SUPPRESSED_MESSAGE, False, suppressed=True), "suppressed")
+        return Assessment(Guidance(level, message, actionable), key, cooldown_key=key)
 
 
-def _status(key: str) -> Guidance:
-    return Guidance("status", MESSAGES[key], False)
+def _status(key: str) -> Assessment:
+    return Assessment(Guidance("status", MESSAGES[key], False), key)
