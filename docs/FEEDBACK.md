@@ -155,14 +155,14 @@ Quoted only where the respondent agreed to anonymous quotation (see above). Answ
 > "Followed the README to build a working prototype; the 1.5m obstacle alert works reliably for indoor walking."
 > — Builder who used the online guide, rated 4/5
 
-**The safety boundary, experienced as designed**
+**The earlier prototype at a crossing**
 
-The guidance rules treat a green light as informational only — the device must never decide that crossing is safe. One respondent describes exactly that behaviour, and their reaction is the point:
+One respondent describes how the earlier prototype behaved at a green light:
 
 > "At the crossing it only says 'green light — check for yourself'. I still feel uneasy about it; I would not cross on its word alone."
 > — Respondent who tried the glasses, rated 3/5 (translated from Chinese)
 
-A navigation aid that leaves the crossing decision with the user is less impressive in a demo and safer in the street. This response is evidence the boundary is visible to users, not just written in the code.
+This quote describes the earlier prototype that respondents used. That prototype did not run this repository's guidance engine, so the quote is not evidence about how the engine's rules are experienced. The engine's rule that a green light is informational only, and never a decision that crossing is safe, was not tested by this survey.
 
 **Where it fell short**
 

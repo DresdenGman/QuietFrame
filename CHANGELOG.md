@@ -3,6 +3,24 @@
 Project-level releases are described in `docs/RELEASE_*.md`. This file records
 changes since the last release.
 
+## Unreleased — Guidance selection fixes (December 2026)
+
+- Repeat suppression is recorded only for the guidance a frame actually
+  outputs. Before, every observation in a frame started a cooldown, so an
+  obstacle that lost to a red light could be reported as "Repeated message
+  suppressed." in the next frame without ever having been output.
+- An uncertainty status about a traffic light or obstacle now outranks
+  navigation messages. Before, a crosswalk at 0.85 beat a red light at 0.65,
+  and no uncertainty notice was given. Urgent actionable guidance still comes
+  first. The order is documented in `aiglasses/pipeline.py`.
+- `GuidanceEngine.evaluate` and `GuidanceEngine.commit` split `assess` into a
+  look and a record step; `assess` behaves as before.
+- Exhaustive tests over pairs of observations, plus both cases above as
+  regression tests. The synthetic lamp evaluation lock is unchanged.
+- LICENSE names Dresden Goehner as copyright holder. `docs/FEEDBACK.md` no
+  longer presents a quote about the earlier prototype as evidence about this
+  repository's guidance engine.
+
 ## Unreleased — Tactile Math Atlas plate tags (December 2026)
 
 - `quietframe-tactile` and `/api/tactile/*` speak a [Tactile Math Atlas](https://github.com/DresdenGman/Tactile-Math-Atlas)
