@@ -150,3 +150,35 @@ def test_regression_uncertain_red_light_outranks_a_crosswalk():
     assert not guidance.actionable
     assert guidance.message == MESSAGES["low_confidence"]
     assert "Keep your heading" not in guidance.message
+
+
+def test_red_light_repeat_is_not_replaced_by_navigation():
+    """A red light still in view inside its cooldown must not let a crosswalk message through."""
+    engine = GuidanceEngine()
+    red = Observation(kind="traffic_light", confidence=0.95, light_state="red")
+    crosswalk = Observation(kind="crosswalk", confidence=0.85)
+    first, _ = select_guidance(engine, [red], now=0.0)
+    assert first.level == "urgent"
+    second, chosen = select_guidance(engine, [red, crosswalk], now=1.0)
+    assert chosen is red
+    assert second.suppressed
+    assert not second.actionable
+
+
+def test_near_obstacle_repeat_is_not_replaced_by_navigation():
+    engine = GuidanceEngine()
+    pole = Observation(kind="obstacle", confidence=0.9, distance_m=1.0, label="pole")
+    crosswalk = Observation(kind="crosswalk", confidence=0.95)
+    select_guidance(engine, [pole], now=0.0)
+    guidance, chosen = select_guidance(engine, [pole, crosswalk], now=1.0)
+    assert chosen is pole
+    assert guidance.suppressed
+
+
+def test_invalid_confidence_traffic_light_outranks_navigation():
+    engine = GuidanceEngine()
+    light = Observation(kind="traffic_light", confidence=float("nan"), light_state="red")
+    crosswalk = Observation(kind="crosswalk", confidence=0.85)
+    guidance, chosen = select_guidance(engine, [light, crosswalk], now=0.0)
+    assert chosen is light
+    assert not guidance.actionable

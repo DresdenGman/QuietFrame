@@ -13,6 +13,11 @@ changes since the last release.
   navigation messages. Before, a crosswalk at 0.85 beat a red light at 0.65,
   and no uncertainty notice was given. Urgent actionable guidance still comes
   first. The order is documented in `aiglasses/pipeline.py`.
+- A red light or near obstacle that is still in view inside its cooldown
+  window now keeps priority as a silent repeat. Before, a red light already
+  announced in the previous frame lost to a crosswalk, so "Crosswalk detected.
+  Keep your heading" could be output while the light was red. A traffic light
+  with an invalid confidence score is also treated as an uncertain hazard.
 - `GuidanceEngine.evaluate` and `GuidanceEngine.commit` split `assess` into a
   look and a record step; `assess` behaves as before.
 - Exhaustive tests over pairs of observations, plus both cases above as

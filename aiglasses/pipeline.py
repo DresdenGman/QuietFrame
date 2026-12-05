@@ -2,10 +2,13 @@
 
 ``select_guidance`` picks one message per frame in this order:
 
-1. actionable urgent guidance (a red light, a near obstacle);
+1. actionable urgent guidance (a red light, a near obstacle), including a
+   suppressed repeat of one: while a red light stays in view inside its
+   cooldown window, the frame outputs the silent repeat status rather than a
+   navigation message;
 2. an uncertainty status about a hazard: a traffic light or obstacle below the
-   confidence gate, a traffic light in an unknown state, or an obstacle with an
-   invalid distance;
+   confidence gate or with an invalid confidence score, a traffic light in an
+   unknown state, or an obstacle with an invalid distance;
 3. other actionable guidance (navigation messages such as a crosswalk or a far
    obstacle);
 4. every other non-actionable status.
@@ -34,7 +37,8 @@ NO_OBSERVATION = Guidance(
 )
 
 HAZARD_KINDS = frozenset({"traffic_light", "obstacle"})
-UNCERTAINTY_KEYS = frozenset({"low_confidence", "traffic_unknown", "invalid_distance"})
+UNCERTAINTY_KEYS = frozenset({"low_confidence", "invalid_confidence", "traffic_unknown", "invalid_distance"})
+URGENT_KEYS = frozenset({"traffic_red", "near_obstacle"})
 
 
 @dataclass(frozen=True)
@@ -69,6 +73,8 @@ def select_guidance(
         item, assessment = pair
         guidance = assessment.guidance
         if guidance.actionable and guidance.level == "urgent":
+            band = 0
+        elif guidance.suppressed and assessment.repeat_of in URGENT_KEYS:
             band = 0
         elif item.kind in HAZARD_KINDS and assessment.key in UNCERTAINTY_KEYS:
             band = 1

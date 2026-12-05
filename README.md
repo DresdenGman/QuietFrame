@@ -144,7 +144,7 @@ python -m aiglasses.live --synthetic --tts pyttsx3  # spoken output, off unless 
 | **[Community](#5-evidence)** | Making instruction in 3 communities; an 85-response participant survey published with raw data [(§5)](#5-evidence) | [Build guide mirrored on OER Commons, MERLOT, Instructables, Thingiverse](#65-build-one-yourself) | Continued sessions; accuracy, battery and audio fixes in the order [the survey](#what-participants-reported) demands |
 | **[Lifelog](#7-lifelog--the-memory-extension)** | [Frozen contracts (OpenAPI, SQLite schema, architecture, data boundaries)](#contracts-and-the-fence); demo website live; [app v0.1.1 installers for Windows, macOS, Linux, Android](#get-the-app) | Everything the website and app display runs on [**fictional showcase data**](#7-lifelog--the-memory-extension), labelled in the interface | Real capture, sync and inference wired into the app; [a signed iOS build (needs an Apple Developer certificate)](#get-the-app) |
 
-**Tested with 64 field users across 3 communities → [See Evidence](#5-evidence)**
+**An earlier prototype was tried by 64 people across 3 communities → [See Evidence](#5-evidence)**
 
 <a name="timeline"></a>
 
