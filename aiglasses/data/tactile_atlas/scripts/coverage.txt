@@ -1,0 +1,12 @@
+This is the coverage plate. Large print: COVERAGE. Braille: coverage.
+It is about a forecast that gives a range instead of one number. A 90 percent interval promises that, over many hours, the real value lands inside the range about 90 percent of the time.
+The forecast here is a day-ahead forecast of electricity demand for PJM, the grid that serves much of the eastern United States. Its 90 percent intervals were calibrated on earlier winters, so that they would keep the promise.
+The ladder across the top of the graph, below the label window and the 20 millimeter scale bar, is the promise: 90 percent. Large print 90 is at its left end. Braille 90 sits just under the ladder on the right.
+Two bars grow up the plate from the baseline. Bar length is the share of hours that landed inside the interval. Full length, if a bar reached it, would be 100 percent. Large print and braille 50, on the left, mark half way.
+The left bar, braille: winter, is the whole winter from December 2013 to February 2014. 85.2 percent of hours landed inside. The bar comes almost up to the ladder. The ladder has a break where the bar comes up, and the bar's end sits in that break, about 2 millimeters short of the line.
+The right bar, braille: cold, is the 72 hours of the polar vortex, 6 to 9 January 2014. 31 of those 72 hours landed inside, 43.1 percent. It stops less than half way. The empty space between its top and the ladder is the gap between what was promised and what happened in the cold.
+The lesson is that a stated level of confidence is a claim that can be checked, and that it can fail where it matters most. This is one event. The study behind it reports a smaller average gap across 38 cold events in six power systems.
+The numbers are copied from the study's published code and data, version 2.0.0, titled Calibrated for the Winter, Not for the Cold Snap, file six_systems_v2/final_data/a9_events_L1_gefs.csv, row PJM 2014. They are not measured by this plate. The study is by the author of this atlas.
+The tone file plays three notes: the promise, then the winter, then the cold spell. Pitch is relative to the three notes.
+
+This plate is a prototype. It has not been tested with students.

@@ -87,7 +87,7 @@ def test_external_type_and_golden_vector_match_the_atlas(atlas):
 
 def test_every_bundled_tag_reads_back_as_its_plate(atlas):
     manifest = json.loads((BUNDLE / "manifest.json").read_text())
-    assert len(manifest["plates"]) == 31
+    assert len(manifest["plates"]) == 32
     for plate in manifest["plates"]:
         assert read_payload(plate["message_hex"]) == TagRead(plate["id"])
         assert read_payload(bytes.fromhex(plate["message_hex"])) == TagRead(plate["id"])
@@ -322,7 +322,7 @@ def test_service_lists_plates_and_speaks_a_tag():
     client, sink = _app()
     plates = client.get("/api/tactile/plates").json()
     assert plates["external_type"] == EXTERNAL_TYPE
-    assert len(plates["plates"]) == 31
+    assert len(plates["plates"]) == 32
     reply = client.post("/api/tactile/tag", json={"payload": LINEAR_GOLDEN}).json()
     assert reply["result"] == "playing" and reply["plate"] == "linear"
     assert "not tried with a real tag" in reply["notice"].lower()

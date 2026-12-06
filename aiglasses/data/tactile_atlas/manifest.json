@@ -444,6 +444,21 @@
       "tone_sha256": "bd3e651f8fccad395fee49069ed3399f5db20bf1dfab8c61f42b3f2c8f5e8aad"
     },
     {
+      "id": "coverage",
+      "title": "COVERAGE",
+      "kind": "plate",
+      "placement": "window_or_underside",
+      "url": "https://github.com/DresdenGman/Tactile-Math-Atlas/blob/main/audio/scripts/coverage.txt",
+      "message_hex": "91014f55046769746875622e636f6d2f4472657364656e476d616e2f54616374696c652d4d6174682d41746c61732f626c6f622f6d61696e2f617564696f2f736372697074732f636f7665726167652e747874541a086472657364656e676d616e2e6769746875622e696f3a746d6131636f766572616765",
+      "message_bytes": 120,
+      "script": "audio/scripts/coverage.txt",
+      "script_sha256": "caa2fe1d7fcf3f49ec49ab2ad217de0fe7ac8829d0842b0375ca0311158cd4cb",
+      "narration": "audio/narration/coverage.wav",
+      "narration_sha256": "bbd715725657c8b7985b10ac5e9e6dd8652d03a6176de64146b1fe4262b8a4b8",
+      "tone": "audio/sonify/coverage.wav",
+      "tone_sha256": "da8b680ab7d8927e8cc916414e6a09a88c754868ab215e240912e4988f93cdd2"
+    },
+    {
       "id": "tile_linear",
       "title": "LINEAR",
       "kind": "tile",
