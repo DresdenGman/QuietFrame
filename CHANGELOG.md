@@ -13,6 +13,9 @@ changes since the last release.
 - The glasses have no NFC radio and their guidance rules are unchanged.
   Not tried with a real tag, reader, or student. See
   [docs/TACTILE_MATH_ATLAS.md](docs/TACTILE_MATH_ATLAS.md).
+- The bundled tours are re-synced to 32 plates: the Atlas added a coverage
+  plate (what a calibrated 90 percent forecast interval promised and delivered in PJM in the 2013-14 winter). Copied
+  unchanged by `scripts/sync_tactile_atlas.py`; no code changes.
 
 ## Unreleased — English-only repository and a hardening pass (December 2026)
 
