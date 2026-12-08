@@ -15,9 +15,9 @@
 
 **700+ stars** · **Under $35 to build** · **20 units donated** · **64 people have used them** · **85 feedback responses** · **3 communities taught to build them**
 
-<img src="assets/renders/01_hero.png" alt="Continuous Facets v0.4 — three-quarter studio render" width="860" />
+<img src="assets/renders/01_hero.jpg" alt="Continuous Facets v0.4 rendered as a grey PLA FDM print, three-quarter view" width="860" />
 
-*Continuous Facets v0.4, the current enclosure study. Blender render of a digital design prototype — not a photograph of a manufactured product. The physical glasses people actually used are the earlier prototype, shown in [§6.3](#63-the-hardware).*
+*Continuous Facets v0.4, the current enclosure study, rendered as it would look printed in grey PLA (0.20 mm layers). Blender render — not a photograph; v0.4 has not been fabricated. The physical glasses people actually used are the earlier prototype, shown in [§6.3](#63-the-hardware).*
 
 </div>
 
@@ -274,12 +274,18 @@ These rules respond to supplied observations; they do not prove a camera read th
 The current enclosure direction, **Continuous Facets v0.4**, is a lensless wraparound design study: a straighter brow, clipped corners and integrated temple surfaces, published as editable Blender geometry with GLB/STL exports and geometry checks. It has **not** been fabricated or deployed; the checks cover topology, intersections and containment, not calibrated units, component fit, thermal behaviour or assembly tolerances.
 
 <p align="center">
-  <img src="assets/renders/07_open_housing.png" alt="Continuous Facets v0.4 with the upper cover lifted, showing the internal cavity" width="860" />
+  <img src="assets/renders/07_open_housing.jpg" alt="The two printed v0.4 parts side by side: the open lower shell and the cover" width="860" />
 </p>
 
-*v0.4 with the upper cover lifted, showing the internal cavity the electronics would occupy. Blender render — not a photograph.*
+*The two v0.4 housing parts as they would come off the printer: the open lower shell (nose supports in place), showing the cavity the electronics would occupy, and the cover. Blender render — not a photograph.*
 
-**More images:** the front, side, top and rear studio views, the staged desk and workbench scenes, and two worn concept studies (generated design-study images, not photographs of participants) are in the [gallery](docs/GALLERY.md), each with its provenance. [Open the model and inspect the checks →](design/v0.4/README.md)
+<p align="center">
+  <img src="assets/renders/colours/contact_sheet.jpg" alt="The v0.4 enclosure rendered in nine filaments: grey, black, white, orange, sage PLA, navy PETG, silk silver, clear PETG and a two-tone print" width="860" />
+</p>
+
+*The same geometry rendered in nine filaments. Visualisations only: none of these colourways has been printed on the v0.4 geometry.*
+
+**More images:** the front, side, top and rear views, layer-line macros, the v0.5 ToF housings, the staged desk and workbench scenes, three lifestyle scenes (hallway, window desk, bedside), three promotional stills, and two worn concept studies (generated design-study images, not photographs of participants) are in the [gallery](docs/GALLERY.md), each with its provenance. [Open the model and inspect the checks →](design/v0.4/README.md)
 
 <a name="63-cost-what-a-build-actually-runs"></a>
 

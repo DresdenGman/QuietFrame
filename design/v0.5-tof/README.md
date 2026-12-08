@@ -105,6 +105,7 @@ This is still unverified physically.
 | `housing_upper_tof.stl` | **Print this** (cover with the hidden roof relief) |
 | `QuietFrame_v0.5_tof.blend` | Editable Blender scene |
 | `renders/` | `01_front_full`, `02_front_tof_window_closeup`, `03_cover_lifted_cradle`, `04_section_sensor_pocket`, `05_section_wide_with_battery` |
+| [`assets/renders/v0.5/`](../../assets/renders/v0.5/) | As-printed renders of all three placements in grey PLA, from [design/print-renders](../print-renders/README.md) (renders, not photographs; v0.5 has not been fabricated) |
 | `tof_report.json` | All check results |
 | `variant_gy530_corner/`, `variant_pololu_3692/` | Lower shell (`housing_lower_tof.stl`) and report for the corner placements |
 
