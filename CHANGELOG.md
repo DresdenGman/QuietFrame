@@ -19,6 +19,16 @@ changes since the last release.
 
 ## Unreleased — English-only repository and a hardening pass (December 2026)
 
+### As-printed renders
+- New photoreal Blender renders of every housing shaded as FDM prints: 0.20 mm
+  layer lines, top-skin raster, Z-seam and real filament materials (PLA, PETG,
+  silk, translucent PETG). They replace the smooth graphite studio renders
+  `assets/renders/01`–`07` and `assets/scenes/08`–`09` (now JPEG, about 2–3 MB
+  smaller each) and add nine colourways, three texture macros and the v0.5 ToF
+  housings. Renders, not photographs: v0.4 and v0.5 have not been fabricated.
+  Script, acceptance checks and reproduction steps:
+  [design/print-renders](design/print-renders/README.md).
+
 ### Language
 - The repository is now English-only. The one exception is a one-page Chinese
   guide, [docs/README.zh-CN.md](docs/README.zh-CN.md).

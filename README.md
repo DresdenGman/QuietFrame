@@ -10,14 +10,22 @@
 [![Lifelog demo](https://img.shields.io/badge/Lifelog_demo-live-1D4E46?style=flat-square)](https://dresdengman.github.io/QuietFrame/)
 [![App v0.1.1](https://img.shields.io/badge/App-v0.1.1-1D4E46?style=flat-square)](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1)
 [![OSHWA Certified](https://img.shields.io/badge/OSHWA_Certified-US002879-1D4E46?style=flat-square)](https://certification.oshwa.org/list.html)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23977544-1D4E46?style=flat-square)](https://doi.org/10.5281/zenodo.23977544)
 
 **[▶ Try the demo in 5 minutes](#3-try-it-in-five-minutes) · [🌐 Lifelog demo site](https://dresdengman.github.io/QuietFrame/) · [⬇ App v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1) · [🔧 Build one](#65-build-one-yourself) · [Chinese guide](docs/README.zh-CN.md)**
 
 **700+ stars** · **Under $35 to build** · **20 units donated** · **64 people have used them** · **85 feedback responses** · **3 communities taught to build them**
 
-<img src="assets/renders/01_hero.png" alt="Continuous Facets v0.4 — three-quarter studio render" width="860" />
-
-*Continuous Facets v0.4, the current enclosure study. Blender render of a digital design prototype — not a photograph of a manufactured product. The physical glasses people actually used are the earlier prototype, shown in [§6.3](#63-the-hardware).*
+<table>
+<tr>
+<td width="56%"><img src="assets/renders/01_hero.jpg" alt="Continuous Facets v0.4 rendered as a grey PLA FDM print, three-quarter view" width="100%" /></td>
+<td width="44%"><img src="assets/hardware-five-panel.png" alt="Five photographs of the physical earlier-prototype glasses: the grey 3D-printed frame on a wooden desk in three-quarter view, front view showing the camera, side view, top-down on a cutting mat with a ruler, and the frame seen from inside" width="100%" /></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Left:</b> Continuous Facets v0.4, the current enclosure study, rendered as it would look printed in grey PLA (0.20 mm layers). Blender render — not a photograph; v0.4 has not been fabricated.</sub></td>
+<td align="center"><sub><b>Right:</b> the earlier hardware prototype — the glasses people actually used — in five views. Photographs of the physical unit (details in <a href="#63-the-hardware">§6.3</a>).</sub></td>
+</tr>
+</table>
 
 </div>
 
@@ -65,6 +73,10 @@ flowchart LR
     ASK --> CITE["Answer cites evidence<br/>or is labelled uncertain"]
 ```
 
+**What the project is made of.** QuietFrame explores affordable, wearable visual assistance for blind and visually impaired people. It brings together three parts: a hardware and enclosure project, software that translates observations into guidance, and community outreach that shares how the device can be made. The aim is to make visual-assistance hardware more affordable and its construction more understandable. Sharing the making process matters alongside the device itself: participants can learn how it works and build local knowledge that can continue beyond a single visit or donation.
+
+**What this repository contains today:** a runnable guidance demo, an optional laptop webcam / video / still-image path into that same guidance engine, optional spoken playback of the resulting text, the editable v0.4 enclosure with its render gallery and a v0.5 time-of-flight (ToF) distance-sensor variant, the build kit (bill of materials, electronics, assembly card), documentation of community work and hardware costs, the participant survey with raw data, and the fenced Lifelog companion (demo website and five-platform app). An ESP32 wearable integration and a certified navigation aid are not part of this release.
+
 The two halves are fenced apart on purpose: the navigation package stores **no frames, audio or location**, and Lifelog — which does store media, on the owner's own hardware — never changes navigation guidance. Neither package imports the other; a CI test enforces it.
 
 ## 2. Who it is for
@@ -85,11 +97,18 @@ The two halves are fenced apart on purpose: the navigation package stores **no f
 
 The runnable core is the **observation-to-guidance** step. Demo mode needs no camera, ESP32, model weights or cloud keys — only Python 3.10 or later (the floor is `requires-python` in `pyproject.toml`).
 
-<p align="center">
-  <img src="assets/demo.gif" alt="Animation cycling through the demo's four scenes: a red light — 'Red light. Please stop and wait.'; an obstacle close ahead — 'Slow down and steer around it.'; a crosswalk — 'Keep your heading and confirm the signal.'; and a low-confidence detection — 'The situation ahead is uncertain', explicitly not a command" width="860" />
-</p>
+<table>
+<tr>
+<td width="50%"><img src="assets/demo.gif" alt="Animation cycling through the demo's four scenes: a red light — 'Red light. Please stop and wait.'; an obstacle close ahead — 'Slow down and steer around it.'; a crosswalk — 'Keep your heading and confirm the signal.'; and a low-confidence detection — 'The situation ahead is uncertain', explicitly not a command" width="100%" /></td>
+<td width="50%"><img src="assets/demo-recording.gif" alt="Screen recording of a live run of the demo dashboard: sample observations sent through the guidance engine and the resulting guidance shown with its confidence" width="100%" /></td>
+</tr>
+<tr>
+<td align="center"><sub>The included demo in four scenes</sub></td>
+<td align="center"><sub>A screen recording of a live run</sub></td>
+</tr>
+</table>
 
-*The included demo in four scenes: sample observations and the guidance engine's actual answers. The last scene is the point of the project — a low-confidence detection is surfaced as uncertainty, never as a command.*
+*Left: the included demo in four scenes — sample observations and the guidance engine's actual answers. The last scene is the point of the project — a low-confidence detection is surfaced as uncertainty, never as a command. Right: an unedited screen recording of a live run through the dashboard.*
 
 ```bash
 git clone https://github.com/DresdenGman/QuietFrame.git
@@ -129,6 +148,14 @@ python -m pip install -e '.[audio]'
 python -m aiglasses.live --synthetic --tts pyttsx3  # spoken output, off unless requested
 ```
 
+Notes on these commands:
+
+- `requirements-dev.txt` is the same install as `python -m pip install -e '.[dev]'` (pytest and httpx). It is not required to start the demo. Camera tests also need the `vision` extra; the pair is `python -m pip install -e '.[dev,vision]'`.
+- The test suite uses synthetic frames and does not download weights. `python -m aiglasses.eval` locks the synthetic lamp counts; `python -m aiglasses.eval.recorded` skips unless `data/private_eval/labels.json` is present on that machine. Consent, redaction and the private-clip flags are in [RECORDED_EVAL.md](docs/RECORDED_EVAL.md).
+- The dashboard can also send one camera frame or one image once the vision extra is installed.
+- Speech stays off unless you install the audio extra and pass `--tts edge` or `--tts pyttsx3`, or enable the browser-speech checkbox. `edge-tts` sends the guidance sentence — not the picture — to Microsoft's online speech service; do not enable it if that sentence should stay on the machine.
+- The current entry point is `main.py`, with the implementation under `aiglasses/`. Earlier prototype instructions that refer to other entry points describe a different stage of the project.
+
 </details>
 
 [Full demo guide →](docs/DEMO.md) · [Perception eval →](docs/EVAL.md) · [Recorded-video eval →](docs/RECORDED_EVAL.md)
@@ -150,6 +177,56 @@ python -m aiglasses.live --synthetic --tts pyttsx3  # spoken output, off unless 
 
 **Latest:** December 2026 — the repository became English-only (with a [one-page Chinese guide](docs/README.zh-CN.md)), the guidance engine was hardened, and the Lifelog site export shrank from about 636 MB to about 46 MB ([changelog](CHANGELOG.md)). November 2026 — Lifelog app v0.1.0 and v0.1.1 released and the demo website published. A fiscal sponsorship application to HCB is **under review and has not been approved**. [Full timeline and dated updates →](docs/TIMELINE.md) · [Development roadmap →](docs/ROADMAP.md)
 
+**What exists, and what still needs work.** The repository provides a working software demonstration and inspectable design assets. It does not yet establish a fully integrated, field-validated navigation device.
+
+| Area | What exists | What still needs work |
+|---|---|---|
+| **Software** | Guidance rules, dashboard, REST/WebSocket interfaces, replay, device ingestion, and an optional laptop camera / speech path | Street-video evaluation, distance sensing, and ESP32 integration |
+| **Enclosure** | Editable v0.4 geometry, exports, render scenes and source-geometry checks; a v0.5 ToF-sensor variant with its own checks | Physical scale calibration, measured components, mounting, cable routing, fabrication and fit |
+| **Evaluation** | Repeatable structured-observation scenarios, repository tests, a synthetic perception eval (false prompts, misses, host latency, repeat suppression on generated lamps), a first labelled real-frame traffic-light measurement ([Evaluation](docs/EVALUATION.md)), a recorded run on 15 published photographs ([recorded run](docs/RECORDED_RUN_2026-11-05.md)), and a local recorded-video command that scores a private clip only after consent and redaction are attested | Consented field collection, message comprehension, and physical-prototype testing. The recorded-video command does not by itself supply a street result |
+| **Community** | Outreach across four communities and making instruction in three, reaching nearly 60 people; 20 finished units with accessory kits donated (creator-reported); a completed 85-response participant survey with published raw data | Continued engagement; accuracy, battery and audio work prioritised from the survey findings |
+| **Lifelog** | Public demo website and a five-platform app (v0.1.1; first installer release v0.1.0) over fictional showcase data; frozen API and storage contracts; privacy-first defaults | Wiring the real capture, sync and inference pipeline into the app shell; a signed iOS build once an Apple Developer certificate is available |
+
+<a name="project-timeline"></a>
+
+### Project timeline
+
+Development began in **early 2025** (building started in late 2024); the initial phase spanned nearly a year before the first GitHub publication in December 2025. The project predates this repository: GitHub records the published work, while the earlier building process and community activities are creator-reported history.
+
+| Period | Milestone |
+|---|---|
+| **Late 2024 – throughout 2025** | Building and initial development; the early prototype and project direction take shape. Early documentation described tactile-paving navigation, crosswalk assistance, object search and voice interaction |
+| **Late 2025** | Community work begins — outreach and practical explanation, continuing since |
+| **December 2025** | First GitHub publication ([initial commit](https://github.com/DresdenGman/QuietFrame/commit/12b121a3), December 9, 2025 UTC) |
+| **July 29, 2026** | Reproducible software prototype: hardware-free FastAPI core, interactive dashboard, JSONL replay and in-memory event history; an authenticated device-observation gateway, per-device rate limiting, packaging and CI followed in the same iteration |
+| **September 18, 2026** | Continuous Facets v0.4 enclosure published with editable Blender files, GLB/STL exports, geometry checks, multiple rendered views and community and cost documentation |
+| **August–November 2026** | Participant feedback survey: 85 bilingual responses, published with raw data and reproducible analysis — including the problems and the continued-use figures |
+| **November 2026** | Project releases v1.8, v1.9 and v1.9.1 (v1.9.1 archived on Zenodo). Lifelog companion published: demo website and five-platform app (v0.1.0, then v0.1.1) over fictional showcase data — timeline, AI day summary, evidence-cited questions and object search; contracts frozen (PR #18) |
+| **December 2026** | Repository made English-only (one-page Chinese guide kept); guidance-engine hardening; Lifelog site export reduced from ~636 MB to ~46 MB; v0.5 ToF-sensor housing; as-printed renders, lifestyle scenes and promotional stills — see the [changelog](CHANGELOG.md) |
+| **Late 2025 – present** | Continuing community engagement in parallel with technical iteration |
+
+**Dated updates:**
+
+- **2026-12** — English-only repository, guidance-engine hardening (per-device repeat suppression, stricter input validation), rebuilt demo dashboard, and a much smaller Lifelog site.
+- **2026-11-20** — Lifelog app released: [lifelog-v0.1.0](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.0) and [lifelog-v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1), seven installer packages each across Windows, macOS, Linux and Android (Android APK unsigned; no iOS installer yet). The demo website and app received a full design polish the same day (plan from a Google AI Studio / Gemini consultation, adjudicated against this project's constraints; post-polish axe accessibility scan: zero violations).
+- **2026-11-19** — Lifelog demo website published. The frozen contracts were prepared contract-first on 2026-11-19 and merged as PR #18 early on 2026-11-20, ahead of the implementations.
+- **2026-11-18** — A fiscal sponsorship application was submitted to HCB (Hack Club's fiscal sponsorship programme). It is **under review and has not been approved**.
+
+The early development dates and community history are provided by the project creator; publication and software milestones are documented in the [commit history](https://github.com/DresdenGman/QuietFrame/commits/main/).
+
+### What comes next — the v2 priorities
+
+Every item below is on the list because a published measurement put it there ([full list with evidence, acceptance tests and cost](docs/V2_PRIORITIES.md)). So far the guidance rule layer has made no measured errors; every measured failure is in perception confidence, coverage, audibility or endurance.
+
+| Priority | Work | Proposed change |
+|:---:|---|---|
+| **P0** | Confidence calibration | Score lamp reads against the detected lamp region and re-derive the mapping from heuristic score to reported confidence on labelled frames, so a correct near-field read lands in a range the engine may use |
+| **P1** | Crosswalk and obstacle coverage | Strengthen detection of crosswalk markings and near obstacles at walking height, and add crosswalk/obstacle fixtures to the synthetic eval |
+| **P2** | Outdoor audio | A louder or better-placed transducer, speaker-path gain and enclosure changes, and/or a bone-conduction transducer that leaves the ear open |
+| **P3** | Battery | Duty-cycling first (camera and detector sleep between scans), then a larger cell if the enclosure's space and weight budget allows |
+
+Any v2 "improved" claim must pass four gates: at least one third-party replication ([REPLICATION.md](docs/REPLICATION.md) — none exist yet), scoring on consented near-field frames the project collects itself, both eval suites re-run and published next to the old numbers (including whatever got worse), and unchanged claim hygiene (survey results stay survey results; battery figures come only from the protocol).
+
 ---
 
 <a name="5-evidence-at-a-glance"></a>
@@ -170,15 +247,26 @@ Two sets of numbers, kept separate on purpose: **deployment** (units, users, res
 |:---:|:---:|
 | Engaged through outreach | Blind or visually impaired people reached |
 
+<a name="community-work-and-deployment"></a>
+
+### Community work and deployment
+
 <table>
 <tr>
-<td width="33%"><img src="assets/community/community-classroom.png" alt="Community classroom session: the creator presenting the earlier prototype to residents in front of a projection screen" width="100%" /></td>
-<td width="33%"><img src="assets/community/community-leaf-workshop.jpg" alt="Showcase image: volunteers in red vests helping residents with a leaf-craft activity, several people wearing glasses-style frames" width="100%" /></td>
-<td width="33%"><img src="assets/community/community-build-workshop.png" alt="Showcase image: participants soldering and assembling glasses frames at a community build workshop" width="100%" /></td>
+<td width="52%" valign="top"><img src="assets/community/community-collage.png" alt="Four panels from community sessions: an outdoor Q&A booth, a classroom session, a volunteer-assisted activity with residents wearing headband devices, and an outdoor table discussion" width="100%" /><br /><sub>Four photographs from community sessions — an outdoor Q&A booth, a classroom session (the creator presenting the earlier hardware prototype to residents), a volunteer-assisted activity, and an outdoor discussion. Faces are softened for privacy. Also kept, not shown here to avoid repeats: the <a href="assets/community/community-classroom.png">classroom photograph</a> on its own; two creator-supplied showcase images, a <a href="assets/community/community-leaf-workshop.jpg">leaf-craft activity</a> and a <a href="assets/community/community-build-workshop.png">build workshop</a> (generated display images, not photographs of actual sessions); a <a href="assets/community/community-pair.png">two-panel crop</a>; and a smaller, more heavily blurred <a href="assets/community/in-person-session.png">copy</a>.</sub></td>
+<td width="48%" valign="top">
+
+Beginning in late 2025, the project expanded from building the device to sharing it through community engagement. The project creator reports reaching **nearly 60 blind or visually impaired people across four communities** and providing **explanations of how to make the device in three communities**.
+
+The emphasis is on **affordable hardware and knowledge that communities can retain**. Making instruction is intended to help local participants continue without relying on the creator for ongoing funding or material donations — the model transfers know-how instead of requiring recurring personal sponsorship.
+
+Separately, the creator reports a deployment step in the same three communities: **20 assembled units of the earlier prototype, plus additional parts kits**, handed over to participants. That is a count of devices built and shared, not of devices in current use — the survey below asked about continued use separately (9 of 64 users still using). The 64 users and 85 responses are the same set analysed below.
+
+These figures are creator-reported project history, not an independently audited deployment study; neither set counts daily active users, and independent production volume, long-term use and improvements in mobility have not been quantified. Participant names and health records are not included. [Community and cost details →](docs/COMMUNITY_AND_COST.md)
+
+</td>
 </tr>
 </table>
-
-*Three images of community work, left to right. Left: a classroom session in one of the three communities — the creator presenting the earlier hardware prototype to residents; a photograph supplied by the project creator. Centre and right: a leaf-craft activity and a build workshop; these two are creator-supplied showcase images (generated display images), not photographs of actual sessions.*
 
 ### What participants reported
 
@@ -215,6 +303,33 @@ Three findings set the project's priorities:
 
 The survey covers the broader project and the earlier prototype, not the v0.4 enclosure. It was run by the project itself with a self-selected sample, and 51 of the 85 responses were not filled in on the form directly by the respondent — 34 were entered by a family member or volunteer, 14 were recorded by an organiser, and 3 were completed another way. The [full report](docs/FEEDBACK.md#limitations-of-this-data) explains what that means for reading the numbers. Individual moments behind the numbers: [Outcome cases](docs/OUTCOME_CASES.md) — seven cases from consenting respondents, each with the friction the same respondent reported. How the project got here, from late 2024 onward: [Timeline](docs/TIMELINE.md).
 
+<a name="outcome-cases"></a>
+
+**Seven outcome cases** — each from a respondent who consented to anonymous quotation, published next to the friction the same person reported ([read them in full](docs/OUTCOME_CASES.md)):
+
+| # | Moment | Helpfulness | Status at survey time | What it shows |
+|:---:|---|:---:|---|---|
+| 1 | The blood-pressure pills moved to a different box (reading labels) | 4/5 | Using it less | The reading aloud removed a repeated daily act of asking for help |
+| 2 | Medicine labels and bus stop signs (reading text) | 5/5 | Still using | Full marks — beside one of the worst battery reports (under an hour of continuous use) |
+| 3 | The cardboard boxes in the corridor (obstacle warning, verified by touch) | 5/5 | Still using | The user verified the prompt themselves: that is how trust gets built |
+| 4 | Steps and a coffee mug (ahead of the cane) | 5/5 | Still using | Advance notice "before my cane touched them"; the friction (heat, a family member's unease about the camera) is a product problem |
+| 5 | The badly propped-up bicycle (outdoor warning) | 3/5 | Using it less | The only outdoor near-miss case; its friction points at outdoor audio |
+| 6 | Milk and juice in the fridge (telling similar objects apart) | 4/5 | Still using | Telling apart two cartons that feel almost identical — something touch cannot do |
+| 7 | Listen to it first, then check for myself (independence) | 5/5 | Still using | From "ask my family" to "listen first, then check myself" — "one more way", not a replacement |
+
+<a name="measured-evaluations"></a>
+
+### Measured evaluations — published whether or not they flatter the system
+
+| Evaluation | What was measured | Headline result |
+|---|---|---|
+| **[Camera path on labelled real frames](docs/EVALUATION.md)** | 215 labelled driving frames, 321 annotated traffic lights (Bosch Small Traffic Lights benchmark); the production heuristic, untuned | **Not a pass.** On 61 single-state red/green frames the path committed to a state on 4 (coverage 6.6%), 3 of them correct; it abstained on 57. Its one wrong call was the dangerous direction: **a red light read as green**. Green was also emitted on 2 of 104 frames with no labelled light. Crop classification abstained on all 24 lit crops |
+| **[Recorded run on 15 published photographs](docs/RECORDED_RUN_2026-11-05.md)** | Red, green and amber signals, crosswalks, hallway obstacles and empty scenes (CC-licensed and public-domain images; frames deleted after the run) | **0 guidance false positives**, 2 misses, 1 true positive, 12 true negatives; 1 of 11 labelled targets matched. Correct reads mostly sat under the 0.70 gate (0.27–0.44), so the engine said "uncertain". Host latency: mean 13.1 ms, max 50.9 ms per frame — not a field figure |
+| **[Synthetic perception eval](docs/EVAL.md)** | Generated lamp and object-absence frames | A regression fixture run in CI: false prompts, misses, per-frame time and repeat suppression, with perception errors separated from guidance-rule outcomes. Says nothing about street performance |
+| **[Battery endurance](docs/BATTERY_TEST.md)** | Protocol: continuous guidance use, check-ins every 15 minutes, three runs | **Protocol defined; no measurement recorded yet.** The creator reports about 3 h 15 min per charge in everyday mixed use — anecdotal, not a protocol result |
+
+Neither real-image evaluation is a street test. Together they show where the work is: the guidance rules made no errors, and every failure was on the perception side.
+
 ---
 
 <a name="6-extension-one--navigation-glasses"></a>
@@ -223,7 +338,7 @@ The survey covers the broader project and the earlier prototype, not the v0.4 en
 
 ### 6.1 How the guidance works
 
-Observations can come from the demo scenarios, a JSONL replay file, the authenticated device gateway, or an optional laptop webcam, video file or still image. All of them pass through the same engine:
+The intended wearable pipeline starts with a camera, turns visual input into observations, applies guidance rules and communicates the result through audio. Observations can come from the demo scenarios, a JSONL replay file, the authenticated device gateway, or an optional laptop webcam, video file or still image — that laptop path is not a field-tested recognizer and not a certified aid. All of them pass through the same engine:
 
 ```mermaid
 flowchart TD
@@ -247,10 +362,36 @@ Observations carry a category and a confidence value, plus fields such as traffi
 | **Obstacle** | At 1.5 metres or less, a nearby-obstacle warning; otherwise a general caution. The laptop camera adapter attaches no distance, so a bounding box can never become the nearby-obstacle warning |
 | **Crosswalk** | A message about orientation and checking the signal |
 | **Low confidence** | Anything below the **0.70** threshold produces an uncertainty message marked non-actionable |
-| **Repetition** | The same guidance category is suppressed within a three-second cooldown, tracked separately for each device |
+| **Repetition** | The same guidance category is suppressed within a three-second cooldown, tracked separately for each device; informational green-light messages are suppressed the same way |
 | **Invalid values** | Negative, non-finite or non-numeric distances and confidences produce a non-actionable status message, including from replay files |
 
 These rules respond to supplied observations; they do not prove a camera read the scene correctly. Guidance messages, the demo interface and all documentation are in English (a [one-page Chinese guide](docs/README.zh-CN.md) is the single exception). **Data handling:** the demo keeps the latest 100 guidance events in process memory (timestamp, category, confidence, severity, actionability, message text) and clears them on restart; it retains no raw frames, audio, location or device IDs. [Architecture](docs/ARCHITECTURE.md) · [Device gateway](docs/HARDWARE_GATEWAY.md) · [Data boundaries](docs/DATA_BOUNDARIES.md)
+
+| Component | What it does today |
+|---|---|
+| **FastAPI service** | Validates observations and exposes the demo dashboard, REST endpoints and WebSocket interface |
+| **Guidance engine** | Converts traffic-light, obstacle and crosswalk observations into text guidance, with confidence and repetition handling |
+| **Replay tool** | Runs recorded JSONL observations through the same guidance rules for reproducible inspection |
+| **Device gateway** | Accepts observations with a matching token in hardware mode; defaults to 120 requests per minute per device |
+| **Camera and perception** | A laptop webcam, video file or still image can feed an OpenCV lamp heuristic; an optional Apache-2.0 YOLOX file adds a short COCO object allowlist. Neither path measures distance or establishes street accuracy |
+| **Audio and interaction** | Optional `edge-tts` or `pyttsx3` reads the guidance sentence; the dashboard can use the browser's speech API. This is not a conversational assistant or a wearable speaker |
+| **Power and enclosure** | The design provides an enclosure study. Measured electronic-part dimensions, power requirements, fastening and physical assembly still require verification |
+
+Setting hardware mode enables the observation endpoint; it does not automatically connect an ESP32, run a vision model or produce speech. Device IDs are used separately, for in-memory rate limiting only. Future camera, recording or cloud integrations have separate data-handling requirements.
+
+<a name="safety-note"></a>
+
+**The low-confidence behaviour code** ([Safety Note v0.1](docs/SAFETY_NOTE.md)) — *when the glasses are unsure, they must admit "I don't know", never invent instructions:*
+
+| Rule | In practice |
+|---|---|
+| **1. Low confidence = report uncertainty only** | Below 0.70, only an uncertainty notice, marked non-actionable; no "turn left / turn right / go forward" |
+| **2. Unknown light = no hint that it is OK to go** | Red → wait, plus a reminder to watch for vehicles; green → reported only, with no crossing permission; unknown → "traffic light state unknown" |
+| **3. Uncertain distance = caution only** | ≤ 1.5 m with sufficient confidence → a near-obstacle warning; otherwise only "please be aware of your surroundings"; invalid distances → a non-actionable notice |
+| **4. Do not bombard the user** | The same category within 3 seconds is suppressed |
+| **5. Always an aid, never the decision-maker** | No crossing decisions; traffic rules always take priority over device prompts |
+
+The device never promises safety or independent travel, never records or saves video, audio or location, and never changes its guidance rules without first passing a reproducible JSONL replay test.
 
 ### 6.2 What the glasses are for — and what is implemented
 
@@ -265,25 +406,99 @@ These rules respond to supplied observations; they do not prove a camera read th
 
 ### 6.3 The hardware
 
-<p align="center">
-  <img src="assets/hardware-five-panel.png" alt="Five photographs of the physical earlier-prototype glasses: the grey 3D-printed frame on a wooden desk in three-quarter view, front view showing the camera, side view, top-down on a cutting mat with a ruler, and the frame seen from inside" width="860" />
-</p>
-
-*The earlier hardware prototype — the one that was donated and used — photographed in five views. These are photographs of the physical unit.*
+*The earlier hardware prototype — the one that was donated and used — photographed in five views, shown at the [top of this page](#quietframe). These are photographs of the physical unit. A six-view version, which adds the frame beside a laptop, calipers and a spool of cable, is kept at [assets/hardware-six-panel.png](assets/hardware-six-panel.png).*
 
 The current enclosure direction, **Continuous Facets v0.4**, is a lensless wraparound design study: a straighter brow, clipped corners and integrated temple surfaces, published as editable Blender geometry with GLB/STL exports and geometry checks. It has **not** been fabricated or deployed; the checks cover topology, intersections and containment, not calibrated units, component fit, thermal behaviour or assembly tolerances.
 
-<p align="center">
-  <img src="assets/renders/07_open_housing.png" alt="Continuous Facets v0.4 with the upper cover lifted, showing the internal cavity" width="860" />
-</p>
+Its continuous surfaces come from the housing itself: six original exterior skin patches were replaced rather than enclosed by a second outer body, while the complete original assembly remains available in a separate reference collection. The lower body and upper cover are editable parts. The package includes a Blender assembly, a preserved source reference, GLB preview, shell STL exports, construction scripts and reproducible render scenes. The initial concept board set the visual direction; the published product views are rendered from the editable Blender geometry. The v0.4 STL exports are not production-validated printing files.
 
-*v0.4 with the upper cover lifted, showing the internal cavity the electronics would occupy. Blender render — not a photograph.*
+**v0.5-tof** adds a forward-facing time-of-flight distance window and a drop-in cradle at the centre of the bridge for a generic GY-530 (VL53L0X) module (13.3 × 10.5 mm board, 30–2000 mm range, 25° field of view, about US$1.44), with a corner alternative for the Pololu #3692 (VL53L4CD) carrier. The v0.4 files are read-only; the lower shell and cover are regenerated as modified copies. The board dimensions come from seller listings, not a manufacturer drawing — measure the board you receive before printing. [v0.5-tof design →](design/v0.5-tof/README.md)
 
-**More images:** the front, side, top and rear studio views, the staged desk and workbench scenes, and two worn concept studies (generated design-study images, not photographs of participants) are in the [gallery](docs/GALLERY.md), each with its provenance. [Open the model and inspect the checks →](design/v0.4/README.md)
+<table>
+<tr>
+<td width="25%"><img src="assets/renders/02_front.jpg" alt="v0.4 as a grey PLA print, front view" width="100%" /></td>
+<td width="25%"><img src="assets/renders/03_side.jpg" alt="v0.4 as a grey PLA print, side view" width="100%" /></td>
+<td width="25%"><img src="assets/renders/04_top.jpg" alt="v0.4 as a grey PLA print, top view" width="100%" /></td>
+<td width="25%"><img src="assets/renders/05_rear.jpg" alt="v0.4 as a grey PLA print, rear view" width="100%" /></td>
+</tr>
+<tr><td align="center"><sub>02 · Front</sub></td><td align="center"><sub>03 · Side</sub></td><td align="center"><sub>04 · Top</sub></td><td align="center"><sub>05 · Rear</sub></td></tr>
+<tr>
+<td><img src="assets/renders/06_detail.jpg" alt="Camera aperture and layer lines on the front corner of the v0.4 print" width="100%" /></td>
+<td><img src="assets/renders/07_open_housing.jpg" alt="The two printed v0.4 parts side by side: the open lower shell and the cover" width="100%" /></td>
+<td><img src="assets/renders/macros/macro_layers.jpg" alt="Macro of 0.20 mm layer lines on a grey PLA wall" width="100%" /></td>
+<td><img src="assets/renders/macros/macro_top_skin.jpg" alt="Macro of the ironed top skin and perimeters" width="100%" /></td>
+</tr>
+<tr><td align="center"><sub>06 · Detail</sub></td><td align="center"><sub>07 · Open housing</sub></td><td align="center"><sub>Macro · layer lines</sub></td><td align="center"><sub>Macro · top skin</sub></td></tr>
+<tr>
+<td><img src="assets/renders/macros/macro_clear_petg.jpg" alt="Macro of translucent blue PETG layers" width="100%" /></td>
+<td><img src="assets/renders/v0.5/v05_center_front.jpg" alt="v0.5 with the ToF window at the centre of the bridge, front view" width="100%" /></td>
+<td><img src="assets/renders/v0.5/v05_center_window.jpg" alt="v0.5 close-up of the ToF window with a generic sensor board behind it" width="100%" /></td>
+<td><img src="assets/renders/v0.5/v05_corner_gy530_front.jpg" alt="v0.5 corner variant with a GY-530 board, front view" width="100%" /></td>
+</tr>
+<tr><td align="center"><sub>Macro · clear PETG</sub></td><td align="center"><sub>v0.5 · centre window</sub></td><td align="center"><sub>v0.5 · window close-up</sub></td><td align="center"><sub>v0.5 · corner, GY-530</sub></td></tr>
+</table>
+
+*The v0.4 views and close-ups, and the v0.5-tof housings (a fourth v0.5 view, the corner variant with the Pololu board, is at [v05_corner_pololu_front.jpg](assets/renders/v0.5/v05_corner_pololu_front.jpg)). All Blender renders — not photographs. The sensor boards drawn in v0.5 are a generic layout on the board outline, not the real GY-530 or Pololu layout.*
+
+*The two v0.4 housing parts as they would come off the printer: the open lower shell (nose supports in place), showing the cavity the electronics would occupy, and the cover. Blender render — not a photograph.*
+
+<table>
+<tr>
+<td width="33%"><img src="assets/renders/colours/colour_grey.jpg" alt="v0.4 in grey PLA" width="100%" /></td>
+<td width="33%"><img src="assets/renders/colours/colour_black.jpg" alt="v0.4 in matte black PLA" width="100%" /></td>
+<td width="33%"><img src="assets/renders/colours/colour_white.jpg" alt="v0.4 in white PLA" width="100%" /></td>
+</tr>
+<tr><td align="center"><sub>Grey PLA</sub></td><td align="center"><sub>Matte black PLA</sub></td><td align="center"><sub>White PLA</sub></td></tr>
+<tr>
+<td><img src="assets/renders/colours/colour_orange.jpg" alt="v0.4 in signal orange PLA" width="100%" /></td>
+<td><img src="assets/renders/colours/colour_sage.jpg" alt="v0.4 in sage green PLA" width="100%" /></td>
+<td><img src="assets/renders/colours/colour_navy_petg.jpg" alt="v0.4 in navy PETG" width="100%" /></td>
+</tr>
+<tr><td align="center"><sub>Signal orange PLA</sub></td><td align="center"><sub>Sage green PLA</sub></td><td align="center"><sub>Navy PETG</sub></td></tr>
+<tr>
+<td><img src="assets/renders/colours/colour_silk_silver.jpg" alt="v0.4 in silk silver PLA" width="100%" /></td>
+<td><img src="assets/renders/colours/colour_clear_petg.jpg" alt="v0.4 in translucent blue PETG" width="100%" /></td>
+<td><img src="assets/renders/colours/colour_two_tone.jpg" alt="v0.4 with a charcoal shell and an orange cover" width="100%" /></td>
+</tr>
+<tr><td align="center"><sub>Silk silver PLA</sub></td><td align="center"><sub>Translucent blue PETG</sub></td><td align="center"><sub>Charcoal + orange two-tone</sub></td></tr>
+</table>
+
+*The same geometry rendered in nine filaments. Visualisations only: none of these colourways has been printed on the v0.4 geometry. All nine on one sheet: [contact_sheet.jpg](assets/renders/colours/contact_sheet.jpg).*
+
+<a name="scenes-and-promotional-stills"></a>
+
+**Staged scenes and promotional stills.** Every prop is generic and modelled in the render script; the light comes from simulated sources. None of these documents real use.
+
+<table>
+<tr>
+<td width="33%"><img src="assets/scenes/10_entryway_morning.jpg" alt="The grey v0.4 glasses on an oak hallway console in low morning sun, beside a stoneware tray with two house keys, a plain transit card and a folded white cane" width="100%" /></td>
+<td width="33%"><img src="assets/scenes/11_window_desk.jpg" alt="The grey v0.4 glasses on a desk striped by afternoon sun through slatted blinds, with a phone, a notebook and a mug" width="100%" /></td>
+<td width="33%"><img src="assets/scenes/12_bedside_night.jpg" alt="The matte black v0.4 glasses on a linen-covered bedside table at night in warm lamp light, beside a closed book and a glass of water" width="100%" /></td>
+</tr>
+<tr><td align="center"><sub>Hallway, morning — the white cane is there on purpose: QuietFrame must not replace it</sub></td><td align="center"><sub>Desk by the window, afternoon</sub></td><td align="center"><sub>Bedside, night</sub></td></tr>
+<tr>
+<td><img src="assets/promo/art_slate.jpg" alt="The v0.4 glasses in signal orange PLA on dark cleft slate, lit by a low raking light from behind" width="100%" /></td>
+<td><img src="assets/promo/art_dappled.jpg" alt="The v0.4 glasses in sage PLA on travertine under dappled leaf shadows, seen from above" width="100%" /></td>
+<td><img src="assets/promo/art_palette.jpg" alt="All nine colourways of the v0.4 glasses on three plaster plinth steps" width="100%" /></td>
+</tr>
+<tr><td align="center"><sub>Slate, raking light</sub></td><td align="center"><sub>Travertine under leaves</sub></td><td align="center"><sub>The nine colourways</sub></td></tr>
+<tr>
+<td><img src="assets/scenes/08_everyday_desk.jpg" alt="The grey v0.4 glasses on an oak desk with a phone, a cloth notebook and a mug" width="100%" /></td>
+<td><img src="assets/scenes/09_maker_workbench.jpg" alt="The grey v0.4 glasses on a maker workbench with a textured PEI sheet, a cardboard filament spool and a printed test cube" width="100%" /></td>
+<td><img src="assets/concept/worn-concept-front.jpg" alt="Generated design-study image: a future one-piece enclosure worn, front view" width="49%" /> <img src="assets/concept/worn-concept-side.jpg" alt="Generated design-study image: a future one-piece enclosure worn, side view" width="49%" /></td>
+</tr>
+<tr><td align="center"><sub>Everyday desk</sub></td><td align="center"><sub>Maker workbench</sub></td><td align="center"><sub>Worn concept, front and side</sub></td></tr>
+</table>
+
+*All scenes and stills are Blender renders of the published v0.4 geometry, not photographs, and not records of device use or community activities; the props are generic, not supplied accessories or a brand partnership. The two worn concepts (bottom right) are different: generated design-study images exploring how a future one-piece enclosure could look when worn — not Blender renders, not photographs, and the person shown is not a project participant. The current hardware remains the earlier prototype and the v0.4 enclosure study.*
+
+**More images:** the front, side, top and rear views, layer-line macros, the v0.5 ToF housings, the staged desk and workbench scenes, three lifestyle scenes (hallway, window desk, bedside), three promotional stills, and two worn concept studies (generated design-study images, not photographs of participants) are in the [gallery](docs/GALLERY.md), each with its provenance. [Open the model and inspect the checks →](design/v0.4/README.md)
 
 <a name="63-cost-what-a-build-actually-runs"></a>
 
 ### 6.4 Cost
+
+Reducing hardware cost is central to the project, alongside sharing the knowledge needed to make it.
 
 | Build context | Hardware-only cost | Basis |
 |---|---|---|
@@ -294,6 +509,26 @@ The current enclosure direction, **Continuous Facets v0.4**, is a lensless wrapa
 
 Amounts exclude a phone or computer, cloud services, tools, labour and other non-hardware expenses; shipping, taxes and enclosure fabrication are not in the $32.29 parts total. The earlier prototype's cost is not a verified cost for manufacturing v0.4. [Cost details →](docs/COMMUNITY_AND_COST.md#hardware-cost)
 
+<details>
+<summary><b>The US$32.29 reference build, part by part</b> — single-unit list prices, in stock on 2026-11-05, shipping and tax excluded</summary>
+
+| BOM row | Part | Supplier | Price |
+|---|---|---|---:|
+| A1 + A2 (camera + main board) | Seeed Studio XIAO ESP32S3 Sense (SKU 113991115) — ESP32-S3, OV2640 camera, mic, Wi-Fi/BLE, onboard LiPo charging, 21 × 17.8 mm | Seeed Studio (direct) | $13.99 |
+| A3 (battery) | Adafruit LiPo 3.7 V 400 mAh (PID 3898) | Adafruit | $6.95 |
+| A4 (audio amp) | Adafruit MAX98357A I2S amplifier breakout (PID 3006) | DigiKey | $5.95 |
+| A4 (speaker) | SparkFun Thin Speaker 8 Ω 0.5 W (COM-15350) | SparkFun | $1.50 |
+| A5 (cables) | Adafruit JST-PH leads (PID 1131 + PID 3814) | Adafruit | $2.70 |
+| B1 + B2 (shell set) | v0.4 STLs home-printed in PETG — measured mesh volume 36.49 cm³; booked 30 g including supports and failed-print allowance, at $15.49/kg filament | Filament (Amazon US) | $0.50 |
+| B3 + B4 (nose pads + screws) | Allocated per unit from a $6.99 eyeglass repair assortment | Amazon US | $0.70 |
+| | **Total (speaker build, parts only)** | | **$32.29** |
+
+- **US "under $35" holds for this reference build — a $2.71 margin — with conditions.** It needs the board at Seeed's direct price (the same board at a US retailer, $19.95, takes the total to $38.25) and the speaker option (a bone-conduction transducer, $8.95, takes it to $39.74). A print-service shell instead of home printing would add roughly $10–25.
+- **China "under $20" is plausible, on weaker evidence.** A China-sourced variant with a generic ESP32-S3 CAM board totals about $16.05, but that board (about 50 × 40 mm) matches the function, not the glasses' fit; with the same XIAO board the China total is about $21.51.
+- This is a buyable-today reference build, not a retroactive record of the parts in the 20 earlier units — those part numbers were never recorded. The optional v0.5-tof distance sensor (GY-530, about US$1.44) is not in this total. [Full pricing and caveats →](docs/BOM_PRICING.md)
+
+</details>
+
 <a name="64-build-one-yourself"></a>
 
 ### 6.5 Build one yourself
@@ -301,6 +536,10 @@ Amounts exclude a phone or computer, cloud services, tools, labour and other non
 - **Enclosure:** [v0.4 model, downloads and geometry checks](design/v0.4/README.md) — Blender assembly, GLB preview, STL exports, construction scripts.
 - **Parts:** [priced bill of materials](docs/BOM_PRICING.md) for the US reference build.
 - **Software:** run the demo ([§3](#3-try-it-in-five-minutes)); the guidance engine needs no hardware.
+- **Electronics:** [modules, power and wiring](docs/ELECTRONICS.md) — no custom PCB; off-the-shelf modules (XIAO ESP32S3 Sense with its OV2640 camera and microphone, a 3.7 V 400 mAh LiPo charged by the board, a MAX98357A I2S amplifier and a thin 8 Ω speaker, JST-PH leads; optional GY-530 ToF sensor on 3V3 only, never 5 V for v0.5). Full [bilingual bill of materials](docs/BOM_BILINGUAL.md).
+- **Assembly:** the [assembly card](docs/ASSEMBLY_CARD.md) is written for first-time makers — about 60–90 minutes, not counting 3D printing; connect the battery last.
+- **Problems:** [troubleshooting](docs/TROUBLESHOOTING.md) · [model downloads](docs/MODEL_DOWNLOAD.md).
+- **Replicate it — and publish what happened:** the most important claim here is that the glasses can be built from the public documentation alone. No independent replication exists yet; the [replication protocol](docs/REPLICATION.md) has a log template, and a replication that fails is still evidence.
 - **The bilingual build guide, mirrored:** [OER Commons](https://oercommons.org/courses/low-cost-ai-navigation-glasses-bilingual-build-guide-for-assistive-makers) · [MERLOT](https://www.merlot.org/merlot/viewMaterial.htm?id=824240304) · [Instructables](https://www.instructables.com/Low-Cost-AI-Navigation-Glasses-Build-an-Open-Sourc/) · [Thingiverse model](https://www.thingiverse.com/thing:7414404)
 
 ---
@@ -318,6 +557,8 @@ Lifelog is an opt-in companion in the fenced subproject [`lifelog/`](lifelog/). 
 
 **[▶ Open the Lifelog demo site](https://dresdengman.github.io/QuietFrame/)**
 
+On 2026-11-20 the website and app received a full design polish: the plan came from a Google AI Studio (Gemini) design consultation and was adjudicated against this project's own constraints before implementation — among them no readable text below 13 px and a dark-mode heatmap scale that never reaches near-white, to avoid glare for low-vision readers. A post-polish axe accessibility scan reported zero violations. The app carries the same design tokens.
+
 ### The eight functions
 
 | # | Function | What it does |
@@ -328,14 +569,14 @@ Lifelog is an opt-in companion in the fenced subproject [`lifelog/`](lifelog/). 
 | 4 | **Timeline review** | The day replayed hour by hour, with a film strip of scene frames |
 | 5 | **Ask your day** | Questions answered from the stored record; every answer cites evidence with a timestamp that jumps to the moment — and shows its audit trail (how many records were considered, how many cleared the evidence bar). No evidence, no invented answer |
 | 6 | **Object finder** | Everyday items tracked to their last confirmed sighting: time, place, and the frame itself. A later, weaker sighting never overwrites the last confirmed position |
-| 7 | **Uncertainty, marked** | Anything below the confidence bar is labelled *uncertain* — the same principle as the navigation gate, applied to memory |
+| 7 | **Uncertainty, marked** | Anything below the confidence bar is labelled *uncertain* (an amber, dashed-outline treatment in the interface) — the same principle as the navigation gate, applied to memory |
 | 8 | **Privacy controls** | One-tap pause (with a countdown in the header), automatic deletion after a set retention period, and a local-first switch that keeps media and processing on the owner's hardware |
 
 ### Get the app
 
 One Tauri 2 codebase in [`lifelog/app/`](lifelog/app/). The front end is complete and fully interactive; capture, sync and inference are simulated over the same fictional showcase data until the real pipeline is wired into the shell (§4).
 
-**[⬇ Download Lifelog v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1)** · first installer release: [lifelog-v0.1.0](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.0) (both 2026-11-20)
+**[⬇ Download Lifelog v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1)** · first installer release: [lifelog-v0.1.0](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.0) (both 2026-11-20). Each release contains seven installer packages across Windows, macOS, Linux and Android; v0.1.1 carries the design polish described above.
 
 | Platform | In the release | Notes |
 |---|---|---|
@@ -360,7 +601,7 @@ The default configuration is the most private one (full statement in [`lifelog/R
 Lifelog's interfaces are frozen as published contracts — prepared contract-first and merged ahead of the implementations (PR #18) — so the website, app and server can be built and tested independently. Owner media stays in the owner's own data directory and never enters this repository.
 
 - [Architecture](lifelog/docs/ARCHITECTURE.md) · [Frozen contracts](lifelog/docs/CONTRACTS.md) · [Lifelog data boundaries](lifelog/docs/LIFELOG_DATA_BOUNDARIES.md)
-- Machine-readable: [OpenAPI](lifelog/contracts/openapi.yaml) · [SQLite schema](lifelog/contracts/schema.sql) · [Design tokens](lifelog/contracts/design-tokens.json)
+- Machine-readable: [OpenAPI](lifelog/contracts/openapi.yaml) · [SQLite schema](lifelog/contracts/schema.sql) · [Design tokens](lifelog/contracts/design-tokens.json) · [Sample-day manifest example](lifelog/contracts/sample_day.manifest.example.json)
 
 ---
 
@@ -371,7 +612,9 @@ Lifelog's interfaces are frozen as published contracts — prepared contract-fir
 | **Project scope** | [Overview](docs/PROJECT_OVERVIEW.md) · [Roadmap](docs/ROADMAP.md) · [Timeline](docs/TIMELINE.md) · [Changelog](CHANGELOG.md) |
 | **Navigation software** | [Architecture](docs/ARCHITECTURE.md) · [Demo guide](docs/DEMO.md) · [Tactile math plate tags](docs/TACTILE_MATH_ATLAS.md) · [Perception eval](docs/EVAL.md) · [Recorded-video eval](docs/RECORDED_EVAL.md) · [Device gateway](docs/HARDWARE_GATEWAY.md) · [Data boundaries](docs/DATA_BOUNDARIES.md) |
 | **Enclosure design** | [v0.4 model and downloads](design/v0.4/README.md) · [Geometry provenance](design/v0.4/PROVENANCE.md) · [Release notes](docs/RELEASE_v0.4.md) |
-| **Images** | [Render gallery](docs/GALLERY.md) · [Editable presentation scenes](design/v0.4/presentation/README.md) |
+| **Images** | [Render gallery](docs/GALLERY.md) · [Editable presentation scenes](design/v0.4/presentation/README.md) · [Render pipeline and checks](design/print-renders/README.md) · [Social preview](docs/SOCIAL_PREVIEW.md) |
+| **Build kit** | [Bilingual BOM](docs/BOM_BILINGUAL.md) · [Electronics](docs/ELECTRONICS.md) · [Assembly card](docs/ASSEMBLY_CARD.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Replication protocol](docs/REPLICATION.md) · [v0.5-tof sensor housing](design/v0.5-tof/README.md) |
+| **Evaluation and safety** | [Camera evaluation](docs/EVALUATION.md) · [Recorded run](docs/RECORDED_RUN_2026-11-05.md) · [Battery test protocol](docs/BATTERY_TEST.md) · [Safety note](docs/SAFETY_NOTE.md) · [v2 priorities](docs/V2_PRIORITIES.md) |
 | **Community and cost** | [Reach, instruction and hardware costs](docs/COMMUNITY_AND_COST.md) · [Priced BOM](docs/BOM_PRICING.md) |
 | **Participant feedback** | [Results, method and limitations](docs/FEEDBACK.md) · [Raw responses and analysis](data/feedback/) · [Outcome cases](docs/OUTCOME_CASES.md) |
 | **Lifelog companion** | [Overview](lifelog/README.md) · [Demo site](https://dresdengman.github.io/QuietFrame/) · [App and downloads](lifelog/app/README.md) · [Architecture](lifelog/docs/ARCHITECTURE.md) · [Contracts](lifelog/docs/CONTRACTS.md) · [Data boundaries](lifelog/docs/LIFELOG_DATA_BOUNDARIES.md) |
@@ -379,11 +622,24 @@ Lifelog's interfaces are frozen as published contracts — prepared contract-fir
 | **One-pagers** | [Users & community](docs/one-pagers/users.md) · [Admissions](docs/one-pagers/admissions.md) · [Partners](docs/one-pagers/partners.md) |
 | **Chinese** | [One-page Chinese guide](docs/README.zh-CN.md) — the only non-English document in the repository |
 
-**Version labels — easy to mix up, so here they are in one place.**
+**Share cards** — the current repository preview, the Lifelog card, and the earlier light-design card kept for the record:
+
+<table>
+<tr>
+<td width="33%"><img src="assets/social-preview.png" alt="Current QuietFrame social share card" width="100%" /></td>
+<td width="33%"><img src="assets/social-preview-lifelog.png" alt="Lifelog social share card" width="100%" /></td>
+<td width="33%"><img src="assets/social-preview-legacy.png" alt="The project's earlier light-design social share card, kept for the record" width="100%" /></td>
+</tr>
+<tr><td align="center"><sub>Current share image</sub></td><td align="center"><sub>Lifelog card</sub></td><td align="center"><sub>Earlier card (for the record)</sub></td></tr>
+</table>
+
+**Cite this project:** the archived release is on Zenodo — concept DOI [10.5281/zenodo.23977544](https://doi.org/10.5281/zenodo.23977544) (all versions); citation metadata is in [CITATION.cff](CITATION.cff).
+
+**Version labels — easy to mix up, so here they are in one place.** They are not one product release, and none of them is a certified assistive device.
 
 | Label | Meaning |
 |---|---|
-| **Package 0.1.0** | `ai-glasses-navigation-prototype` in [`pyproject.toml`](pyproject.toml) — the runnable guidance demo |
+| **Package 0.1.0** | `ai-glasses-navigation-prototype` in [`pyproject.toml`](pyproject.toml), also shown in the API metadata — the runnable guidance demo |
 | **Design v0.4** | The Continuous Facets enclosure study ([`design/LATEST.json`](design/LATEST.json) records `0.4.0` for the geometry and its renders, not for the Python package) |
 | **Python 3.10+** | `requires-python` in `pyproject.toml`; CI tests 3.10, 3.11, 3.12 and 3.13 |
 | **Lifelog app 0.1.1** | The companion app in [`lifelog/app/`](lifelog/app/), versioned independently; installers published as [lifelog-v0.1.0](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.0) and [lifelog-v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1) |
@@ -395,6 +651,6 @@ Lifelog's interfaces are frozen as published contracts — prepared contract-fir
 
 **License and attribution.** MIT — see [LICENSE](LICENSE). Earlier project documentation credited [AI-FanGe / OpenAIglasses_for_Navigation](https://github.com/AI-FanGe/OpenAIglasses_for_Navigation) as an upstream code project; historical vision and voice work includes upstream contributions, and existing license notices are retained.
 
-**Responsible use.** This is an assistive-technology **research prototype** and not a medical device. It must not replace a white cane, a guide dog, professional mobility support, personal judgment or traffic rules. Outreach figures describe community engagement. Lifelog's demo content is fictional showcase data, and its real capture pipeline is not yet wired in — do not rely on it to record anything.
+**Responsible use.** This is an assistive-technology **research prototype** and not a medical device, and it is not clinically validated. The current release makes no measured mobility-performance or field-safety claim. It must not replace a white cane, a guide dog, professional mobility support, personal judgment or traffic rules. Outreach figures describe community engagement. Lifelog's demo content is fictional showcase data, and its real capture pipeline is not yet wired in — do not rely on it to record anything.
 
 **Acknowledgements.** Thank you to the residents and organisers of the participating communities, to the 85 survey respondents — including everyone who reported problems plainly — and to the builders who followed the guide and sent back what they learned. The making instruction model is deliberate: knowledge that stays in the community matters alongside the device itself.
