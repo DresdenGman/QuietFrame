@@ -247,23 +247,13 @@ Two sets of numbers, kept separate on purpose: **deployment** (units, users, res
 |:---:|:---:|
 | Engaged through outreach | Blind or visually impaired people reached |
 
-<table>
-<tr>
-<td width="33%"><img src="assets/community/community-classroom.png" alt="Community classroom session: the creator presenting the earlier prototype to residents in front of a projection screen" width="100%" /></td>
-<td width="33%"><img src="assets/community/community-leaf-workshop.jpg" alt="Showcase image: volunteers in red vests helping residents with a leaf-craft activity, several people wearing glasses-style frames" width="100%" /></td>
-<td width="33%"><img src="assets/community/community-build-workshop.png" alt="Showcase image: participants soldering and assembling glasses frames at a community build workshop" width="100%" /></td>
-</tr>
-</table>
-
-*Three images of community work, left to right. Left: a classroom session in one of the three communities — the creator presenting the earlier hardware prototype to residents; a photograph supplied by the project creator. Centre and right: a leaf-craft activity and a build workshop; these two are creator-supplied showcase images (generated display images), not photographs of actual sessions.*
-
 <a name="community-work-and-deployment"></a>
 
 ### Community work and deployment
 
 <table>
 <tr>
-<td width="52%" valign="top"><img src="assets/community/community-collage.png" alt="Four panels from community sessions: an outdoor Q&A booth, a classroom session, a volunteer-assisted activity with residents wearing headband devices, and an outdoor table discussion" width="100%" /><br /><sub>Four panels from community sessions — an outdoor Q&A booth, a classroom session, a volunteer-assisted activity, and an outdoor discussion. Faces are softened for privacy. A two-panel crop is kept at <a href="assets/community/community-pair.png">community-pair.png</a> and a smaller, more heavily blurred copy at <a href="assets/community/in-person-session.png">in-person-session.png</a>.</sub></td>
+<td width="52%" valign="top"><img src="assets/community/community-collage.png" alt="Four panels from community sessions: an outdoor Q&A booth, a classroom session, a volunteer-assisted activity with residents wearing headband devices, and an outdoor table discussion" width="100%" /><br /><sub>Four photographs from community sessions — an outdoor Q&A booth, a classroom session (the creator presenting the earlier hardware prototype to residents), a volunteer-assisted activity, and an outdoor discussion. Faces are softened for privacy. Also kept, not shown here to avoid repeats: the <a href="assets/community/community-classroom.png">classroom photograph</a> on its own; two creator-supplied showcase images, a <a href="assets/community/community-leaf-workshop.jpg">leaf-craft activity</a> and a <a href="assets/community/community-build-workshop.png">build workshop</a> (generated display images, not photographs of actual sessions); a <a href="assets/community/community-pair.png">two-panel crop</a>; and a smaller, more heavily blurred <a href="assets/community/in-person-session.png">copy</a>.</sub></td>
 <td width="48%" valign="top">
 
 Beginning in late 2025, the project expanded from building the device to sharing it through community engagement. The project creator reports reaching **nearly 60 blind or visually impaired people across four communities** and providing **explanations of how to make the device in three communities**.
