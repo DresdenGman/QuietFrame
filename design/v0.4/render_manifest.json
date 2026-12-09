@@ -13,5 +13,6 @@
     "08_everyday_desk.png": "Synthetic desk set with generic props",
     "09_maker_workbench.png": "Synthetic maker set with generic tools"
   },
-  "provenance": "All images rendered directly from the included 3D model. Not physical-product or community-event photographs."
+  "provenance": "All images rendered directly from the included 3D model. Not physical-product or community-event photographs.",
+  "superseded": "December 2026: these nine images were replaced in assets/renders and assets/scenes by the as-printed renders (same names, .jpg); see design/print-renders/README.md and assets/renders/print_renders_manifest.json."
 }

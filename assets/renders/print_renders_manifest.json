@@ -1,0 +1,942 @@
+{
+  "images": {
+    "assets/renders/01_hero.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 837.1
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/renders/02_front.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 16.0,
+        "distance_mm": 702.6
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1400
+      ]
+    },
+    "assets/renders/03_side.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 16.0,
+        "distance_mm": 691.8
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1300
+      ]
+    },
+    "assets/renders/04_top.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 16.0,
+        "distance_mm": 823.4
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2000,
+        1800
+      ]
+    },
+    "assets/renders/05_rear.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 851.4
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/renders/06_detail.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 11.0,
+        "distance_mm": 172.2
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/renders/07_open_housing.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 1149.1
+      },
+      "cover": "set down beside the shell",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/renders/macros/macro_layers.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 5.599999904632568,
+        "distance_mm": 83.3
+      },
+      "cover": "seated on the rim",
+      "true_displacement": true,
+      "samples": 192,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/renders/macros/macro_top_skin.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 16.0,
+        "distance_mm": 94.4
+      },
+      "cover": "seated on the rim",
+      "true_displacement": true,
+      "samples": 192,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/renders/macros/macro_clear_petg.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Translucent blue PETG",
+        "cover": "Translucent blue PETG"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 8.0,
+        "distance_mm": 172.2
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/renders/v0.5/v05_center_front.jpg": {
+      "model": "v0.5 ToF, centre window (GY-530)",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.5-tof/housing_lower_tof.stl",
+          "sha256_16": "8869ee3d49ff9b03"
+        },
+        "upper": {
+          "file": "design/v0.5-tof/housing_upper_tof.stl",
+          "sha256_16": "a8d5380cbf42a323"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 783.1
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/renders/v0.5/v05_center_window.jpg": {
+      "model": "v0.5 ToF, centre window (GY-530)",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.5-tof/housing_lower_tof.stl",
+          "sha256_16": "8869ee3d49ff9b03"
+        },
+        "upper": {
+          "file": "design/v0.5-tof/housing_upper_tof.stl",
+          "sha256_16": "a8d5380cbf42a323"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 11.0,
+        "distance_mm": 111.1
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/renders/v0.5/v05_corner_gy530_front.jpg": {
+      "model": "v0.5 ToF, corner window (GY-530)",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.5-tof/variant_gy530_corner/housing_lower_tof.stl",
+          "sha256_16": "98808e14091d406c"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 808.6
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/renders/v0.5/v05_corner_pololu_front.jpg": {
+      "model": "v0.5 ToF, corner window (Pololu 3692)",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.5-tof/variant_pololu_3692/housing_lower_tof.stl",
+          "sha256_16": "c5632530f6f19456"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 808.6
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/scenes/08_everyday_desk.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 11.0,
+        "distance_mm": 1555.6
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/scenes/09_maker_workbench.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 11.0,
+        "distance_mm": 1555.6
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/renders/colours/colour_grey.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 837.1
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        1800,
+        1200
+      ]
+    },
+    "assets/renders/colours/colour_black.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Matte black PLA",
+        "cover": "Matte black PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 837.1
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        1800,
+        1200
+      ]
+    },
+    "assets/renders/colours/colour_white.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "White PLA",
+        "cover": "White PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 837.1
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        1800,
+        1200
+      ]
+    },
+    "assets/renders/colours/colour_orange.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Signal orange PLA",
+        "cover": "Signal orange PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 837.1
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        1800,
+        1200
+      ]
+    },
+    "assets/renders/colours/colour_sage.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Sage green PLA",
+        "cover": "Sage green PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 837.1
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        1800,
+        1200
+      ]
+    },
+    "assets/renders/colours/colour_navy_petg.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Navy PETG",
+        "cover": "Navy PETG"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 837.1
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        1800,
+        1200
+      ]
+    },
+    "assets/renders/colours/colour_silk_silver.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Silk silver PLA",
+        "cover": "Silk silver PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 837.1
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        1800,
+        1200
+      ]
+    },
+    "assets/renders/colours/colour_clear_petg.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Translucent blue PETG",
+        "cover": "Translucent blue PETG"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 837.1
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        1800,
+        1200
+      ]
+    },
+    "assets/renders/colours/colour_two_tone.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Charcoal PLA",
+        "cover": "Signal orange PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 13.0,
+        "distance_mm": 837.1
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        1800,
+        1200
+      ]
+    },
+    "assets/scenes/10_entryway_morning.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 8.0,
+        "distance_mm": 1194.4
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/scenes/11_window_desk.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 8.0,
+        "distance_mm": 1500.0
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/scenes/12_bedside_night.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Matte black PLA",
+        "cover": "Matte black PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 4.0,
+        "distance_mm": 1111.1
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/promo/art_slate.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Signal orange PLA",
+        "cover": "Signal orange PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 8.0,
+        "distance_mm": 833.3
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/promo/art_dappled.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Sage green PLA",
+        "cover": "Sage green PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 11.0,
+        "distance_mm": 916.7
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    },
+    "assets/promo/art_palette.jpg": {
+      "model": "Continuous Facets v0.4",
+      "geometry": {
+        "lower": {
+          "file": "design/v0.4/housing_lower.stl",
+          "sha256_16": "c633f20043a53d14"
+        },
+        "upper": {
+          "file": "design/v0.4/housing_upper.stl",
+          "sha256_16": "d9e235230b569235"
+        }
+      },
+      "colourway": {
+        "lower": "Grey PLA",
+        "cover": "Grey PLA"
+      },
+      "fabricated": false,
+      "camera": {
+        "lens_mm": 100.0,
+        "f_stop": 16.0,
+        "distance_mm": 2388.9
+      },
+      "cover": "seated on the rim",
+      "true_displacement": false,
+      "samples": 512,
+      "resolution": [
+        2400,
+        1600
+      ]
+    }
+  },
+  "renderer": "Blender 5.3.0 Cycles, AgX",
+  "print_model": {
+    "layer_mm": 0.2,
+    "line_width_mm": 0.42,
+    "first_layer_z_mm": -24.96,
+    "orientation": "lower shell open side up, cover flat (as in design/v0.5-tof/README.md)"
+  },
+  "provenance": "Rendered from the committed STL/Blender geometry. Not photographs: none of these housings (v0.4, v0.5) has been fabricated. The grey filament matches the printed earlier prototype; every colourway is a visualisation of how the part would look printed."
+}

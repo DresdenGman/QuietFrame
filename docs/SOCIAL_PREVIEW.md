@@ -13,7 +13,7 @@ GitHub does not read that file from the tree. After it is on the default branch,
 
 ## How it was made
 
-The enclosure is the published Continuous Facets v0.4 hero, [`assets/renders/01_hero.png`](../assets/renders/01_hero.png). That file is a Blender Cycles render of the digital enclosure. It is not a photograph of a manufactured product, and the card says so.
+The enclosure is the Continuous Facets v0.4 hero as published before December 2026 (the smooth graphite render, since replaced by the as-printed [`assets/renders/01_hero.jpg`](../assets/renders/01_hero.jpg)). That image is a Blender Cycles render of the digital enclosure. It is not a photograph of a manufactured product, and the card says so.
 
 The card places that render on the right and extends the render's own studio tone to the left, so the frame is 1280×640 without cropping the enclosure or inventing a new product shape. The words were drawn in Inter on top of that image. No separate product picture was generated.
 
