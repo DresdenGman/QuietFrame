@@ -7,7 +7,7 @@ changes since the last release.
 
 - README, `docs/V2_PRIORITIES.md` and `docs/SAFETY_NOTE.md` no longer say the
   guidance rule layer has made no errors; they name the two selection defects
-  fixed above. The safety-rule table quotes the messages the engine actually
+  fixed in the guidance selection entry below. The safety-rule table quotes the messages the engine actually
   outputs, and the "never records" line is limited to the navigation package.
 - The community collage caption no longer calls all four panels photographs;
   the bottom-left panel is the leaf-craft scene the repository labels a
