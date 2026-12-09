@@ -5,11 +5,14 @@ item is here because a published measurement put it here; each item names its
 evidence, the proposed change, the test that would show the change worked, and
 what it costs. The order is the priority order.
 
-The short version of the evidence: the guidance rule layer has made no
-measured errors so far. Every measured failure is in perception confidence,
-coverage, audibility or endurance — and the survey's top complaint
-(inaccurate prompts, 48% of users, [FEEDBACK.md](FEEDBACK.md)) points at the
-same place.
+The short version of the evidence: in the published evaluations every
+measured failure was in perception confidence, coverage, audibility or
+endurance; separately, a December 2026 code review found two
+guidance-selection defects (a repeat cooldown recorded for messages that were
+never spoken, and an uncertain red light outranked by a crosswalk), fixed in
+PR #39 and listed in the [changelog](../CHANGELOG.md). The survey's top
+complaint (inaccurate prompts, 48% of users, [FEEDBACK.md](FEEDBACK.md))
+points at the same place as the measured failures.
 
 ## P0 — Confidence calibration
 

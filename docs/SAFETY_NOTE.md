@@ -16,19 +16,20 @@ Date: 2026-09-25 | Status: Draft — revisions welcome after community feedback
 
 ### Rule 2: Traffic-light state unknown = no hint that it is OK to go
 
-- Red light → "Red light, please wait", plus a reminder to watch for surrounding vehicles.
+- Red light → "Red light. Please stop and wait."
 - Green light → report the observation only, marked non-actionable; state clearly that the device cannot judge whether it is safe to cross, and give no crossing permission. Repeated information is likewise suppressed.
-- Unknown → say only "traffic light state unknown"; never hint that crossing is possible.
+- Unknown → say only "Traffic light state is uncertain. Please wait to confirm." (non-actionable); never hint that crossing is possible.
 
 ### Rule 3: Distance / obstacle uncertain = caution only, no avoidance commands
 
 - Distance ≤ **1.5 metres** (default threshold) with sufficient confidence → a near-obstacle warning.
-- Distance unknown or confidence insufficient → say only "please be aware of your surroundings", with no specific avoidance maneuver.
+- Distance over 1.5 metres or unknown, with sufficient confidence → say only "Obstacle detected ahead. Watch the path.", with no specific avoidance maneuver.
+- Confidence below 0.70 → only the Rule 1 uncertainty notice.
 - Negative or non-finite distance → a non-actionable invalid-distance notice; replay inputs observe the same boundary.
 
 ### Rule 4: Do not bombard the user
 
-- The same category of message repeated within **3 seconds** → automatically suppressed, to avoid information overload leading to misjudgment.
+- The same category of message repeated within **3 seconds** → not repeated, to avoid information overload leading to misjudgment. Only guidance that is actually output starts the cooldown (fixed in PR #39; see the [changelog](../CHANGELOG.md)).
 
 ### Rule 5: The device is always an "aid", never the "decision-maker"
 

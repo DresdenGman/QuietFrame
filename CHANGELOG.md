@@ -3,6 +3,20 @@
 Project-level releases are described in `docs/RELEASE_*.md`. This file records
 changes since the last release.
 
+## Unreleased — README accuracy pass (December 2026)
+
+- README, `docs/V2_PRIORITIES.md` and `docs/SAFETY_NOTE.md` no longer say the
+  guidance rule layer has made no errors; they name the two selection defects
+  fixed above. The safety-rule table quotes the messages the engine actually
+  outputs, and the "never records" line is limited to the navigation package.
+- The community collage caption no longer calls all four panels photographs;
+  the bottom-left panel is the leaf-craft scene the repository labels a
+  generated showcase image.
+- The 64 users and 85 responses are described as survey respondents, not as
+  people from the three communities that received making instruction, with a
+  note on how they relate to the ~60 people reached.
+- Render alt texts start with "Render:".
+
 ## Unreleased — Guidance selection fixes (December 2026)
 
 - Repeat suppression is recorded only for the guidance a frame actually

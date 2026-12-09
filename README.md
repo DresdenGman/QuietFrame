@@ -171,7 +171,7 @@ Notes on these commands:
 | **[Community](#5-evidence)** | Making instruction in 3 communities; an 85-response participant survey published with raw data [(§5)](#5-evidence) | [Build guide mirrored on OER Commons, MERLOT, Instructables, Thingiverse](#65-build-one-yourself) | Continued sessions; accuracy, battery and audio fixes in the order [the survey](#what-participants-reported) demands |
 | **[Lifelog](#7-lifelog--the-memory-extension)** | [Frozen contracts (OpenAPI, SQLite schema, architecture, data boundaries)](#contracts-and-the-fence); demo website live; [app v0.1.1 installers for Windows, macOS, Linux, Android](#get-the-app) | Everything the website and app display runs on [**fictional showcase data**](#7-lifelog--the-memory-extension), labelled in the interface | Real capture, sync and inference wired into the app; [a signed iOS build (needs an Apple Developer certificate)](#get-the-app) |
 
-**An earlier prototype was tried by 64 people across 3 communities → [See Evidence](#5-evidence)**
+**An earlier prototype was used at least once by 64 survey respondents (9 still use it) → [See Evidence](#5-evidence)**
 
 <a name="timeline"></a>
 
@@ -216,7 +216,7 @@ The early development dates and community history are provided by the project cr
 
 ### What comes next — the v2 priorities
 
-Every item below is on the list because a published measurement put it there ([full list with evidence, acceptance tests and cost](docs/V2_PRIORITIES.md)). So far the guidance rule layer has made no measured errors; every measured failure is in perception confidence, coverage, audibility or endurance.
+Every item below is on the list because a published measurement put it there ([full list with evidence, acceptance tests and cost](docs/V2_PRIORITIES.md)). In the published evaluations every measured failure was in perception confidence, coverage, audibility or endurance; separately, a December 2026 code review found two guidance-selection defects (a repeat cooldown recorded for messages that were never spoken, and an uncertain red light outranked by a crosswalk), fixed in PR #39.
 
 | Priority | Work | Proposed change |
 |:---:|---|---|
@@ -235,7 +235,7 @@ Any v2 "improved" claim must pass four gates: at least one third-party replicati
 
 Two sets of numbers, kept separate on purpose: **deployment** (units, users, responses) and **outreach** (communities contacted, people reached). Neither set counts daily active users; both are creator-reported project history, not an independently audited study.
 
-**Deployment — in the three communities that received making instruction:**
+**Deployment and survey (creator-reported deployment; survey published with raw data):**
 
 | **20 finished units** | **64 people** | **85 responses** | **3 communities** |
 |:---:|:---:|:---:|:---:|
@@ -247,20 +247,22 @@ Two sets of numbers, kept separate on purpose: **deployment** (units, users, res
 |:---:|:---:|
 | Engaged through outreach | Blind or visually impaired people reached |
 
+The 64 survey users are not a subset of the ~60 people reached: they may include sighted builders, organisers and volunteers, and the survey did not record vision status.
+
 <a name="community-work-and-deployment"></a>
 
 ### Community work and deployment
 
 <table>
 <tr>
-<td width="52%" valign="top"><img src="assets/community/community-collage.png" alt="Four panels from community sessions: an outdoor Q&A booth, a classroom session, a volunteer-assisted activity with residents wearing headband devices, and an outdoor table discussion" width="100%" /><br /><sub>Four photographs from community sessions — an outdoor Q&A booth, a classroom session (the creator presenting the earlier hardware prototype to residents), a volunteer-assisted activity, and an outdoor discussion. Faces are softened for privacy. Also kept, not shown here to avoid repeats: the <a href="assets/community/community-classroom.png">classroom photograph</a> on its own; two creator-supplied showcase images, a <a href="assets/community/community-leaf-workshop.jpg">leaf-craft activity</a> and a <a href="assets/community/community-build-workshop.png">build workshop</a> (generated display images, not photographs of actual sessions); a <a href="assets/community/community-pair.png">two-panel crop</a>; and a smaller, more heavily blurred <a href="assets/community/in-person-session.png">copy</a>.</sub></td>
+<td width="52%" valign="top"><img src="assets/community/community-collage.png" alt="Four-panel collage: outdoor Q&A booth; classroom session; leaf-craft table scene (illustration); outdoor table discussion" width="100%" /><br /><sub>Four creator-supplied images of community work. Top right: a classroom session, the creator presenting the earlier hardware prototype (a photograph supplied by the creator). Bottom left: the same leaf-craft scene shown elsewhere in this repository as a generated showcase image, so treat it as an illustration, not a record of a session or of devices in use. The provenance of the other two panels (an outdoor Q&A booth and an outdoor table discussion) is not documented here. Faces are softened for privacy. Also kept, not shown here to avoid repeats: the <a href="assets/community/community-classroom.png">classroom photograph</a> on its own; two creator-supplied showcase images, a <a href="assets/community/community-leaf-workshop.jpg">leaf-craft activity</a> and a <a href="assets/community/community-build-workshop.png">build workshop</a> (generated display images, not photographs of actual sessions); a <a href="assets/community/community-pair.png">two-panel crop</a>; and a smaller, more heavily blurred <a href="assets/community/in-person-session.png">copy</a>.</sub></td>
 <td width="48%" valign="top">
 
 Beginning in late 2025, the project expanded from building the device to sharing it through community engagement. The project creator reports reaching **nearly 60 blind or visually impaired people across four communities** and providing **explanations of how to make the device in three communities**.
 
 The emphasis is on **affordable hardware and knowledge that communities can retain**. Making instruction is intended to help local participants continue without relying on the creator for ongoing funding or material donations — the model transfers know-how instead of requiring recurring personal sponsorship.
 
-Separately, the creator reports a deployment step in the same three communities: **20 assembled units of the earlier prototype, plus additional parts kits**, handed over to participants. That is a count of devices built and shared, not of devices in current use — the survey below asked about continued use separately (9 of 64 users still using). The 64 users and 85 responses are the same set analysed below.
+Separately, the creator reports a deployment step in the same three communities: **20 assembled units of the earlier prototype, plus additional parts kits**, handed over to participants. That is a count of devices built and shared, not of devices in current use — the survey below asked about continued use separately (9 of 64 users still using). The 64 users and 85 responses come from the participant survey analysed below, whose respondents include people from community sessions, presentations and the online guide, so they are not limited to the three communities that received making instruction.
 
 These figures are creator-reported project history, not an independently audited deployment study; neither set counts daily active users, and independent production volume, long-term use and improvements in mobility have not been quantified. Participant names and health records are not included. [Community and cost details →](docs/COMMUNITY_AND_COST.md)
 
@@ -328,7 +330,7 @@ The survey covers the broader project and the earlier prototype, not the v0.4 en
 | **[Synthetic perception eval](docs/EVAL.md)** | Generated lamp and object-absence frames | A regression fixture run in CI: false prompts, misses, per-frame time and repeat suppression, with perception errors separated from guidance-rule outcomes. Says nothing about street performance |
 | **[Battery endurance](docs/BATTERY_TEST.md)** | Protocol: continuous guidance use, check-ins every 15 minutes, three runs | **Protocol defined; no measurement recorded yet.** The creator reports about 3 h 15 min per charge in everyday mixed use — anecdotal, not a protocol result |
 
-Neither real-image evaluation is a street test. Together they show where the work is: the guidance rules made no errors, and every failure was on the perception side.
+Neither real-image evaluation is a street test. Together they show where the work is: in these two runs the guidance rules made no errors and every failure was on the perception side; the guidance-selection defects found in code review are listed in the [changelog](CHANGELOG.md).
 
 ---
 
@@ -386,12 +388,12 @@ Setting hardware mode enables the observation endpoint; it does not automaticall
 | Rule | In practice |
 |---|---|
 | **1. Low confidence = report uncertainty only** | Below 0.70, only an uncertainty notice, marked non-actionable; no "turn left / turn right / go forward" |
-| **2. Unknown light = no hint that it is OK to go** | Red → wait, plus a reminder to watch for vehicles; green → reported only, with no crossing permission; unknown → "traffic light state unknown" |
-| **3. Uncertain distance = caution only** | ≤ 1.5 m with sufficient confidence → a near-obstacle warning; otherwise only "please be aware of your surroundings"; invalid distances → a non-actionable notice |
-| **4. Do not bombard the user** | The same category within 3 seconds is suppressed |
+| **2. Unknown light = no hint that it is OK to go** | Red → "Red light. Please stop and wait."; green → reported only, non-actionable, with no crossing permission; unknown → "Traffic light state is uncertain. Please wait to confirm." (non-actionable) |
+| **3. Uncertain distance = caution only** | Sufficient confidence and ≤ 1.5 m → a near-obstacle warning; sufficient confidence with distance > 1.5 m or unknown → "Obstacle detected ahead. Watch the path." with no avoidance manoeuvre; confidence below 0.70 → only the Rule 1 uncertainty notice; invalid distances → a non-actionable notice |
+| **4. Do not bombard the user** | The same message category is not repeated within 3 seconds (after PR #39, only guidance actually output starts the cooldown) |
 | **5. Always an aid, never the decision-maker** | No crossing decisions; traffic rules always take priority over device prompts |
 
-The device never promises safety or independent travel, never records or saves video, audio or location, and never changes its guidance rules without first passing a reproducible JSONL replay test.
+The navigation guidance never promises safety or independent travel, and the navigation package never records or saves video, audio or location (Lifelog capture, §7, is a separate opt-in package and is not yet wired in); the guidance rules are never changed without first passing a reproducible JSONL replay test.
 
 ### 6.2 What the glasses are for — and what is implemented
 
@@ -416,24 +418,24 @@ Its continuous surfaces come from the housing itself: six original exterior skin
 
 <table>
 <tr>
-<td width="25%"><img src="assets/renders/02_front.jpg" alt="v0.4 as a grey PLA print, front view" width="100%" /></td>
-<td width="25%"><img src="assets/renders/03_side.jpg" alt="v0.4 as a grey PLA print, side view" width="100%" /></td>
-<td width="25%"><img src="assets/renders/04_top.jpg" alt="v0.4 as a grey PLA print, top view" width="100%" /></td>
-<td width="25%"><img src="assets/renders/05_rear.jpg" alt="v0.4 as a grey PLA print, rear view" width="100%" /></td>
+<td width="25%"><img src="assets/renders/02_front.jpg" alt="Render: v0.4 as it would look printed in grey PLA, front view" width="100%" /></td>
+<td width="25%"><img src="assets/renders/03_side.jpg" alt="Render: v0.4 as it would look printed in grey PLA, side view" width="100%" /></td>
+<td width="25%"><img src="assets/renders/04_top.jpg" alt="Render: v0.4 as it would look printed in grey PLA, top view" width="100%" /></td>
+<td width="25%"><img src="assets/renders/05_rear.jpg" alt="Render: v0.4 as it would look printed in grey PLA, rear view" width="100%" /></td>
 </tr>
 <tr><td align="center"><sub>02 · Front</sub></td><td align="center"><sub>03 · Side</sub></td><td align="center"><sub>04 · Top</sub></td><td align="center"><sub>05 · Rear</sub></td></tr>
 <tr>
-<td><img src="assets/renders/06_detail.jpg" alt="Camera aperture and layer lines on the front corner of the v0.4 print" width="100%" /></td>
-<td><img src="assets/renders/07_open_housing.jpg" alt="The two printed v0.4 parts side by side: the open lower shell and the cover" width="100%" /></td>
-<td><img src="assets/renders/macros/macro_layers.jpg" alt="Macro of 0.20 mm layer lines on a grey PLA wall" width="100%" /></td>
-<td><img src="assets/renders/macros/macro_top_skin.jpg" alt="Macro of the ironed top skin and perimeters" width="100%" /></td>
+<td><img src="assets/renders/06_detail.jpg" alt="Render: camera aperture and simulated layer lines on the front corner of v0.4" width="100%" /></td>
+<td><img src="assets/renders/07_open_housing.jpg" alt="Render: the two v0.4 housing parts as they would look printed, side by side: the open lower shell and the cover (not fabricated)" width="100%" /></td>
+<td><img src="assets/renders/macros/macro_layers.jpg" alt="Render: macro of simulated 0.20 mm layer lines on a grey PLA wall" width="100%" /></td>
+<td><img src="assets/renders/macros/macro_top_skin.jpg" alt="Render: macro of the ironed top skin and perimeters" width="100%" /></td>
 </tr>
 <tr><td align="center"><sub>06 · Detail</sub></td><td align="center"><sub>07 · Open housing</sub></td><td align="center"><sub>Macro · layer lines</sub></td><td align="center"><sub>Macro · top skin</sub></td></tr>
 <tr>
-<td><img src="assets/renders/macros/macro_clear_petg.jpg" alt="Macro of translucent blue PETG layers" width="100%" /></td>
-<td><img src="assets/renders/v0.5/v05_center_front.jpg" alt="v0.5 with the ToF window at the centre of the bridge, front view" width="100%" /></td>
-<td><img src="assets/renders/v0.5/v05_center_window.jpg" alt="v0.5 close-up of the ToF window with a generic sensor board behind it" width="100%" /></td>
-<td><img src="assets/renders/v0.5/v05_corner_gy530_front.jpg" alt="v0.5 corner variant with a GY-530 board, front view" width="100%" /></td>
+<td><img src="assets/renders/macros/macro_clear_petg.jpg" alt="Render: macro of translucent blue PETG layers" width="100%" /></td>
+<td><img src="assets/renders/v0.5/v05_center_front.jpg" alt="Render: v0.5 with the ToF window at the centre of the bridge, front view" width="100%" /></td>
+<td><img src="assets/renders/v0.5/v05_center_window.jpg" alt="Render: v0.5 close-up of the ToF window with a generic sensor board behind it" width="100%" /></td>
+<td><img src="assets/renders/v0.5/v05_corner_gy530_front.jpg" alt="Render: v0.5 corner variant with a GY-530 board, front view" width="100%" /></td>
 </tr>
 <tr><td align="center"><sub>Macro · clear PETG</sub></td><td align="center"><sub>v0.5 · centre window</sub></td><td align="center"><sub>v0.5 · window close-up</sub></td><td align="center"><sub>v0.5 · corner, GY-530</sub></td></tr>
 </table>
@@ -444,21 +446,21 @@ Its continuous surfaces come from the housing itself: six original exterior skin
 
 <table>
 <tr>
-<td width="33%"><img src="assets/renders/colours/colour_grey.jpg" alt="v0.4 in grey PLA" width="100%" /></td>
-<td width="33%"><img src="assets/renders/colours/colour_black.jpg" alt="v0.4 in matte black PLA" width="100%" /></td>
-<td width="33%"><img src="assets/renders/colours/colour_white.jpg" alt="v0.4 in white PLA" width="100%" /></td>
+<td width="33%"><img src="assets/renders/colours/colour_grey.jpg" alt="Render: v0.4 in grey PLA" width="100%" /></td>
+<td width="33%"><img src="assets/renders/colours/colour_black.jpg" alt="Render: v0.4 in matte black PLA" width="100%" /></td>
+<td width="33%"><img src="assets/renders/colours/colour_white.jpg" alt="Render: v0.4 in white PLA" width="100%" /></td>
 </tr>
 <tr><td align="center"><sub>Grey PLA</sub></td><td align="center"><sub>Matte black PLA</sub></td><td align="center"><sub>White PLA</sub></td></tr>
 <tr>
-<td><img src="assets/renders/colours/colour_orange.jpg" alt="v0.4 in signal orange PLA" width="100%" /></td>
-<td><img src="assets/renders/colours/colour_sage.jpg" alt="v0.4 in sage green PLA" width="100%" /></td>
-<td><img src="assets/renders/colours/colour_navy_petg.jpg" alt="v0.4 in navy PETG" width="100%" /></td>
+<td><img src="assets/renders/colours/colour_orange.jpg" alt="Render: v0.4 in signal orange PLA" width="100%" /></td>
+<td><img src="assets/renders/colours/colour_sage.jpg" alt="Render: v0.4 in sage green PLA" width="100%" /></td>
+<td><img src="assets/renders/colours/colour_navy_petg.jpg" alt="Render: v0.4 in navy PETG" width="100%" /></td>
 </tr>
 <tr><td align="center"><sub>Signal orange PLA</sub></td><td align="center"><sub>Sage green PLA</sub></td><td align="center"><sub>Navy PETG</sub></td></tr>
 <tr>
-<td><img src="assets/renders/colours/colour_silk_silver.jpg" alt="v0.4 in silk silver PLA" width="100%" /></td>
-<td><img src="assets/renders/colours/colour_clear_petg.jpg" alt="v0.4 in translucent blue PETG" width="100%" /></td>
-<td><img src="assets/renders/colours/colour_two_tone.jpg" alt="v0.4 with a charcoal shell and an orange cover" width="100%" /></td>
+<td><img src="assets/renders/colours/colour_silk_silver.jpg" alt="Render: v0.4 in silk silver PLA" width="100%" /></td>
+<td><img src="assets/renders/colours/colour_clear_petg.jpg" alt="Render: v0.4 in translucent blue PETG" width="100%" /></td>
+<td><img src="assets/renders/colours/colour_two_tone.jpg" alt="Render: v0.4 with a charcoal shell and an orange cover" width="100%" /></td>
 </tr>
 <tr><td align="center"><sub>Silk silver PLA</sub></td><td align="center"><sub>Translucent blue PETG</sub></td><td align="center"><sub>Charcoal + orange two-tone</sub></td></tr>
 </table>
