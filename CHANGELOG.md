@@ -9,10 +9,6 @@ changes since the last release.
   guidance rule layer has made no errors; they name the two selection defects
   fixed in the guidance selection entry below. The safety-rule table quotes the messages the engine actually
   outputs, and the "never records" line is limited to the navigation package.
-- The bottom-left panel of the community collage is now the unedited
-  leaf-craft photograph; an earlier version of the collage had the
-  participants' coloured goggles digitally darkened. The leaf-craft and
-  build-workshop images are labelled as the creator's photographs.
 - The 64 users and 85 responses are described as survey respondents, not as
   people from the three communities that received making instruction, with a
   note on how they relate to the ~60 people reached.
