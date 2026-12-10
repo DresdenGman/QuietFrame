@@ -2,7 +2,7 @@
 
 **Latest exterior design: v0.4.0.** Supersedes the earlier angular add-on and subtle resurfacing studies as the current visual direction. The original source remains a separate reference, not silently replaced.
 
-![v0.4 rendered as a grey PLA print](../../assets/renders/01_hero.jpg)
+![v0.4 rendered as a matte black PLA print](../../assets/renders/01_hero.jpg)
 
 *Render of the published geometry with an FDM print finish ([how it is made](../print-renders/README.md)); not a photograph.*
 

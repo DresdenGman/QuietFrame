@@ -5,7 +5,7 @@ Renders of the [published v0.4 geometry](../design/v0.4/README.md) and the [v0.5
 **These are renders, not photographs.** Neither v0.4 nor v0.5 has been fabricated. The grey filament matches the printed earlier prototype ([photographs](../assets/hardware-five-panel.png)); every other colourway is a visualisation of how the part would look printed. Scene props are generic staging, not project hardware requirements.
 
 ## 01 / Hero
-![Three-quarter view, grey PLA](../assets/renders/01_hero.jpg)
+![Three-quarter view, matte black PLA](../assets/renders/01_hero.jpg)
 
 ## 02 / Front
 ![Front view, grey PLA](../assets/renders/02_front.jpg)

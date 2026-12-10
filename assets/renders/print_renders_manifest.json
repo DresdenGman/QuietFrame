@@ -13,8 +13,8 @@
         }
       },
       "colourway": {
-        "lower": "Grey PLA",
-        "cover": "Grey PLA"
+        "lower": "Matte black PLA",
+        "cover": "Matte black PLA"
       },
       "fabricated": false,
       "camera": {
@@ -26,8 +26,8 @@
       "true_displacement": false,
       "samples": 512,
       "resolution": [
-        2400,
-        1600
+        1800,
+        1200
       ]
     },
     "assets/renders/02_front.jpg": {

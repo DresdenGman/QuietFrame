@@ -33,11 +33,11 @@
 
 <table>
 <tr>
-<td width="56%"><img src="assets/renders/01_hero.jpg" alt="Continuous Facets v0.4 rendered as a grey PLA FDM print, three-quarter view" width="100%" /></td>
+<td width="56%"><img src="assets/renders/01_hero.jpg" alt="Continuous Facets v0.4 rendered as a matte black PLA FDM print, three-quarter view" width="100%" /></td>
 <td width="44%"><img src="assets/hardware-five-panel.png" alt="Five photographs of the physical earlier-prototype glasses: the grey 3D-printed frame on a wooden desk in three-quarter view, front view showing the camera, side view, top-down on a cutting mat with a ruler, and the frame seen from inside" width="100%" /></td>
 </tr>
 <tr>
-<td align="center"><sub><b>Left:</b> Continuous Facets v0.4, the current enclosure study, rendered as it would look printed in grey PLA (0.20 mm layers). Blender render — not a photograph; v0.4 has not been fabricated.</sub></td>
+<td align="center"><sub><b>Left:</b> Continuous Facets v0.4, the current enclosure study, rendered as it would look printed in matte black PLA (0.20 mm layers). Blender render — not a photograph; v0.4 has not been fabricated, and the black filament is a visualisation.</sub></td>
 <td align="center"><sub><b>Right:</b> the earlier hardware prototype — the glasses people actually used — in five views. Photographs of the physical unit (details in <a href="#63-the-hardware">§6.3</a>).</sub></td>
 </tr>
 </table>
