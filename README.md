@@ -44,9 +44,6 @@
 
 </div>
 
-> [!IMPORTANT]
-> **Research prototype.** QuietFrame is not a medical device or a certified navigation aid. It must not replace a white cane, a guide dog, orientation-and-mobility training, personal judgment or traffic rules.
-
 **Contents** — [At a glance](#at-a-glance) · [Showcase](#showcase) · [1. What it is](#1-what-quietframe-is) · [2. Who it is for](#2-who-it-is-for) · [3. Try it](#3-try-it-in-five-minutes) · [4. Honest status](#4-honest-status) · [5. Evidence](#5-evidence) · [6. Navigation glasses](#6-navigation-glasses) · [7. Lifelog](#7-lifelog--the-memory-extension) · [8. Repository map](#8-repository-map) · [9. Contributing](#9-contributing-license-responsible-use)
 
 ---
