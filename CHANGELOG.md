@@ -9,7 +9,7 @@ changes since the last release.
   The scene animation shows each sample observation, its confidence against the 0.70 gate and the
   engine's output; `design/demo-gifs/render.mjs` checks every message against the running service
   before drawing. The recording is a real run of the dashboard, ending with a repeat suppressed
-  inside the 3 s cooldown. Sources and commands: `design/demo-gifs/`.
+  inside the 3 s cooldown. `assets/project-map.png` redrawn in the same style. Sources and commands: `design/demo-gifs/`.
 
 ## Unreleased — README accuracy pass (December 2026)
 

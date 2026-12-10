@@ -140,7 +140,7 @@ Commercial AI glasses cost hundreds or thousands of dollars, and most AI systems
 | **Honesty mechanism** | **0.70 confidence gate** — below it, the output is "uncertain", never a command | **Evidence rule** — an answer cites a timestamped record; weak evidence is labelled *uncertain*; a gap is stated, never filled in |
 | **Status** | Runnable guidance demo in this repository; earlier hardware prototype built, donated and used (§6, §5) | Demo website and app over **fictional showcase data**; API and storage contracts frozen (§7) |
 
-<img src="assets/project-map.png" alt="Project map: QuietFrame — why (under $35 to build, honest about uncertainty), navigation (0.70 confidence gate; says uncertain, never guesses), Lifelog (all-day memory, answers with evidence), evidence (20 units donated, 64 users, 85 responses), open source (full build guide, parts list US$32.29)" width="860" />
+<img src="assets/project-map.png" alt="Project map. QuietFrame: affordable AI glasses that admit uncertainty instead of guessing. One rule: always say how sure it is; not sure enough means uncertain, never a guess. It branches into the navigation glasses (perception: below 0.70 confidence, uncertain, never a command; today a runnable demo and an earlier prototype built, donated and used) and Lifelog (memory: answers cite a timestamped record, gaps stated, not filled; today a demo site and five-platform app over fictional showcase data), fenced apart so neither package imports the other. Below: under $35 to build in the US (US$32.29 itemised); 20 units donated, 64 users, 85 survey responses; 3 communities taught to build, full build guide, OSHWA US002879" width="860" />
 
 *The whole project on one map. Every number on it is detailed and sourced in [§5](#5-evidence).*
 

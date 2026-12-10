@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>QuietFrame project map (source for assets/project-map.png)</title>
+<!-- Rendered by render.mjs map. Every figure here is sourced in README §5 and §6.4. -->
+<style>
+  :root {
+    --bg: #f4f7fb; --ink: #0d1b2e; --muted: #3f526b; --line: #c9d6e6; --card: #fff;
+    --teal: #1d4e46; --teal-soft: #e3efec; --blue: #1d5fb8; --blue-soft: #edf4ff;
+    --amber: #9a6400; --amber-soft: #fff4dc; --green: #0f8a5f;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1600px; height: 830px; overflow: hidden; }
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink); padding: 56px 72px 0;
+    background:
+      radial-gradient(circle at 8% 0%, #dbe8ff 0, transparent 34%),
+      radial-gradient(circle at 96% 100%, #d9f0ee 0, transparent 36%),
+      var(--bg);
+  }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; }
+  .kicker { font-size: 17px; font-weight: 800; letter-spacing: .2em; color: var(--teal); }
+  h1 { margin-top: 12px; font-size: 50px; line-height: 1.08; font-weight: 800; letter-spacing: -.02em; }
+  h1 em { font-style: normal; color: var(--teal); }
+  .badge { font-size: 15px; font-weight: 700; color: var(--muted); text-align: right; line-height: 1.5; }
+
+  .stage { position: relative; margin-top: 40px; height: 430px; }
+  svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+  .rule {
+    position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 720px;
+    background: var(--teal); color: #fff; border-radius: 22px; padding: 22px 30px; text-align: center;
+    box-shadow: 0 20px 40px -22px rgba(29, 78, 70, .65);
+  }
+  .rule small { display: block; font-size: 14px; font-weight: 800; letter-spacing: .18em; opacity: .75; }
+  .rule b { display: block; margin-top: 8px; font-size: 25px; line-height: 1.3; font-weight: 750; }
+
+  .ext {
+    position: absolute; top: 172px; width: 640px; height: 258px; background: var(--card);
+    border: 1.5px solid var(--line); border-radius: 22px; padding: 26px 30px;
+    display: grid; grid-template-columns: 76px 1fr; column-gap: 22px;
+    box-shadow: 0 18px 36px -26px rgba(13, 27, 46, .4);
+  }
+  .ext.nav { left: 0; } .ext.mem { right: 0; }
+  .icon { width: 76px; height: 76px; border-radius: 20px; display: grid; place-items: center; }
+  .nav .icon { background: var(--blue-soft); } .mem .icon { background: var(--teal-soft); }
+  .ext h2 { font-size: 30px; line-height: 1.1; font-weight: 800; }
+  .ext .q { margin-top: 6px; font-size: 19px; font-style: italic; color: var(--muted); }
+  .ext ul { grid-column: 1 / -1; margin-top: 18px; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .ext li { display: flex; gap: 12px; align-items: baseline; font-size: 18px; line-height: 1.35; }
+  .ext li i { flex: none; font-style: normal; font-size: 12.5px; font-weight: 800; letter-spacing: .1em; padding: 4px 9px; border-radius: 999px; }
+  .t-rule { color: var(--amber); background: var(--amber-soft); }
+  .t-now { color: var(--green); background: #e4f5ee; }
+
+  .fence {
+    position: absolute; left: 50%; top: 210px; transform: translateX(-50%); width: 150px; text-align: center;
+    font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.4;
+  }
+  .fence .bar { margin: 0 auto 10px; width: 4px; height: 92px; border-radius: 2px;
+    background: repeating-linear-gradient(to bottom, var(--ink) 0 10px, transparent 10px 18px); }
+
+  .row { margin-top: 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .tile { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 24px; display: flex; gap: 18px; align-items: center; }
+  .tile .k { font-size: 13px; font-weight: 800; letter-spacing: .16em; color: var(--teal); }
+  .tile .v { margin-top: 4px; font-size: 23px; font-weight: 800; line-height: 1.2; }
+  .tile .s { margin-top: 3px; font-size: 15.5px; color: var(--muted); }
+  .tile .num { flex: none; font-size: 44px; font-weight: 850; color: var(--teal); letter-spacing: -.02em; min-width: 132px; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="kicker">QUIETFRAME · PROJECT MAP</div>
+      <h1>Affordable AI glasses that <em>admit uncertainty</em><br />instead of guessing.</h1>
+    </div>
+    <div class="badge">Research prototype<br />Not a medical device</div>
+  </div>
+
+  <div class="stage">
+    <svg class="wires" viewBox="0 0 1456 430" aria-hidden="true">
+      <path d="M728 104 V138 Q728 150 716 150 H332 Q320 150 320 162 V172" fill="none" stroke="#1d4e46" stroke-width="3" />
+      <path d="M728 138 Q728 150 740 150 H1124 Q1136 150 1136 162 V172" fill="none" stroke="#1d4e46" stroke-width="3" />
+      <circle cx="728" cy="150" r="7" fill="#1d4e46" />
+    </svg>
+
+    <div class="rule">
+      <small>ONE RULE</small>
+      <b>Always say how sure it is.<br />Not sure enough → “uncertain”, never a guess.</b>
+    </div>
+
+    <div class="ext nav">
+      <div class="icon">
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#1d5fb8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 24c5-9 12-14 20-14s15 5 20 14c-5 9-12 14-20 14S9 33 4 24z" /><circle cx="24" cy="24" r="7" />
+        </svg>
+      </div>
+      <div>
+        <h2>Navigation glasses</h2>
+        <div class="q">Perception — what is in front of me?</div>
+      </div>
+      <ul>
+        <li><i class="t-rule">GATE</i><span>Below <b>0.70</b> confidence: “uncertain”, never a command</span></li>
+        <li><i class="t-now">TODAY</i><span>Runnable demo; earlier prototype built, donated, used</span></li>
+      </ul>
+    </div>
+
+    <div class="fence"><div class="bar"></div>Fenced apart:<br />neither package<br />imports the other</div>
+
+    <div class="ext mem">
+      <div class="icon">
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#1d4e46" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="24" cy="24" r="18" /><path d="M24 13v11l7 5" />
+        </svg>
+      </div>
+      <div>
+        <h2>Lifelog</h2>
+        <div class="q">Memory — what happened in my day?</div>
+      </div>
+      <ul>
+        <li><i class="t-rule">EVIDENCE</i><span>Answers cite a timestamped record; gaps stated, not filled</span></li>
+        <li><i class="t-now">TODAY</i><span>Demo site and five-platform app over fictional showcase data</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="tile"><div class="num">&lt;$35</div><div><div class="k">AFFORDABLE</div><div class="v">to build in the US</div><div class="s">US$32.29 itemised parts list</div></div></div>
+    <div class="tile"><div class="num">20</div><div><div class="k">EVIDENCE</div><div class="v">units donated</div><div class="s">64 users · 85 survey responses</div></div></div>
+    <div class="tile"><div class="num">3</div><div><div class="k">OPEN SOURCE</div><div class="v">communities taught</div><div class="s">Full build guide · OSHWA US002879</div></div></div>
+  </div>
+</body>
+</html>
