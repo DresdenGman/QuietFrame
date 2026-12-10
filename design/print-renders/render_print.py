@@ -1708,7 +1708,7 @@ def render(path, w, h):
 FRONT_BAR = (0, -45, -2)
 SHOTS = {
     # v0.4 studio set (replaces assets/renders/01-07), in the grey filament of the printed earlier prototype
-    "01_hero": ("v04", "grey", -38, 26, (0, 22, -6), 0.70, 0, 2400, 1600, dict(focus=(-40, -50, 0), fstop=13)),
+    "01_hero": ("v04", "black", -38, 26, (0, 22, -6), 0.70, 0, 1800, 1200, dict(focus=(-40, -50, 0), fstop=13)),
     "02_front": ("v04", "grey", 0, 7, (0, 10, -6), 0.74, 0, 2400, 1400, dict(focus=(0, -50, 0), fstop=16)),
     "03_side": ("v04", "grey", -90, 9, (0, 28, -8), 0.74, 0, 2400, 1300, dict(focus=(-90, 28, -8), fstop=16)),
     "04_top": ("v04", "grey", 0, 90, (0, 28, -8), 0.62, 0, 2000, 1800, dict(fstop=16)),
