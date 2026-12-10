@@ -12,9 +12,24 @@
 [![OSHWA Certified](https://img.shields.io/badge/OSHWA_Certified-US002879-1D4E46?style=flat-square)](https://certification.oshwa.org/list.html)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23977544-1D4E46?style=flat-square)](https://doi.org/10.5281/zenodo.23977544)
 
-**[▶ Try the demo in 5 minutes](#3-try-it-in-five-minutes) · [🌐 Lifelog demo site](https://dresdengman.github.io/QuietFrame/) · [⬇ App v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1) · [🔧 Build one](#65-build-one-yourself) · [Chinese guide](docs/README.zh-CN.md)**
+<p>
+<a href="#3-try-it-in-five-minutes"><img src="https://img.shields.io/badge/%E2%96%B6%20Try%20the%20demo-in%205%20minutes-1D4E46?style=for-the-badge" alt="▶ Try the demo in 5 minutes" /></a>
+<a href="https://dresdengman.github.io/QuietFrame/"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Lifelog-demo%20site-1D4E46?style=for-the-badge" alt="🌐 Lifelog demo site" /></a>
+<a href="https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1"><img src="https://img.shields.io/badge/%E2%AC%87%20App-v0.1.1-1D4E46?style=for-the-badge" alt="⬇ App v0.1.1" /></a>
+<a href="#65-build-one-yourself"><img src="https://img.shields.io/badge/%F0%9F%94%A7%20Build%20one-under%20%2435-1D4E46?style=for-the-badge" alt="🔧 Build one" /></a>
+<a href="docs/README.zh-CN.md"><img src="https://img.shields.io/badge/Chinese%20guide-%E4%B8%AD%E6%96%87-555555?style=for-the-badge" alt="Chinese guide" /></a>
+</p>
 
-**700+ stars** · **Under $35 to build** · **20 units donated** · **64 people have used them** · **85 feedback responses** · **3 communities taught to build them**
+<table>
+<tr>
+<td align="center" width="16%"><h2>700+</h2><sub>GitHub stars</sub></td>
+<td align="center" width="16%"><h2>&lt; $35</h2><sub>to build<br />(US$32.29 itemised)</sub></td>
+<td align="center" width="16%"><h2>20</h2><sub>units donated</sub></td>
+<td align="center" width="16%"><h2>64</h2><sub>people have used them</sub></td>
+<td align="center" width="16%"><h2>85</h2><sub>feedback responses</sub></td>
+<td align="center" width="16%"><h2>3</h2><sub>communities taught<br />to build them</sub></td>
+</tr>
+</table>
 
 <table>
 <tr>
@@ -29,10 +44,79 @@
 
 </div>
 
-> [!IMPORTANT]
-> **Research prototype.** QuietFrame is not a medical device or a certified navigation aid. It must not replace a white cane, a guide dog, orientation-and-mobility training, personal judgment or traffic rules.
+**Contents** — [At a glance](#at-a-glance) · [Showcase](#showcase) · [1. What it is](#1-what-quietframe-is) · [2. Who it is for](#2-who-it-is-for) · [3. Try it](#3-try-it-in-five-minutes) · [4. Honest status](#4-honest-status) · [5. Evidence](#5-evidence) · [6. Navigation glasses](#6-navigation-glasses) · [7. Lifelog](#7-lifelog--the-memory-extension) · [8. Repository map](#8-repository-map) · [9. Contributing](#9-contributing-license-responsible-use)
 
-**Contents** — [1. What it is](#1-what-quietframe-is) · [2. Who it is for](#2-who-it-is-for) · [3. Try it](#3-try-it-in-five-minutes) · [4. Honest status](#4-honest-status) · [5. Evidence](#5-evidence) · [6. Navigation glasses](#6-navigation-glasses) · [7. Lifelog](#7-lifelog--the-memory-extension) · [8. Repository map](#8-repository-map) · [9. Contributing](#9-contributing-license-responsible-use)
+---
+
+## At a glance
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**👁 Navigation glasses**<br />
+<sub><i>What is in front of me right now?</i></sub>
+
+Traffic lights, obstacles and crosswalks become short spoken guidance. Below the **0.70** confidence gate the answer is "uncertain" — never a command. The earlier prototype was donated in three communities.
+
+[Try the demo →](#3-try-it-in-five-minutes)<br />[How it works →](#61-how-the-guidance-works)
+
+</td>
+<td width="33%" valign="top">
+
+**🕐 Lifelog — memory**<br />
+<sub><i>What happened in my day?</i></sub>
+
+An opt-in companion: a day summary, an hour-by-hour timeline, questions answered with timestamped evidence, and an object finder — local-first, consent before audio. Demo over fictional showcase data.
+
+[Open the demo site →](https://dresdengman.github.io/QuietFrame/)<br />[Read about Lifelog →](#7-lifelog--the-memory-extension)
+
+</td>
+<td width="33%" valign="top">
+
+**🤝 Community and making**<br />
+<sub><i>Can a community build its own?</i></sub>
+
+Under US$35 in parts with a full build guide; outreach in four communities and making instruction in three; an 85-response survey published with its unflattering results.
+
+[See the evidence →](#5-evidence)<br />[Build one →](#65-build-one-yourself)
+
+</td>
+</tr>
+</table>
+
+**Also here:** [Tactile Math Atlas plate tags](docs/TACTILE_MATH_ATLAS.md) — at a desk, QuietFrame can speak the tour of a 3D-printed math plate when its NFC tag is read (desk use only; tested with simulated tags so far).
+
+<a name="showcase"></a>
+
+## Showcase
+
+<a name="scenes-and-promotional-stills"></a>
+
+Every prop is generic and modelled in the render script; the light comes from simulated sources. None of these documents real use.
+
+<table>
+<tr>
+<td width="33%"><img src="assets/scenes/10_entryway_morning.jpg" alt="The grey v0.4 glasses on an oak hallway console in low morning sun, beside a stoneware tray with two house keys, a plain transit card and a folded white cane" width="100%" /></td>
+<td width="33%"><img src="assets/scenes/11_window_desk.jpg" alt="The grey v0.4 glasses on a desk striped by afternoon sun through slatted blinds, with a phone, a notebook and a mug" width="100%" /></td>
+<td width="33%"><img src="assets/scenes/12_bedside_night.jpg" alt="The matte black v0.4 glasses on a linen-covered bedside table at night in warm lamp light, beside a closed book and a glass of water" width="100%" /></td>
+</tr>
+<tr><td align="center"><sub>Hallway, morning — the white cane is there on purpose: QuietFrame must not replace it</sub></td><td align="center"><sub>Desk by the window, afternoon</sub></td><td align="center"><sub>Bedside, night</sub></td></tr>
+<tr>
+<td><img src="assets/promo/art_slate.jpg" alt="The v0.4 glasses in signal orange PLA on dark cleft slate, lit by a low raking light from behind" width="100%" /></td>
+<td><img src="assets/promo/art_dappled.jpg" alt="The v0.4 glasses in sage PLA on travertine under dappled leaf shadows, seen from above" width="100%" /></td>
+<td><img src="assets/promo/art_palette.jpg" alt="All nine colourways of the v0.4 glasses on three plaster plinth steps" width="100%" /></td>
+</tr>
+<tr><td align="center"><sub>Slate, raking light</sub></td><td align="center"><sub>Travertine under leaves</sub></td><td align="center"><sub>The nine colourways</sub></td></tr>
+<tr>
+<td><img src="assets/scenes/08_everyday_desk.jpg" alt="The grey v0.4 glasses on an oak desk with a phone, a cloth notebook and a mug" width="100%" /></td>
+<td><img src="assets/scenes/09_maker_workbench.jpg" alt="The grey v0.4 glasses on a maker workbench with a textured PEI sheet, a cardboard filament spool and a printed test cube" width="100%" /></td>
+<td><img src="assets/concept/worn-concept-front.jpg" alt="Generated design-study image: a future one-piece enclosure worn, front view" width="49%" /> <img src="assets/concept/worn-concept-side.jpg" alt="Generated design-study image: a future one-piece enclosure worn, side view" width="49%" /></td>
+</tr>
+<tr><td align="center"><sub>Everyday desk</sub></td><td align="center"><sub>Maker workbench</sub></td><td align="center"><sub>Worn concept, front and side</sub></td></tr>
+</table>
+
+*All scenes and stills are Blender renders of the published v0.4 geometry, not photographs, and not records of device use or community activities; the props are generic, not supplied accessories or a brand partnership. The two worn concepts (bottom right) are different: generated design-study images exploring how a future one-piece enclosure could look when worn — not Blender renders, not photographs, and the person shown is not a project participant. The current hardware remains the earlier prototype and the v0.4 enclosure study.*
 
 ---
 
@@ -75,7 +159,7 @@ flowchart LR
 
 **What the project is made of.** QuietFrame explores affordable, wearable visual assistance for blind and visually impaired people. It brings together three parts: a hardware and enclosure project, software that translates observations into guidance, and community outreach that shares how the device can be made. The aim is to make visual-assistance hardware more affordable and its construction more understandable. Sharing the making process matters alongside the device itself: participants can learn how it works and build local knowledge that can continue beyond a single visit or donation.
 
-**What this repository contains today:** a runnable guidance demo, an optional laptop webcam / video / still-image path into that same guidance engine, optional spoken playback of the resulting text, the editable v0.4 enclosure with its render gallery and a v0.5 time-of-flight (ToF) distance-sensor variant, the build kit (bill of materials, electronics, assembly card), documentation of community work and hardware costs, the participant survey with raw data, and the fenced Lifelog companion (demo website and five-platform app). An ESP32 wearable integration and a certified navigation aid are not part of this release.
+**What this repository contains today:** a runnable guidance demo, an optional laptop webcam / video / still-image path into that same guidance engine, optional spoken playback of the resulting text, the editable v0.4 enclosure with its render gallery and a v0.5 time-of-flight (ToF) distance-sensor variant, the build kit (bill of materials, electronics, assembly card), documentation of community work and hardware costs, the participant survey with raw data, the fenced Lifelog companion (demo website and five-platform app), and Tactile Math Atlas plate tags for desk use. An ESP32 wearable integration and a certified navigation aid are not part of this release.
 
 The two halves are fenced apart on purpose: the navigation package stores **no frames, audio or location**, and Lifelog — which does store media, on the owner's own hardware — never changes navigation guidance. Neither package imports the other; a CI test enforces it.
 
@@ -189,6 +273,9 @@ Notes on these commands:
 
 <a name="project-timeline"></a>
 
+<details>
+<summary><b>📅 Project timeline and dated updates</b> — from late 2024 to December 2026</summary>
+
 ### Project timeline
 
 Development began in **early 2025** (building started in late 2024); the initial phase spanned nearly a year before the first GitHub publication in December 2025. The project predates this repository: GitHub records the published work, while the earlier building process and community activities are creator-reported history.
@@ -213,6 +300,8 @@ Development began in **early 2025** (building started in late 2024); the initial
 - **2026-11-18** — A fiscal sponsorship application was submitted to HCB (Hack Club's fiscal sponsorship programme). It is **under review and has not been approved**.
 
 The early development dates and community history are provided by the project creator; publication and software milestones are documented in the [commit history](https://github.com/DresdenGman/QuietFrame/commits/main/).
+
+</details>
 
 ### What comes next — the v2 priorities
 
@@ -307,6 +396,9 @@ The survey covers the broader project and the earlier prototype, not the v0.4 en
 
 <a name="outcome-cases"></a>
 
+<details>
+<summary><b>📖 Seven outcome cases</b> — the individual moments behind the numbers</summary>
+
 **Seven outcome cases** — each from a respondent who consented to anonymous quotation, published next to the friction the same person reported ([read them in full](docs/OUTCOME_CASES.md)):
 
 | # | Moment | Helpfulness | Status at survey time | What it shows |
@@ -318,6 +410,8 @@ The survey covers the broader project and the earlier prototype, not the v0.4 en
 | 5 | The badly propped-up bicycle (outdoor warning) | 3/5 | Using it less | The only outdoor near-miss case; its friction points at outdoor audio |
 | 6 | Milk and juice in the fridge (telling similar objects apart) | 4/5 | Still using | Telling apart two cartons that feel almost identical — something touch cannot do |
 | 7 | Listen to it first, then check for myself (independence) | 5/5 | Still using | From "ask my family" to "listen first, then check myself" — "one more way", not a replacement |
+
+</details>
 
 <a name="measured-evaluations"></a>
 
@@ -369,6 +463,9 @@ Observations carry a category and a confidence value, plus fields such as traffi
 
 These rules respond to supplied observations; they do not prove a camera read the scene correctly. Guidance messages, the demo interface and all documentation are in English (a [one-page Chinese guide](docs/README.zh-CN.md) is the single exception). **Data handling:** the demo keeps the latest 100 guidance events in process memory (timestamp, category, confidence, severity, actionability, message text) and clears them on restart; it retains no raw frames, audio, location or device IDs. [Architecture](docs/ARCHITECTURE.md) · [Device gateway](docs/HARDWARE_GATEWAY.md) · [Data boundaries](docs/DATA_BOUNDARIES.md)
 
+<details>
+<summary><b>🧩 Components</b> — what each part of the software does today</summary>
+
 | Component | What it does today |
 |---|---|
 | **FastAPI service** | Validates observations and exposes the demo dashboard, REST endpoints and WebSocket interface |
@@ -381,7 +478,12 @@ These rules respond to supplied observations; they do not prove a camera read th
 
 Setting hardware mode enables the observation endpoint; it does not automatically connect an ESP32, run a vision model or produce speech. Device IDs are used separately, for in-memory rate limiting only. Future camera, recording or cloud integrations have separate data-handling requirements.
 
+</details>
+
 <a name="safety-note"></a>
+
+<details>
+<summary><b>🛡 The low-confidence behaviour code</b> — five rules for when the glasses are unsure</summary>
 
 **The low-confidence behaviour code** ([Safety Note v0.1](docs/SAFETY_NOTE.md)) — *when the glasses are unsure, they must admit "I don't know", never invent instructions:*
 
@@ -395,6 +497,8 @@ Setting hardware mode enables the observation endpoint; it does not automaticall
 
 The navigation guidance never promises safety or independent travel, and the navigation package never records or saves video, audio or location (Lifelog capture, §7, is a separate opt-in package and is not yet wired in); the guidance rules are never changed without first passing a reproducible JSONL replay test.
 
+</details>
+
 ### 6.2 What the glasses are for — and what is implemented
 
 | Workflow | Intended assistance | Current repository scope |
@@ -402,6 +506,7 @@ The navigation guidance never promises safety or independent travel, and the nav
 | **Tactile-paving navigation** | Recognise a path, describe alignment, identify nearby obstacles | Earlier materials describe YOLO segmentation experiments. The current demo handles obstacle observations; it does not implement a complete tactile-path pipeline |
 | **Crosswalk and traffic-light awareness** | Identify a crosswalk; communicate light observations with uncertainty | The engine handles structured crosswalk and red/green/unknown inputs. Live recognition accuracy and safe crossing are not established |
 | **Object search** | Find a named object; give location cues | Earlier materials describe YOLO-E detection and MediaPipe hand cues. Not integrated into the current demo (Lifelog's object finder, §7, covers the memory side) |
+| **Tactile math plates (desk use)** | Hear the tour of a 3D-printed [Tactile Math Atlas](https://github.com/DresdenGman/Tactile-Math-Atlas) plate when its NFC tag is read | `quietframe-tactile`, `/api/tactile/*` and a `/tactile` page speak only the bundled, hash-checked tours of 32 plates; tags are read by a USB reader on the computer (the glasses have no NFC radio). Tag text and UIDs are never spoken, stored or returned, and the guidance rules are unchanged. Not yet tried with a real tag, reader or student — [details](docs/TACTILE_MATH_ATLAS.md) |
 | **Voice interaction** | Ask and receive spoken help without a visual display | Optional local or browser speech reads a guidance sentence aloud. It does not hold a conversation, and low-confidence vision never becomes a spoken command |
 
 <a name="62-the-physical-glasses"></a>
@@ -467,32 +572,7 @@ Its continuous surfaces come from the housing itself: six original exterior skin
 
 *The same geometry rendered in nine filaments. Visualisations only: none of these colourways has been printed on the v0.4 geometry. All nine on one sheet: [contact_sheet.jpg](assets/renders/colours/contact_sheet.jpg).*
 
-<a name="scenes-and-promotional-stills"></a>
-
-**Staged scenes and promotional stills.** Every prop is generic and modelled in the render script; the light comes from simulated sources. None of these documents real use.
-
-<table>
-<tr>
-<td width="33%"><img src="assets/scenes/10_entryway_morning.jpg" alt="The grey v0.4 glasses on an oak hallway console in low morning sun, beside a stoneware tray with two house keys, a plain transit card and a folded white cane" width="100%" /></td>
-<td width="33%"><img src="assets/scenes/11_window_desk.jpg" alt="The grey v0.4 glasses on a desk striped by afternoon sun through slatted blinds, with a phone, a notebook and a mug" width="100%" /></td>
-<td width="33%"><img src="assets/scenes/12_bedside_night.jpg" alt="The matte black v0.4 glasses on a linen-covered bedside table at night in warm lamp light, beside a closed book and a glass of water" width="100%" /></td>
-</tr>
-<tr><td align="center"><sub>Hallway, morning — the white cane is there on purpose: QuietFrame must not replace it</sub></td><td align="center"><sub>Desk by the window, afternoon</sub></td><td align="center"><sub>Bedside, night</sub></td></tr>
-<tr>
-<td><img src="assets/promo/art_slate.jpg" alt="The v0.4 glasses in signal orange PLA on dark cleft slate, lit by a low raking light from behind" width="100%" /></td>
-<td><img src="assets/promo/art_dappled.jpg" alt="The v0.4 glasses in sage PLA on travertine under dappled leaf shadows, seen from above" width="100%" /></td>
-<td><img src="assets/promo/art_palette.jpg" alt="All nine colourways of the v0.4 glasses on three plaster plinth steps" width="100%" /></td>
-</tr>
-<tr><td align="center"><sub>Slate, raking light</sub></td><td align="center"><sub>Travertine under leaves</sub></td><td align="center"><sub>The nine colourways</sub></td></tr>
-<tr>
-<td><img src="assets/scenes/08_everyday_desk.jpg" alt="The grey v0.4 glasses on an oak desk with a phone, a cloth notebook and a mug" width="100%" /></td>
-<td><img src="assets/scenes/09_maker_workbench.jpg" alt="The grey v0.4 glasses on a maker workbench with a textured PEI sheet, a cardboard filament spool and a printed test cube" width="100%" /></td>
-<td><img src="assets/concept/worn-concept-front.jpg" alt="Generated design-study image: a future one-piece enclosure worn, front view" width="49%" /> <img src="assets/concept/worn-concept-side.jpg" alt="Generated design-study image: a future one-piece enclosure worn, side view" width="49%" /></td>
-</tr>
-<tr><td align="center"><sub>Everyday desk</sub></td><td align="center"><sub>Maker workbench</sub></td><td align="center"><sub>Worn concept, front and side</sub></td></tr>
-</table>
-
-*All scenes and stills are Blender renders of the published v0.4 geometry, not photographs, and not records of device use or community activities; the props are generic, not supplied accessories or a brand partnership. The two worn concepts (bottom right) are different: generated design-study images exploring how a future one-piece enclosure could look when worn — not Blender renders, not photographs, and the person shown is not a project participant. The current hardware remains the earlier prototype and the v0.4 enclosure study.*
+*Staged scenes, promotional stills and the two worn concept studies are shown in the [Showcase](#showcase) near the top of this page.*
 
 **More images:** the front, side, top and rear views, layer-line macros, the v0.5 ToF housings, the staged desk and workbench scenes, three lifestyle scenes (hallway, window desk, bedside), three promotional stills, and two worn concept studies (generated design-study images, not photographs of participants) are in the [gallery](docs/GALLERY.md), each with its provenance. [Open the model and inspect the checks →](design/v0.4/README.md)
 
@@ -624,6 +704,9 @@ Lifelog's interfaces are frozen as published contracts — prepared contract-fir
 | **One-pagers** | [Users & community](docs/one-pagers/users.md) · [Admissions](docs/one-pagers/admissions.md) · [Partners](docs/one-pagers/partners.md) |
 | **Chinese** | [One-page Chinese guide](docs/README.zh-CN.md) — the only non-English document in the repository |
 
+<details>
+<summary><b>🖼 Share cards</b> — the current preview, the Lifelog card and the earlier card</summary>
+
 **Share cards** — the current repository preview, the Lifelog card, and the earlier light-design card kept for the record:
 
 <table>
@@ -635,7 +718,12 @@ Lifelog's interfaces are frozen as published contracts — prepared contract-fir
 <tr><td align="center"><sub>Current share image</sub></td><td align="center"><sub>Lifelog card</sub></td><td align="center"><sub>Earlier card (for the record)</sub></td></tr>
 </table>
 
+</details>
+
 **Cite this project:** the archived release is on Zenodo — concept DOI [10.5281/zenodo.23977544](https://doi.org/10.5281/zenodo.23977544) (all versions); citation metadata is in [CITATION.cff](CITATION.cff).
+
+<details>
+<summary><b>🏷 Version labels</b> — package, design, Python, app and project releases in one place</summary>
 
 **Version labels — easy to mix up, so here they are in one place.** They are not one product release, and none of them is a certified assistive device.
 
@@ -646,6 +734,8 @@ Lifelog's interfaces are frozen as published contracts — prepared contract-fir
 | **Python 3.10+** | `requires-python` in `pyproject.toml`; CI tests 3.10, 3.11, 3.12 and 3.13 |
 | **Lifelog app 0.1.1** | The companion app in [`lifelog/app/`](lifelog/app/), versioned independently; installers published as [lifelog-v0.1.0](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.0) and [lifelog-v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1) |
 | **Project release v1.9.1** | Project-level releases of the whole repository: v1.8 (November 2026) first bundled the software demo, laptop camera path, v0.4 design, build kit and feedback report; v1.9 added the first measured camera evaluation, the priced reference build, and replication and battery-test protocols; v1.9.1 added the recorded demo and Zenodo archiving. [v1.9.1 notes](docs/RELEASE_v1.9.1.md) · [v1.9 notes](docs/RELEASE_v1.9.md) · [v1.8 notes](docs/RELEASE_v1.8.md) |
+
+</details>
 
 ## 9. Contributing, license, responsible use
 
