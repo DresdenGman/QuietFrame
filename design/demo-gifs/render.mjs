@@ -6,7 +6,7 @@
 //   design/demo-gifs/encode.sh out/frames-scenes    assets/demo.gif
 //   design/demo-gifs/encode.sh out/frames-recording assets/demo-recording.gif
 //   node design/demo-gifs/render.mjs map out/map
-//   magick out/map/map@2x.png -resize 1920x996 -strip -define png:compression-level=9 assets/project-map.png
+//   magick out/map/map@2x.png -resize 1860x1170 -strip -define png:compression-level=9 assets/project-map.png
 //
 // Playwright is taken from lifelog/web (npm ci there first).
 import { createRequire } from 'node:module';
@@ -50,7 +50,7 @@ if (mode === 'scenes') {
   }
 } else if (mode === 'map') {
   // A still: `out` is the PNG path (drawn at 2x, downscaled by encode step below).
-  const page = await browser.newPage({ viewport: { width: 1600, height: 830 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: 1240, height: 780 }, deviceScaleFactor: 2 });
   await page.goto('file://' + path.join(here, 'project-map.html'));
   await page.screenshot({ path: path.join(out, 'map@2x.png') });
   n = 1;
