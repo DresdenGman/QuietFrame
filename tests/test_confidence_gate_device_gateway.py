@@ -16,7 +16,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from aiglasses.config import Settings
-from aiglasses.guidance import GuidanceEngine, Observation
+from aiglasses.guidance import MESSAGES, GuidanceEngine, Observation
 from aiglasses.service import create_app
 
 # ---------------------------------------------------------------------------
@@ -33,8 +33,8 @@ def test_just_below_the_gate_is_withheld_not_spoken(confidence):
     )
     assert not result.actionable
     assert result.level == "status"
-    assert "不确定" in result.message
-    assert "近距离" not in result.message
+    assert result.message == MESSAGES["low_confidence"]
+    assert "close ahead" not in result.message
 
 
 def test_exactly_at_the_gate_is_actionable():
@@ -45,7 +45,7 @@ def test_exactly_at_the_gate_is_actionable():
     )
     assert result.actionable
     assert result.level == "urgent"
-    assert "近距离" in result.message
+    assert result.message == MESSAGES["near_obstacle"].format(name="行人")
 
 
 @pytest.mark.parametrize("confidence", [0.701, 0.71, 0.99])
@@ -62,8 +62,8 @@ def test_red_light_just_below_the_gate_gives_no_direction():
         Observation("traffic_light", 0.699, light_state="red"), now=0
     )
     assert not result.actionable
-    assert "不确定" in result.message
-    assert "红灯" not in result.message
+    assert result.message == MESSAGES["low_confidence"]
+    assert "Red light" not in result.message
 
 
 def test_red_light_exactly_at_the_gate_is_an_urgent_prompt():
@@ -72,7 +72,7 @@ def test_red_light_exactly_at_the_gate_is_an_urgent_prompt():
     )
     assert result.actionable
     assert result.level == "urgent"
-    assert "红灯" in result.message
+    assert result.message == MESSAGES["traffic_red"]
 
 
 def test_green_light_at_the_gate_still_never_authorizes_crossing():
@@ -82,7 +82,7 @@ def test_green_light_at_the_gate_still_never_authorizes_crossing():
     )
     assert not result.actionable
     assert result.level == "status"
-    assert "无法判断" in result.message
+    assert result.message == MESSAGES["traffic_green"]
 
 
 @pytest.mark.parametrize(
@@ -104,8 +104,8 @@ def test_gate_is_checked_before_distance_validation():
         Observation("obstacle", 0.69, distance_m=-1), now=0
     )
     assert not result.actionable
-    assert "不确定" in result.message
-    assert "距离无效" not in result.message
+    assert result.message == MESSAGES["low_confidence"]
+    assert "distance is invalid" not in result.message
 
 
 # ---------------------------------------------------------------------------
@@ -120,7 +120,7 @@ def test_distance_bearing_obstacle_within_1_5m_is_a_near_warning(distance_m):
     )
     assert result.actionable
     assert result.level == "urgent"
-    assert "近距离" in result.message
+    assert result.message == MESSAGES["near_obstacle"].format(name="路障")
 
 
 @pytest.mark.parametrize("distance_m", [1.51, 2.0, 10.0])
@@ -130,7 +130,7 @@ def test_distance_bearing_obstacle_beyond_1_5m_is_far_not_near(distance_m):
     )
     assert result.actionable
     assert result.level == "navigation"
-    assert "近距离" not in result.message
+    assert "close ahead" not in result.message
 
 
 def test_vision_only_obstacle_at_the_gate_is_far_not_near():
@@ -141,7 +141,7 @@ def test_vision_only_obstacle_at_the_gate_is_far_not_near():
     )
     assert result.actionable
     assert result.level == "navigation"
-    assert "近距离" not in result.message
+    assert "close ahead" not in result.message
 
 
 def test_distance_does_not_turn_a_crosswalk_into_a_near_warning():
@@ -152,8 +152,8 @@ def test_distance_does_not_turn_a_crosswalk_into_a_near_warning():
     )
     assert result.actionable
     assert result.level == "navigation"
-    assert "人行横道" in result.message
-    assert "近距离" not in result.message
+    assert result.message == MESSAGES["crosswalk"]
+    assert "close ahead" not in result.message
 
 
 def test_distance_does_not_turn_a_red_light_into_a_near_warning():
@@ -162,8 +162,8 @@ def test_distance_does_not_turn_a_red_light_into_a_near_warning():
     )
     assert result.actionable
     assert result.level == "urgent"
-    assert "红灯" in result.message
-    assert "近距离" not in result.message
+    assert result.message == MESSAGES["traffic_red"]
+    assert "close ahead" not in result.message
 
 
 # ---------------------------------------------------------------------------
@@ -193,7 +193,7 @@ def test_well_formed_near_obstacle_report_is_accepted():
     body = response.json()
     assert body["level"] == "urgent"
     assert body["actionable"] is True
-    assert "近距离" in body["message"]
+    assert body["message"] == MESSAGES["near_obstacle"].format(name="路障")
     assert body["event"]["kind"] == "obstacle"
     assert body["event"]["confidence"] == 0.9
     assert body["event"]["actionable"] is True
@@ -221,7 +221,7 @@ def test_well_formed_low_confidence_report_is_accepted_but_not_actionable():
     body = response.json()
     assert body["actionable"] is False
     assert body["level"] == "status"
-    assert "不确定" in body["message"]
+    assert body["message"] == MESSAGES["low_confidence"]
 
 
 def test_well_formed_report_at_the_gate_is_actionable():
@@ -245,7 +245,7 @@ def test_well_formed_vision_only_report_is_far_not_near():
     body = response.json()
     assert body["actionable"] is True
     assert body["level"] == "navigation"
-    assert "近距离" not in body["message"]
+    assert "close ahead" not in body["message"]
 
 
 def test_well_formed_green_light_report_is_not_actionable():
@@ -257,7 +257,7 @@ def test_well_formed_green_light_report_is_not_actionable():
     assert response.status_code == 200
     body = response.json()
     assert body["actionable"] is False
-    assert "无法判断" in body["message"]
+    assert body["message"] == MESSAGES["traffic_green"]
 
 
 def test_label_at_the_80_character_limit_is_accepted():
