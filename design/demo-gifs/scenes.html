@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>QuietFrame demo animation (frame source)</title>
+<!--
+  Frame source for assets/demo.gif. render.mjs calls setFrame(t) for each frame
+  and screenshots the page at 960x600. Messages, levels and confidences are the
+  GuidanceEngine output for the dashboard's four demo scenarios
+  (/api/demo/scenarios); render.mjs checks them against the running service.
+-->
+<style>
+  :root {
+    --bg: #f4f7fb; --surface: #fff; --border: #d3deec; --text: #0d1b2e; --muted: #3f526b;
+    --accent: #1d5fb8; --ok: #0f8a5f; --warn: #9a6400; --warn-soft: #e0a526; --danger: #b4361a;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(circle at 12% 8%, #dbe8ff 0, transparent 38%),
+      radial-gradient(circle at 92% 96%, #d9f0ee 0, transparent 34%),
+      var(--bg);
+    padding: 34px 40px 0;
+  }
+  header { display: flex; align-items: center; justify-content: space-between; height: 30px; }
+  .kicker { font-size: 13px; font-weight: 800; letter-spacing: .16em; color: var(--accent); }
+  .steps { display: flex; gap: 8px; }
+  .step { width: 30px; height: 6px; border-radius: 3px; background: #cdd9ea; overflow: hidden; }
+  .step i { display: block; height: 100%; width: 0; background: var(--accent); }
+
+  .card {
+    margin-top: 22px; height: 452px; display: grid; grid-template-columns: 340px 1fr;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
+    box-shadow: 0 18px 40px -24px rgba(13, 27, 46, .35);
+  }
+  .art { position: relative; background: #fff0eb; transition: none; }
+  .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .scene-art { opacity: 0; }
+
+  .body { padding: 34px 38px 30px; display: flex; flex-direction: column; }
+  .tag { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--muted); }
+  .obs { margin-top: 8px; font: 600 15px/1.4 ui-monospace, "SF Mono", Menlo, monospace; color: var(--text); }
+
+  .meter { margin-top: 18px; position: relative; height: 44px; }
+  .track { position: absolute; left: 0; right: 0; top: 8px; height: 12px; border-radius: 6px; background: #e6edf6; }
+  .fill { position: absolute; left: 0; top: 8px; height: 12px; border-radius: 6px; width: 0; background: var(--ok); }
+  .gate { position: absolute; left: 70%; top: 0; width: 2px; height: 28px; background: var(--text); }
+  .gate-label { position: absolute; left: 70%; top: 28px; transform: translateX(-50%); font-size: 11.5px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .value { position: absolute; top: 28px; font-size: 11.5px; font-weight: 700; transform: translateX(-50%); white-space: nowrap; }
+
+  .divider { margin: 18px 0 16px; height: 1px; background: var(--border); }
+  .msg { font-size: 29px; line-height: 1.28; font-weight: 750; letter-spacing: -.01em; min-height: 112px; }
+  .chips { margin-top: 14px; display: flex; gap: 10px; }
+  .chip { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; padding: 7px 12px; border-radius: 999px; border: 1.5px solid currentColor; }
+  .note { margin-top: auto; font-size: 13.5px; color: var(--muted); }
+
+  footer { display: flex; justify-content: space-between; margin-top: 16px; font-size: 12.5px; color: var(--muted); }
+  footer b { color: var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">QUIETFRAME · GUIDANCE DEMO</div>
+  <div class="steps"><div class="step"><i></i></div><div class="step"><i></i></div><div class="step"><i></i></div><div class="step"><i></i></div></div>
+</header>
+
+<section class="card">
+  <div class="art" id="art">
+    <!-- 1. red light -->
+    <svg class="scene-art" viewBox="0 0 340 452" aria-hidden="true">
+      <circle id="glow" cx="170" cy="128" r="62" fill="#ff6a4d" opacity=".25" />
+      <rect x="118" y="70" width="104" height="250" rx="26" fill="#0d1b2e" />
+      <circle cx="170" cy="128" r="30" fill="#ff5a3c" />
+      <circle cx="170" cy="196" r="30" fill="#33425a" />
+      <circle cx="170" cy="264" r="30" fill="#33425a" />
+      <rect x="164" y="320" width="12" height="70" fill="#0d1b2e" />
+    </svg>
+    <!-- 2. obstacle 1.1 m -->
+    <svg class="scene-art" viewBox="0 0 340 452" aria-hidden="true">
+      <path d="M40 392 L150 150 M300 392 L190 150" stroke="#c9b3aa" stroke-width="3" fill="none" />
+      <g>
+        <rect x="90" y="150" width="160" height="40" rx="6" fill="#fff" stroke="#0d1b2e" stroke-width="4" />
+        <path d="M106 150 l-22 40 M146 150 l-22 40 M186 150 l-22 40 M226 150 l-22 40 M262 162 l-16 28" stroke="#b4361a" stroke-width="14" clip-path="url(#bar)" />
+        <clipPath id="bar"><rect x="92" y="152" width="156" height="36" rx="4" /></clipPath>
+        <rect x="104" y="190" width="8" height="66" fill="#0d1b2e" /><rect x="228" y="190" width="8" height="66" fill="#0d1b2e" />
+      </g>
+      <g id="dim">
+        <path d="M170 268 L170 370" stroke="#0d1b2e" stroke-width="3" stroke-dasharray="7 6" />
+        <path d="M160 280 L170 266 L180 280" stroke="#0d1b2e" stroke-width="3" fill="none" />
+        <rect x="186" y="300" width="70" height="36" rx="18" fill="#0d1b2e" />
+        <text x="221" y="324" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="system-ui, -apple-system, sans-serif">1.1 m</text>
+        <circle cx="170" cy="380" r="10" fill="#1d5fb8" />
+      </g>
+    </svg>
+    <!-- 3. crosswalk -->
+    <svg class="scene-art" viewBox="0 0 340 452" aria-hidden="true">
+      <g fill="#fff" stroke="#9fb6d6" stroke-width="2">
+        <path d="M128 110 L212 110 L216 132 L124 132 Z" />
+        <path d="M119 156 L221 156 L227 184 L113 184 Z" />
+        <path d="M107 212 L233 212 L241 248 L99 248 Z" />
+        <path d="M92 280 L248 280 L258 326 L82 326 Z" />
+        <path d="M72 358 L268 358 L280 412 L60 412 Z" />
+      </g>
+      <g id="heading">
+        <path d="M170 300 L170 92" stroke="#1d5fb8" stroke-width="7" stroke-linecap="round" />
+        <path d="M148 116 L170 88 L192 116" stroke="#1d5fb8" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </svg>
+    <!-- 4. low confidence -->
+    <svg class="scene-art" viewBox="0 0 340 452" aria-hidden="true">
+      <circle id="ring" cx="170" cy="200" r="96" fill="none" stroke="#e0a526" stroke-width="5" stroke-dasharray="14 12" />
+      <circle cx="170" cy="200" r="70" fill="#f3e2b8" opacity=".55" />
+      <text x="170" y="236" text-anchor="middle" font-size="104" font-weight="800" fill="#9a6400" font-family="system-ui, -apple-system, sans-serif">?</text>
+      <text x="170" y="350" text-anchor="middle" font-size="18" font-weight="800" fill="#9a6400" font-family="system-ui, -apple-system, sans-serif">0.40 &lt; gate 0.70</text>
+    </svg>
+  </div>
+
+  <div class="body">
+    <div class="tag">INPUT · SAMPLE OBSERVATION</div>
+    <div class="obs" id="obs"></div>
+    <div class="meter">
+      <div class="track"></div><div class="fill" id="fill"></div>
+      <div class="gate"></div><div class="gate-label">gate 0.70</div>
+      <div class="value" id="value"></div>
+    </div>
+    <div class="divider"></div>
+    <div class="tag">OUTPUT · GUIDANCE ENGINE</div>
+    <div class="msg" id="msg" style="margin-top:8px"></div>
+    <div class="chips" id="chips"></div>
+    <div class="note" id="note"></div>
+  </div>
+</section>
+
+<footer><span>Sample observations · <b>real guidance engine output</b></span><span>Below the gate: never a command</span></footer>
+
+<script>
+const SCENES = [
+  { obs: 'traffic_light · light_state=red', conf: 0.96, bg: '#fff0eb',
+    msg: 'Red light. Please stop and wait.', level: ['URGENT', '#b4361a'], act: true,
+    note: 'Passed the 0.70 gate, so it is issued as guidance.' },
+  { obs: 'obstacle · roadblock · distance_m=1.1', conf: 0.89, bg: '#fff0eb',
+    msg: 'Roadblock close ahead. Slow down and steer around it.', level: ['URGENT', '#b4361a'], act: true,
+    note: 'Confident and within 1.5 m, so it is a near-obstacle warning.' },
+  { obs: 'crosswalk', conf: 0.85, bg: '#edf4ff',
+    msg: 'Crosswalk detected. Keep your heading and confirm the signal.', level: ['NAVIGATION', '#1d5fb8'], act: true,
+    note: 'Navigation guidance only: the signal still has to be confirmed.' },
+  { obs: 'obstacle · unknown object · distance_m=0.5', conf: 0.40, bg: '#fff7e6',
+    msg: 'The situation ahead is uncertain. Please check carefully.', level: ['STATUS', '#9a6400'], act: false,
+    note: 'Below the gate, the distance is not used and nothing is commanded.' },
+];
+const SCENE_LEN = 3.6;
+window.TOTAL = SCENES.length * SCENE_LEN;
+window.SCENES = SCENES;
+const $ = (id) => document.getElementById(id);
+const arts = [...document.querySelectorAll('.scene-art')];
+const steps = [...document.querySelectorAll('.step i')];
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+let shown = -1;
+
+window.setFrame = (t) => {
+  const i = Math.min(SCENES.length - 1, Math.floor(t / SCENE_LEN));
+  const u = t - i * SCENE_LEN;              // time inside the scene
+  const s = SCENES[i];
+  if (shown !== i) {
+    shown = i;
+    $('obs').textContent = s.obs;
+    $('msg').textContent = '“' + s.msg + '”';
+    $('note').textContent = s.note;
+    $('art').style.background = s.bg;
+    $('chips').innerHTML =
+      `<span class="chip" style="color:${s.level[1]}">${s.level[0]}</span>` +
+      (s.act ? `<span class="chip" style="color:#0f8a5f">✓ ACTIONABLE</span>`
+             : `<span class="chip" style="color:#9a6400">NOT A COMMAND</span>`);
+  }
+  // scene fade in / out
+  const vis = Math.min(ease(u / 0.35), 1 - ease((u - (SCENE_LEN - 0.3)) / 0.3));
+  document.querySelector('.body').style.opacity = vis;
+  arts.forEach((a, k) => { a.style.opacity = k === i ? vis : 0; });
+  // confidence bar
+  const f = ease((u - 0.35) / 0.7) * s.conf;
+  const above = s.conf >= 0.70;
+  $('fill').style.width = (f * 100) + '%';
+  $('fill').style.background = above ? '#0f8a5f' : '#e0a526';
+  $('value').style.left = Math.max(4, f * 100) + '%';
+  $('value').style.color = above ? '#0f8a5f' : '#9a6400';
+  $('value').textContent = f.toFixed(2);
+  $('value').style.opacity = clamp((u - 0.4) / 0.2);
+  // value label must not sit on the gate label
+  $('value').style.top = Math.abs(f - 0.70) < 0.09 ? '-18px' : '28px';
+  // output
+  const m = ease((u - 1.1) / 0.45);
+  $('msg').style.opacity = m; $('msg').style.transform = `translateY(${(1 - m) * 8}px)`;
+  const c = ease((u - 1.45) / 0.35);
+  $('chips').style.opacity = c; $('note').style.opacity = c;
+  // per-scene art motion
+  const glow = document.getElementById('glow');
+  glow.setAttribute('r', 58 + 8 * Math.sin(u * 4));
+  document.getElementById('dim').style.opacity = clamp((u - 0.6) / 0.4);
+  document.getElementById('heading').style.transform = `translateY(${(1 - ease((u - 0.5) / 0.8)) * 26}px)`;
+  document.getElementById('heading').style.opacity = clamp((u - 0.5) / 0.4);
+  document.getElementById('ring').setAttribute('stroke-dashoffset', -u * 18);
+  // progress steps
+  steps.forEach((el, k) => { el.style.width = (k < i ? 100 : k === i ? clamp(u / SCENE_LEN) * 100 : 0) + '%'; });
+};
+setFrame(1.9);
+</script>
+</body>
+</html>

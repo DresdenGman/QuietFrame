@@ -140,7 +140,7 @@ Commercial AI glasses cost hundreds or thousands of dollars, and most AI systems
 | **Honesty mechanism** | **0.70 confidence gate** — below it, the output is "uncertain", never a command | **Evidence rule** — an answer cites a timestamped record; weak evidence is labelled *uncertain*; a gap is stated, never filled in |
 | **Status** | Runnable guidance demo in this repository; earlier hardware prototype built, donated and used (§6, §5) | Demo website and app over **fictional showcase data**; API and storage contracts frozen (§7) |
 
-<img src="assets/project-map.png" alt="Project map: QuietFrame — why (under $35 to build, honest about uncertainty), navigation (0.70 confidence gate; says uncertain, never guesses), Lifelog (all-day memory, answers with evidence), evidence (20 units donated, 64 users, 85 responses), open source (full build guide, parts list US$32.29)" width="860" />
+<img src="assets/project-map.png" alt="Project map. QuietFrame: affordable AI glasses that admit uncertainty instead of guessing. One rule: always say how sure it is; not sure enough means uncertain, never a guess. It branches into the navigation glasses (perception: below 0.70 confidence, uncertain, never a command; today a runnable demo and an earlier prototype donated and used) and Lifelog (memory: answers cite a timestamped record and gaps are stated; today a demo site and app over fictional showcase data), fenced apart. Below: under $35 to build in the US (US$32.29 itemised); 20 units donated, 64 users, 85 responses; 3 communities taught, build guide, OSHWA US002879" width="860" />
 
 *The whole project on one map. Every number on it is detailed and sourced in [§5](#5-evidence).*
 
@@ -183,16 +183,16 @@ The runnable core is the **observation-to-guidance** step. Demo mode needs no ca
 
 <table>
 <tr>
-<td width="50%"><img src="assets/demo.gif" alt="Animation cycling through the demo's four scenes: a red light — 'Red light. Please stop and wait.'; an obstacle close ahead — 'Slow down and steer around it.'; a crosswalk — 'Keep your heading and confirm the signal.'; and a low-confidence detection — 'The situation ahead is uncertain', explicitly not a command" width="100%" /></td>
-<td width="50%"><img src="assets/demo-recording.gif" alt="Screen recording of a live run of the demo dashboard: sample observations sent through the guidance engine and the resulting guidance shown with its confidence" width="100%" /></td>
+<td width="50%"><img src="assets/demo.gif" alt="Animation of the demo's four sample observations, each shown with its confidence against the 0.70 gate and the guidance engine's output: a red light at 0.96 — 'Red light. Please stop and wait.', urgent and actionable; a roadblock 1.1 m ahead at 0.89 — 'Roadblock close ahead. Slow down and steer around it.', urgent and actionable; a crosswalk at 0.85 — 'Crosswalk detected. Keep your heading and confirm the signal.', navigation; an unknown object at 0.40 — 'The situation ahead is uncertain. Please check carefully.', marked not a command" width="100%" /></td>
+<td width="50%"><img src="assets/demo-recording.gif" alt="Screen recording of the demo dashboard: the four scene buttons are clicked in turn and the guidance engine's answer appears below each with its confidence bar; a second red-light click inside the 3-second cooldown shows 'Repeated message suppressed'" width="100%" /></td>
 </tr>
 <tr>
-<td align="center"><sub>The included demo in four scenes</sub></td>
-<td align="center"><sub>A screen recording of a live run</sub></td>
+<td align="center"><sub><b>The four demo scenes</b> — input, confidence against the 0.70 gate, and the engine's exact output</sub></td>
+<td align="center"><sub><b>A live run of the dashboard</b> — the same four scenes, then a repeat suppressed inside the cooldown</sub></td>
 </tr>
 </table>
 
-*Left: the included demo in four scenes — sample observations and the guidance engine's actual answers. The last scene is the point of the project — a low-confidence detection is surfaced as uncertainty, never as a command. Right: an unedited screen recording of a live run through the dashboard.*
+*Left: the included demo in four scenes — sample observations and the guidance engine's actual answers. The last scene is the point of the project — a low-confidence detection is surfaced as uncertainty, never as a command. Right: a scripted run of the dashboard recorded in a headless browser, with the pointer drawn in; the frames are not edited afterwards. Both are rebuilt by [design/demo-gifs](design/demo-gifs/render.mjs).*
 
 ```bash
 git clone https://github.com/DresdenGman/QuietFrame.git
