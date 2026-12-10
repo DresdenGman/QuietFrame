@@ -3,6 +3,14 @@
 Project-level releases are described in `docs/RELEASE_*.md`. This file records
 changes since the last release.
 
+## Unreleased — front-page demo GIFs (December 2026)
+
+- `assets/demo.gif` and `assets/demo-recording.gif` redrawn at 960x600 in the dashboard's light theme.
+  The scene animation shows each sample observation, its confidence against the 0.70 gate and the
+  engine's output; `design/demo-gifs/render.mjs` checks every message against the running service
+  before drawing. The recording is a real run of the dashboard, ending with a repeat suppressed
+  inside the 3 s cooldown. Sources and commands: `design/demo-gifs/`.
+
 ## Unreleased — README accuracy pass (December 2026)
 
 - README, `docs/V2_PRIORITIES.md` and `docs/SAFETY_NOTE.md` no longer say the

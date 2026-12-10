@@ -183,12 +183,12 @@ The runnable core is the **observation-to-guidance** step. Demo mode needs no ca
 
 <table>
 <tr>
-<td width="50%"><img src="assets/demo.gif" alt="Animation cycling through the demo's four scenes: a red light — 'Red light. Please stop and wait.'; an obstacle close ahead — 'Slow down and steer around it.'; a crosswalk — 'Keep your heading and confirm the signal.'; and a low-confidence detection — 'The situation ahead is uncertain', explicitly not a command" width="100%" /></td>
-<td width="50%"><img src="assets/demo-recording.gif" alt="Screen recording of a live run of the demo dashboard: sample observations sent through the guidance engine and the resulting guidance shown with its confidence" width="100%" /></td>
+<td width="50%"><img src="assets/demo.gif" alt="Animation of the demo's four sample observations, each shown with its confidence against the 0.70 gate and the guidance engine's output: a red light at 0.96 — 'Red light. Please stop and wait.', urgent and actionable; a roadblock 1.1 m ahead at 0.89 — 'Roadblock close ahead. Slow down and steer around it.', urgent and actionable; a crosswalk at 0.85 — 'Crosswalk detected. Keep your heading and confirm the signal.', navigation; an unknown object at 0.40 — 'The situation ahead is uncertain. Please check carefully.', marked not a command" width="100%" /></td>
+<td width="50%"><img src="assets/demo-recording.gif" alt="Screen recording of the demo dashboard: the four scene buttons are clicked in turn and the guidance engine's answer appears below each with its confidence bar; a second red-light click inside the 3-second cooldown shows 'Repeated message suppressed'" width="100%" /></td>
 </tr>
 <tr>
-<td align="center"><sub>The included demo in four scenes</sub></td>
-<td align="center"><sub>A screen recording of a live run</sub></td>
+<td align="center"><sub><b>The four demo scenes</b> — input, confidence against the 0.70 gate, and the engine's exact output</sub></td>
+<td align="center"><sub><b>A live run of the dashboard</b> — the same four scenes, then a repeat suppressed inside the cooldown</sub></td>
 </tr>
 </table>
 
