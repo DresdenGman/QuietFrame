@@ -192,7 +192,7 @@ The runnable core is the **observation-to-guidance** step. Demo mode needs no ca
 </tr>
 </table>
 
-*Left: the included demo in four scenes — sample observations and the guidance engine's actual answers. The last scene is the point of the project — a low-confidence detection is surfaced as uncertainty, never as a command. Right: an unedited screen recording of a live run through the dashboard.*
+*Left: the included demo in four scenes — sample observations and the guidance engine's actual answers. The last scene is the point of the project — a low-confidence detection is surfaced as uncertainty, never as a command. Right: a scripted run of the dashboard recorded in a headless browser, with the pointer drawn in; the frames are not edited afterwards. Both are rebuilt by [design/demo-gifs](design/demo-gifs/render.mjs).*
 
 ```bash
 git clone https://github.com/DresdenGman/QuietFrame.git
