@@ -94,8 +94,6 @@ Under US$35 in parts with a full build guide; outreach in four communities and m
 
 ## Showcase
 
-Every prop is generic and modelled in the render script; the light comes from simulated sources. None of these documents real use.
-
 <a name="scenes-and-promotional-stills"></a>
 
 Every prop is generic and modelled in the render script; the light comes from simulated sources. None of these documents real use.
