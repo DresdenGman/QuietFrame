@@ -45,7 +45,7 @@ DASHBOARD_HEADERS = {
 }
 
 try:
-    PACKAGE_VERSION = version("ai-glasses-navigation-prototype")
+    PACKAGE_VERSION = version("quietframe")
 except PackageNotFoundError:  # pragma: no cover - running from a source tree without install
     PACKAGE_VERSION = "0.1.0"
 

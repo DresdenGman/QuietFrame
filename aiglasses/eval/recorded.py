@@ -886,7 +886,7 @@ def _base_metadata(*, status: str, reason: str) -> dict:
         "reason": reason,
         "command": "python -m aiglasses.eval.recorded",
         "honesty": RECORDED_HONESTY,
-        "package_name": "ai-glasses-navigation-prototype",
+        "package_name": "quietframe",
         "package_version": _package_version(),
         "design_version": _design_version(),
         "python": platform.python_version(),

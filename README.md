@@ -729,7 +729,7 @@ Lifelog's interfaces are frozen as published contracts — prepared contract-fir
 
 | Label | Meaning |
 |---|---|
-| **Package 0.1.0** | `ai-glasses-navigation-prototype` in [`pyproject.toml`](pyproject.toml), also shown in the API metadata — the runnable guidance demo |
+| **Package 0.1.0** | `quietframe` in [`pyproject.toml`](pyproject.toml), also shown in the API metadata — the runnable guidance demo |
 | **Design v0.4** | The Continuous Facets enclosure study ([`design/LATEST.json`](design/LATEST.json) records `0.4.0` for the geometry and its renders, not for the Python package) |
 | **Python 3.10+** | `requires-python` in `pyproject.toml`; CI tests 3.10, 3.11, 3.12 and 3.13 |
 | **Lifelog app 0.1.1** | The companion app in [`lifelog/app/`](lifelog/app/), versioned independently; installers published as [lifelog-v0.1.0](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.0) and [lifelog-v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1) |

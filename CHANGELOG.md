@@ -9,6 +9,9 @@ changes since the last release.
   the repository.
 - README §6.2 states the current demo scope directly for tactile-paving
   navigation and object search.
+- The Python distribution is named `quietframe` in `pyproject.toml`, the API
+  metadata and the evaluation reports. The import package, the environment
+  variables and the documented commands are unchanged.
 
 ## Unreleased — License change (2026-12-11)
 

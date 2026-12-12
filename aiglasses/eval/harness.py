@@ -598,7 +598,7 @@ def _metadata(manifest: dict, min_confidence: float, cooldown_seconds: float) ->
         "labels_schema_version": manifest["schema_version"],
         "fixture_id": manifest.get("fixture_id"),
         "fixture_path": manifest.get("_source_path"),
-        "package_name": "ai-glasses-navigation-prototype",
+        "package_name": "quietframe",
         "package_version": _package_version(),
         "design_version": _design_version(),
         "python": platform.python_version(),
@@ -621,7 +621,7 @@ def _metadata(manifest: dict, min_confidence: float, cooldown_seconds: float) ->
 
 def _package_version() -> str:
     try:
-        return version("ai-glasses-navigation-prototype")
+        return version("quietframe")
     except PackageNotFoundError:
         return "0.1.0"
 
