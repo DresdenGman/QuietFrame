@@ -1,4 +1,4 @@
-**Open-source AI navigation glasses under US$35 that say what they see — and say "uncertain" instead of guessing.**
+**Open-source QuietFrame glasses under US$35 that say what they see — and say "uncertain" instead of guessing.**
 
 ## What this is
 

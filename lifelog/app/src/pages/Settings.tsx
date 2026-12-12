@@ -39,7 +39,7 @@ export default function Settings() {
       <section className="plate">
         <h3 className="serif" style={{ fontSize: "1.3rem", marginBottom: 8 }}>About</h3>
         <p style={{ marginBottom: 8 }}>
-          Lifelog is the companion app for the AI navigation glasses: it turns frame captures and watch audio into an archive you can replay, search, and trust — because it admits what it doesn't know.
+          Lifelog is the companion app for the QuietFrame glasses: it turns frame captures and watch audio into an archive you can replay, search, and trust — because it admits what it doesn't know.
         </p>
         <p style={{ marginBottom: 8 }}>
           <strong>Prototype statement.</strong>{" "}
