@@ -1,7 +1,7 @@
 {
-  "schema": "aiglasses.lifelog.sample_day",
+  "schema": "quietframe.lifelog.sample_day",
   "version": 1,
-  "contract": "aiglasses.lifelog.v1",
+  "contract": "quietframe.lifelog.v1",
   "synthetic": true,
   "notice": "SYNTHETIC SAMPLE DAY. Every person, voice, place, conversation and image in this folder is invented for demonstration. Nothing was recorded from a real person. Images are illustrations, not photographs of real places.",
   "license": "MIT (same as repository)",

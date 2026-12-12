@@ -1,5 +1,5 @@
 {
-  "schema": "aiglasses.lifelog.showcase_answers",
+  "schema": "quietframe.lifelog.showcase_answers",
   "version": 1,
   "locale": "en",
   "provider": "precomputed",

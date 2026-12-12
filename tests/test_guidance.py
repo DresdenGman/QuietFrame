@@ -1,6 +1,6 @@
 import pytest
 
-from aiglasses.guidance import GuidanceEngine, Observation
+from quietframe.guidance import GuidanceEngine, Observation
 
 
 def test_red_light_is_an_actionable_urgent_prompt():

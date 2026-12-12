@@ -15,9 +15,9 @@ Intended repo path: tests/test_confidence_gate_device_gateway.py
 import pytest
 from fastapi.testclient import TestClient
 
-from aiglasses.config import Settings
-from aiglasses.guidance import MESSAGES, GuidanceEngine, Observation
-from aiglasses.service import create_app
+from quietframe.config import Settings
+from quietframe.guidance import MESSAGES, GuidanceEngine, Observation
+from quietframe.service import create_app
 
 # ---------------------------------------------------------------------------
 # 1. The 0.70 confidence gate

@@ -45,11 +45,11 @@ nfc = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["aiglasses*"]
+include = ["quietframe*", "aiglasses*"]
 
 [tool.setuptools.package-data]
-"aiglasses.eval" = ["fixtures/*.json"]
-"aiglasses" = ["data/tactile_atlas/*.json", "data/tactile_atlas/*.md", "data/tactile_atlas/scripts/*.txt"]
+"quietframe.eval" = ["fixtures/*.json"]
+"quietframe" = ["data/tactile_atlas/*.json", "data/tactile_atlas/*.md", "data/tactile_atlas/scripts/*.txt"]
 
 [project.urls]
 Homepage = "https://github.com/DresdenGman/QuietFrame"
@@ -57,9 +57,9 @@ Demo = "https://dresdengman.github.io/QuietFrame/"
 Issues = "https://github.com/DresdenGman/QuietFrame/issues"
 
 [project.scripts]
-quietframe-replay = "aiglasses.replay:main"
-quietframe-live = "aiglasses.live:main"
-quietframe-tactile = "aiglasses.tactile_cli:main"
+quietframe-replay = "quietframe.replay:main"
+quietframe-live = "quietframe.live:main"
+quietframe-tactile = "quietframe.tactile_cli:main"
 
 [tool.ruff]
 line-length = 120

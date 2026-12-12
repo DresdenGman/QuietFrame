@@ -215,30 +215,30 @@ Then open the [local dashboard](http://127.0.0.1:8081/) or the [interactive API 
 <summary><b>More commands</b> — replay, tests, evaluation, live camera, speech</summary>
 
 ```bash
-python -m aiglasses.replay demo/events.jsonl        # replay the included observations
+python -m quietframe.replay demo/events.jsonl        # replay the included observations
 python -m pip install -r requirements-dev.txt       # dev + test tooling
 python -m pip install -e '.[vision]'                # optional camera path
 python -m pytest
-python -m aiglasses.eval                            # synthetic lamp eval — not a street test
-python -m aiglasses.eval.recorded                   # local clip scoring; skips without a labelled private set
+python -m quietframe.eval                            # synthetic lamp eval — not a street test
+python -m quietframe.eval.recorded                   # local clip scoring; skips without a labelled private set
 ```
 
 Optional live path (still a research prototype; low confidence never becomes a command, distance is never invented):
 
 ```bash
-python -m aiglasses.live --synthetic
-python -m aiglasses.live --source 0                 # webcam, or a path to a video file
+python -m quietframe.live --synthetic
+python -m quietframe.live --source 0                 # webcam, or a path to a video file
 python -m pip install -e '.[audio]'
-python -m aiglasses.live --synthetic --tts pyttsx3  # spoken output, off unless requested
+python -m quietframe.live --synthetic --tts pyttsx3  # spoken output, off unless requested
 ```
 
 Notes on these commands:
 
 - `requirements-dev.txt` is the same install as `python -m pip install -e '.[dev]'` (pytest and httpx). It is not required to start the demo. Camera tests also need the `vision` extra; the pair is `python -m pip install -e '.[dev,vision]'`.
-- The test suite uses synthetic frames and does not download weights. `python -m aiglasses.eval` locks the synthetic lamp counts; `python -m aiglasses.eval.recorded` skips unless `data/private_eval/labels.json` is present on that machine. Consent, redaction and the private-clip flags are in [RECORDED_EVAL.md](docs/RECORDED_EVAL.md).
+- The test suite uses synthetic frames and does not download weights. `python -m quietframe.eval` locks the synthetic lamp counts; `python -m quietframe.eval.recorded` skips unless `data/private_eval/labels.json` is present on that machine. Consent, redaction and the private-clip flags are in [RECORDED_EVAL.md](docs/RECORDED_EVAL.md).
 - The dashboard can also send one camera frame or one image once the vision extra is installed.
 - Speech stays off unless you install the audio extra and pass `--tts edge` or `--tts pyttsx3`, or enable the browser-speech checkbox. `edge-tts` sends the guidance sentence — not the picture — to Microsoft's online speech service; do not enable it if that sentence should stay on the machine.
-- The current entry point is `main.py`, with the implementation under `aiglasses/`. Earlier prototype instructions that refer to other entry points describe a different stage of the project.
+- The current entry point is `main.py`, with the implementation under `quietframe/`. Earlier prototype instructions that refer to other entry points describe a different stage of the project.
 
 </details>
 

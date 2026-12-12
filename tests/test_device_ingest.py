@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
-from aiglasses.config import Settings
-from aiglasses.service import create_app
+from quietframe.config import Settings
+from quietframe.service import create_app
 
 PAYLOAD = {"kind": "traffic_light", "confidence": 0.96, "light_state": "red"}
 

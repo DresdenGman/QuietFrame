@@ -17,10 +17,10 @@ from types import SimpleNamespace
 import pytest
 from fastapi.testclient import TestClient
 
-from aiglasses import tactile
-from aiglasses.config import Settings
-from aiglasses.service import create_app
-from aiglasses.tactile import (
+from quietframe import tactile
+from quietframe.config import Settings
+from quietframe.service import create_app
+from quietframe.tactile import (
     REPEAT_SECONDS,
     UNKNOWN_SECONDS,
     UNKNOWN_SENTENCE,
@@ -31,10 +31,10 @@ from aiglasses.tactile import (
     TourState,
     read_payload,
 )
-from aiglasses.tactile_cli import main as cli_main
+from quietframe.tactile_cli import main as cli_main
 
 ROOT = Path(__file__).resolve().parents[1]
-BUNDLE = ROOT / "aiglasses" / "data" / "tactile_atlas"
+BUNDLE = ROOT / "quietframe" / "data" / "tactile_atlas"
 
 # Pinned in the Atlas repo too (tests/test_tags.py). Change both or neither.
 EXTERNAL_TYPE = "dresdengman.github.io:tma1"
@@ -405,7 +405,7 @@ def test_cli_list_plate_payload_and_exit_codes():
 
 
 def test_cli_reader_without_nfcpy_explains_the_extra(monkeypatch):
-    monkeypatch.setattr("aiglasses.tactile_cli._nfc_module", lambda: None)
+    monkeypatch.setattr("quietframe.tactile_cli._nfc_module", lambda: None)
     err = io.StringIO()
     assert cli_main(["--reader", "usb"], out=io.StringIO(), err=err, sink=RecordingSink()) == 2
     assert "[nfc]" in err.getvalue()
@@ -462,7 +462,7 @@ def test_cli_reports_a_missing_reader():
 
 def test_guidance_modules_do_not_know_about_tags():
     for name in ("guidance.py", "pipeline.py", "vision.py"):
-        assert "tactile" not in (ROOT / "aiglasses" / name).read_text()
+        assert "tactile" not in (ROOT / "quietframe" / name).read_text()
 
 
 def test_doc_states_what_is_not_built_or_tested():

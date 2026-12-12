@@ -2,13 +2,13 @@
 
 **215 labeled driving frames · 321 annotated traffic lights · the production heuristic, untuned**
 
-The 2026 participant survey ([FEEDBACK.md](FEEDBACK.md)) put inaccurate prompts first among reported problems: 48% of the people who had used the glasses named them, and "more accurate prompts" was the single most-chosen improvement. Until now that complaint had no measured counterpart. This page is the first check of the laptop camera path — the OpenCV lamp heuristic in `aiglasses/vision.py` — against real, independently labeled road images.
+The 2026 participant survey ([FEEDBACK.md](FEEDBACK.md)) put inaccurate prompts first among reported problems: 48% of the people who had used the glasses named them, and "more accurate prompts" was the single most-chosen improvement. Until now that complaint had no measured counterpart. This page is the first check of the laptop camera path — the OpenCV lamp heuristic in `quietframe/vision.py` — against real, independently labeled road images.
 
 The headline result is not a pass. On single-state red/green frames the path abstained on 57 of 61 frames, and its one wrong call was the worst kind: a red light read as green. The numbers are published in full because a measurement that only appears when it flatters the system is not a measurement.
 
 ## Relation to the synthetic harness
 
-[EVAL.md](EVAL.md) describes `python -m aiglasses.eval`, a regression fixture that draws synthetic lamp scenes and scores them through the vision adapter and the guidance engine, with perception errors separated from guidance-rule outcomes. The two evaluations are complementary and are not interchangeable:
+[EVAL.md](EVAL.md) describes `python -m quietframe.eval`, a regression fixture that draws synthetic lamp scenes and scores them through the vision adapter and the guidance engine, with perception errors separated from guidance-rule outcomes. The two evaluations are complementary and are not interchangeable:
 
 - The synthetic harness is a **controlled regression fixture**: close-up generated lamps, exact counts, run in CI to catch behaviour changes.
 - This page is a **measurement on real labeled frames**: distant, small, vehicle-mounted traffic lights from a public benchmark. It says nothing about guidance wording or repeat suppression, and the synthetic counts say nothing about real frames.

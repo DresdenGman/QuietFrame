@@ -1,5 +1,5 @@
 {
-  "schema": "aiglasses.perception_eval.recorded_labels",
+  "schema": "quietframe.perception_eval.recorded_labels",
   "schema_version": 1,
   "example_only": true,
   "session_id": "example-do-not-score",

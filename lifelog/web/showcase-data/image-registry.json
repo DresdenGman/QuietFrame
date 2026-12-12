@@ -1,5 +1,5 @@
 {
-  "schema": "aiglasses.lifelog.showcase.images",
+  "schema": "quietframe.lifelog.showcase.images",
   "version": 1,
   "slots": {
     "home-kitchen-breakfast": {

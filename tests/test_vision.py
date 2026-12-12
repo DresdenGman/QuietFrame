@@ -1,9 +1,9 @@
 import pytest
 
-from aiglasses.adapters import ObservationSource, VisionAdapter
-from aiglasses.guidance import GuidanceEngine
-from aiglasses.pipeline import FrameObservationSource
-from aiglasses.vision import (
+from quietframe.adapters import ObservationSource, VisionAdapter
+from quietframe.guidance import GuidanceEngine
+from quietframe.pipeline import FrameObservationSource
+from quietframe.vision import (
     Detection,
     LocalVisionAdapter,
     VisionDependencyError,
@@ -202,7 +202,7 @@ def test_oversized_decoded_image_is_rejected():
     require_opencv()
     import numpy as np
 
-    from aiglasses.vision import _validate_color_image
+    from quietframe.vision import _validate_color_image
 
     huge = np.zeros((4001, 2, 3), dtype=np.uint8)
     with pytest.raises(ValueError, match="4000"):
@@ -210,7 +210,7 @@ def test_oversized_decoded_image_is_rejected():
 
 
 def test_published_weight_checksum_is_a_sha256_hex_digest():
-    from aiglasses.vision import YOLOX_SHA256
+    from quietframe.vision import YOLOX_SHA256
 
     assert len(YOLOX_SHA256) == 64
     int(YOLOX_SHA256, 16)
@@ -219,7 +219,7 @@ def test_published_weight_checksum_is_a_sha256_hex_digest():
 def _guide(adapter, frame):
     observations = list(adapter.analyze_image(frame))
     if not observations:
-        from aiglasses.pipeline import NO_OBSERVATION
+        from quietframe.pipeline import NO_OBSERVATION
 
         return NO_OBSERVATION, observations
     return GuidanceEngine().assess(observations[0], now=0), observations

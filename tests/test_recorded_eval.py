@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from aiglasses.eval.harness import SUMMARY_KEYS, load_manifest, validate_manifest
-from aiglasses.eval.recorded import (
+from quietframe.eval.harness import SUMMARY_KEYS, load_manifest, validate_manifest
+from quietframe.eval.recorded import (
     DEFAULT_LABELS,
     LABELS_SCHEMA,
     SCHEMA_VERSION,
@@ -23,7 +23,7 @@ from aiglasses.eval.recorded import (
     runnable_problems,
     validate_recorded_manifest,
 )
-from aiglasses.guidance import GuidanceEngine
+from quietframe.guidance import GuidanceEngine
 from tests.conftest import require_opencv
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,7 +136,7 @@ def _expected_suite():
 
 
 def _suite(tmp_path: Path) -> Path:
-    from aiglasses.vision import draw_lamp, red_square
+    from quietframe.vision import draw_lamp, red_square
 
     signals = tmp_path / "signals"
     _png(signals / "00.png", draw_lamp((0, 0, 220), radius=36))
@@ -197,7 +197,7 @@ def _suite(tmp_path: Path) -> Path:
 def test_default_labels_path_is_the_gitignored_drop_zone():
     assert DEFAULT_LABELS == Path("data/private_eval/labels.json")
     assert SCHEMA_VERSION == 1
-    assert LABELS_SCHEMA == "aiglasses.perception_eval.recorded_labels"
+    assert LABELS_SCHEMA == "quietframe.perception_eval.recorded_labels"
 
 
 def test_private_media_is_gitignored_and_the_example_is_tracked():
@@ -216,14 +216,14 @@ def test_private_media_is_gitignored_and_the_example_is_tracked():
     assert ignored("data/private_eval/nested/clip.mov")
     assert not ignored("data/private_eval/README.md")
     assert not ignored("data/private_eval/.gitkeep")
-    assert not ignored("aiglasses/eval/fixtures/recorded_labels.example.json")
+    assert not ignored("quietframe/eval/fixtures/recorded_labels.example.json")
     assert not ignored("docs/RECORDED_EVAL.md")
 
 
 def test_ci_runs_the_skip_command_and_keeps_the_synthetic_lock():
     workflow = (ROOT / ".github/workflows/test.yml").read_text(encoding="utf-8")
-    assert "python -m aiglasses.eval.recorded" in workflow
-    assert "python -m aiglasses.eval --output" in workflow
+    assert "python -m quietframe.eval.recorded" in workflow
+    assert "python -m quietframe.eval --output" in workflow
 
 
 def test_example_is_versioned_and_refuses_to_score():
@@ -345,7 +345,7 @@ def test_consent_refusal_does_not_open_media(tmp_path, monkeypatch):
     def opened(*_args, **_kwargs):
         raise AssertionError("media was opened")
 
-    monkeypatch.setattr("aiglasses.eval.recorded._load_clip_images", opened)
+    monkeypatch.setattr("quietframe.eval.recorded._load_clip_images", opened)
     path = _write_labels(tmp_path / "labels.json", _manifest(
         [{
             "id": "clip",
@@ -363,8 +363,8 @@ def test_tracked_media_is_refused_before_it_is_read(tmp_path, monkeypatch):
     def opened(*_args, **_kwargs):
         raise AssertionError("media was opened")
 
-    monkeypatch.setattr("aiglasses.eval.recorded._load_clip_images", opened)
-    tracked = ROOT / "aiglasses/eval/fixtures/perception_v1.json"
+    monkeypatch.setattr("quietframe.eval.recorded._load_clip_images", opened)
+    tracked = ROOT / "quietframe/eval/fixtures/perception_v1.json"
     path = _write_labels(tmp_path / "labels.json", _manifest([{
         "id": "clip",
         "media": {"kind": "image", "path": str(tracked)},
@@ -401,8 +401,8 @@ def test_a_tracked_labels_path_is_refused_even_if_the_attestations_are_true(monk
     def opened(*_args, **_kwargs):
         raise AssertionError("media was opened")
 
-    monkeypatch.setattr("aiglasses.eval.recorded.load_recorded_manifest", lambda _path: manifest)
-    monkeypatch.setattr("aiglasses.eval.recorded._load_clip_images", opened)
+    monkeypatch.setattr("quietframe.eval.recorded.load_recorded_manifest", lambda _path: manifest)
+    monkeypatch.setattr("quietframe.eval.recorded._load_clip_images", opened)
     with pytest.raises(ValueError, match="gitignored"):
         run_recorded(example_labels_path())
 
@@ -475,13 +475,13 @@ def test_recorded_run_does_not_construct_yolox(tmp_path, monkeypatch):
     def explode(self, *_args, **_kwargs):
         raise AssertionError("YOLOX was constructed")
 
-    monkeypatch.setattr("aiglasses.vision.YoloXDetector.__init__", explode)
+    monkeypatch.setattr("quietframe.vision.YoloXDetector.__init__", explode)
     report = run_recorded(_suite(tmp_path))
     assert report["metadata"]["yolox"]["loaded"] is False
 
 
 def test_stills_are_sorted_by_filename(tmp_path):
-    from aiglasses.vision import draw_lamp
+    from quietframe.vision import draw_lamp
 
     folder = tmp_path / "order"
     blank = np.zeros((240, 320, 3), dtype=np.uint8)
@@ -503,7 +503,7 @@ def test_stills_are_sorted_by_filename(tmp_path):
 
 
 def test_one_image_can_be_scored_twice_on_the_guidance_clock(tmp_path):
-    from aiglasses.vision import draw_lamp
+    from quietframe.vision import draw_lamp
 
     _png(tmp_path / "lamp.png", draw_lamp((0, 0, 220), radius=36))
     path = _write_labels(tmp_path / "labels.json", _manifest([{
@@ -527,7 +527,7 @@ def test_one_image_can_be_scored_twice_on_the_guidance_clock(tmp_path):
 
 
 def test_video_locators_score_one_frame_each(tmp_path):
-    from aiglasses.vision import draw_lamp
+    from quietframe.vision import draw_lamp
 
     blank = np.zeros((240, 320, 3), dtype=np.uint8)
     red = draw_lamp((0, 0, 220), radius=36)
@@ -594,7 +594,7 @@ def test_video_locators_score_one_frame_each(tmp_path):
 
 
 def test_clock_and_placeholder_and_oversize_labels_fail_closed(tmp_path):
-    from aiglasses.vision import draw_lamp
+    from quietframe.vision import draw_lamp
 
     folder = tmp_path / "two"
     _png(folder / "00.png", draw_lamp((0, 0, 220), radius=36))
@@ -633,7 +633,7 @@ def test_clock_and_placeholder_and_oversize_labels_fail_closed(tmp_path):
 
 
 def test_unlocked_miss_still_exits_zero_and_names_the_miss(tmp_path, capsys):
-    from aiglasses.eval.recorded import main
+    from quietframe.eval.recorded import main
 
     blank = np.zeros((240, 320, 3), dtype=np.uint8)
     _png(tmp_path / "blank.png", blank)
@@ -655,7 +655,7 @@ def test_unlocked_miss_still_exits_zero_and_names_the_miss(tmp_path, capsys):
 
 
 def test_cli_writes_reports_and_a_lock_mismatch_exits_nonzero(tmp_path, capsys):
-    from aiglasses.eval.recorded import main
+    from quietframe.eval.recorded import main
 
     labels = _suite(tmp_path)
     json_path = tmp_path / "out" / "recorded.json"
@@ -686,13 +686,13 @@ def test_cli_writes_reports_and_a_lock_mismatch_exits_nonzero(tmp_path, capsys):
 
 
 def test_missing_default_skips_without_constructing_an_adapter(tmp_path, monkeypatch, capsys):
-    from aiglasses.eval.recorded import main
+    from quietframe.eval.recorded import main
 
     def explode(*_args, **_kwargs):
         raise AssertionError("adapter was constructed")
 
-    monkeypatch.setattr("aiglasses.vision.LocalVisionAdapter", explode)
-    monkeypatch.setattr("aiglasses.eval.recorded.DEFAULT_LABELS", tmp_path / "absent.json")
+    monkeypatch.setattr("quietframe.vision.LocalVisionAdapter", explode)
+    monkeypatch.setattr("quietframe.eval.recorded.DEFAULT_LABELS", tmp_path / "absent.json")
     json_path = tmp_path / "skip.json"
     assert main(["--output", str(json_path)]) == 0
     captured = capsys.readouterr()
@@ -708,16 +708,16 @@ def test_missing_default_skips_without_constructing_an_adapter(tmp_path, monkeyp
 
 
 def test_explicit_missing_labels_exit_nonzero(tmp_path, capsys):
-    from aiglasses.eval.recorded import main
+    from quietframe.eval.recorded import main
 
     assert main(["--labels", str(tmp_path / "missing.json")]) == 1
     assert "not found" in capsys.readouterr().err.lower()
 
 
 def test_eval_module_dispatches_the_recorded_command(tmp_path, monkeypatch, capsys):
-    from aiglasses.eval.__main__ import main as eval_main
+    from quietframe.eval.__main__ import main as eval_main
 
-    monkeypatch.setattr("aiglasses.eval.recorded.DEFAULT_LABELS", tmp_path / "absent.json")
+    monkeypatch.setattr("quietframe.eval.recorded.DEFAULT_LABELS", tmp_path / "absent.json")
     assert eval_main(["recorded"]) == 0
     captured = capsys.readouterr()
     assert "status=skipped" in captured.out

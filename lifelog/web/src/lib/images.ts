@@ -21,7 +21,7 @@ const SlotSchema = z.object({
 });
 
 const RegistrySchema = z.object({
-  schema: z.literal("aiglasses.lifelog.showcase.images"),
+  schema: z.literal("quietframe.lifelog.showcase.images"),
   version: z.literal(1),
   slots: z.record(z.string(), SlotSchema),
   frames: z.record(z.string(), z.string().nullable()),

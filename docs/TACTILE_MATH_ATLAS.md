@@ -1,6 +1,6 @@
 # Tactile Math Atlas plates: speaking a plate's tour from its NFC tag
 
-[Tactile Math Atlas](https://github.com/DresdenGman/Tactile-Math-Atlas) is a set of 3D-printable math plates for blind and low-vision students. Each plate can carry an NFC sticker. When a reader connected to QuietFrame reads that sticker, QuietFrame speaks the plate's tour, with the same voice setting as the rest of the prototype (`AIGLASSES_TTS`).
+[Tactile Math Atlas](https://github.com/DresdenGman/Tactile-Math-Atlas) is a set of 3D-printable math plates for blind and low-vision students. Each plate can carry an NFC sticker. When a reader connected to QuietFrame reads that sticker, QuietFrame speaks the plate's tour, with the same voice setting as the rest of the prototype (`QUIETFRAME_TTS`).
 
 **Status.** Not tried with a real tag, a real reader, or a blind or low-vision student. The code is tested with simulated tags and a simulated reader only. Nobody has measured read distance.
 
@@ -19,7 +19,7 @@ QuietFrame reads record 2. If only the URI record is there and it is a plate tou
 
 ## What QuietFrame says, and what it never says
 
-QuietFrame speaks only the tours bundled in `aiglasses/data/tactile_atlas/`: the Atlas `tags/manifest.json` and `audio/scripts/<id>.txt`, copied unchanged. Each script's SHA-256 is checked against the manifest when the bundle loads; a mismatch stops the feature with an error.
+QuietFrame speaks only the tours bundled in `quietframe/data/tactile_atlas/`: the Atlas `tags/manifest.json` and `audio/scripts/<id>.txt`, copied unchanged. Each script's SHA-256 is checked against the manifest when the bundle loads; a mismatch stops the feature with an error.
 
 Text read from a tag is used only to look up a known plate id. It is never spoken, logged, or returned by the API. A tag that is not a known plate makes QuietFrame say one fixed sentence, "This tag is not a known math plate.", at most once every 5 seconds.
 
@@ -46,7 +46,7 @@ Nothing to install. The tag's first record opens the plate's tour text on GitHub
 
 ```bash
 python -m pip install -e '.[nfc]'        # nfcpy
-AIGLASSES_TTS=pyttsx3 quietframe-tactile --reader usb
+QUIETFRAME_TTS=pyttsx3 quietframe-tactile --reader usb
 ```
 
 `--reader` takes any device string nfcpy accepts (`usb`, `usb:072f:2200`, …); see the nfcpy documentation for the readers it supports and the operating-system setup they need. Every sentence is also printed. Ctrl-C stops; `--stop-after SECONDS` stops on its own. Exit codes: 0 done, 1 not a known plate, 2 missing nfcpy or speech dependency, 3 no reader found.
@@ -90,7 +90,7 @@ python scripts/sync_tactile_atlas.py --atlas ../Tactile-Math-Atlas
 
 The script refuses a checkout whose scripts do not match its manifest. `tests/test_tactile.py` pins the tag type and the `linear` test vector, the same values as the Atlas repository's `tests/test_tags.py`.
 
-The tour scripts are © Dresden Goehner, CC BY 4.0; see `aiglasses/data/tactile_atlas/NOTICE.md`.
+The tour scripts are © Dresden Goehner, CC BY 4.0; see `quietframe/data/tactile_atlas/NOTICE.md`.
 
 ## Not done
 

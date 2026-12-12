@@ -58,7 +58,7 @@ jobs:
               contract = conn.execute(
                   "select value from meta where key = 'contract'"
               ).fetchone()
-              if version != ("1",) or contract != ("aiglasses.lifelog.v1",):
+              if version != ("1",) or contract != ("quietframe.lifelog.v1",):
                   raise SystemExit(f"unexpected meta rows: {version!r} {contract!r}")
               tables = {
                   row[0]
@@ -100,13 +100,13 @@ jobs:
                   encoding="utf-8"
               )
           )
-          if manifest.get("schema") != "aiglasses.lifelog.sample_day":
+          if manifest.get("schema") != "quietframe.lifelog.sample_day":
               raise SystemExit("sample-day manifest schema mismatch")
           if manifest.get("version") != 1:
               raise SystemExit("sample-day manifest version mismatch")
           if manifest.get("synthetic") is not True:
               raise SystemExit("sample-day manifest must be synthetic")
-          if manifest.get("contract") != "aiglasses.lifelog.v1":
+          if manifest.get("contract") != "quietframe.lifelog.v1":
               raise SystemExit("sample-day manifest contract mismatch")
           for group in ("shared", "localized"):
               if group not in manifest.get("files", {}):
@@ -138,7 +138,7 @@ jobs:
           from pathlib import Path
 
           ROOT = Path(".")
-          FORBIDDEN_PREFIXES = ("aiglasses/", "tests/", "static/")
+          FORBIDDEN_PREFIXES = ("quietframe/", "tests/", "static/")
           FORBIDDEN_EXACT = {".github/workflows/test.yml"}
 
 
@@ -219,12 +219,12 @@ jobs:
 
 
           import_errors = []
-          import_errors.extend(scan(ROOT / "lifelog", "aiglasses"))
-          for rel in ("aiglasses", "tests", "scripts"):
-              import_errors.extend(scan(ROOT / rel, "aiglasses_lifelog"))
+          import_errors.extend(scan(ROOT / "lifelog", "quietframe"))
+          for rel in ("quietframe", "tests", "scripts"):
+              import_errors.extend(scan(ROOT / rel, "quietframe_lifelog"))
           main_py = ROOT / "main.py"
-          if main_py.exists() and "aiglasses_lifelog" in imported_modules(main_py):
-              import_errors.append("main.py: imports aiglasses_lifelog")
+          if main_py.exists() and "quietframe_lifelog" in imported_modules(main_py):
+              import_errors.append("main.py: imports quietframe_lifelog")
           if import_errors:
               print("lifelog fence: cross-import:", file=sys.stderr)
               for item in import_errors:

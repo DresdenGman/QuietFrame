@@ -10,20 +10,20 @@ Companion docs: [CONTRACTS.md](CONTRACTS.md) (frozen interfaces),
 ## 1. Placement decision
 
 **One fenced top-level subproject: `lifelog/` at the repository root**, containing a separately installable
-Python package `aiglasses_lifelog` (`lifelog/server/`), the website (`lifelog/web/`), capture clients
+Python package `quietframe_lifelog` (`lifelog/server/`), the website (`lifelog/web/`), capture clients
 (`lifelog/capture/`), the synthetic sample day (`lifelog/sample_day/`) and its own docs.
 
-Why not `aiglasses/lifelog`: the `aiglasses` package is a navigation-safety package whose documented contract is
+Why not `quietframe/lifelog`: the `quietframe` package is a navigation-safety package whose documented contract is
 "no frames, audio or location stored" and whose CI locks synthetic-eval counts. Putting a media-storing package
 inside it would contradict `docs/DATA_BOUNDARIES.md`, ship lifelog code inside every navigation install, and let a
 lifelog change move navigation CI. A root-level fence gives: its own `pyproject.toml`, its own
 `lifelog/docs/LIFELOG_DATA_BOUNDARIES.md`, its own tests and CI workflows (path-filtered), and zero imports in either
-direction (enforced by a test). The root `pyproject.toml` (`include = ["aiglasses*"]`) does not descend into
+direction (enforced by a test). The root `pyproject.toml` (`include = ["quietframe*"]`) does not descend into
 `lifelog/` because `lifelog/` and `lifelog/server/` contain no `__init__.py`.
 
 Hard fence rules (checked in CI by `lifelog/server/tests/core/test_fence.py` and `lifelog/scripts/check_fence.sh`):
-1. Nothing under `aiglasses/`, `tests/`, `static/`, `.github/workflows/test.yml`, `aiglasses/eval/fixtures/` changes.
-2. `aiglasses_lifelog` never imports `aiglasses`, and `aiglasses` never imports `aiglasses_lifelog`.
+1. Nothing under `quietframe/`, `tests/`, `static/`, `.github/workflows/test.yml`, `quietframe/eval/fixtures/` changes.
+2. `quietframe_lifelog` never imports `quietframe`, and `quietframe` never imports `quietframe_lifelog`.
 3. Root files touched by lifelog work are limited to: `.gitignore` (append-only block), `README.md` and
    `docs/README.zh-CN.md` (one "Experimental companion" link block), and three new workflow files
    `.github/workflows/lifelog-server.yml`, `lifelog-web.yml`, `lifelog-capture.yml`.
@@ -41,7 +41,7 @@ flowchart LR
   end
 
   subgraph Box["Owner's box: laptop / mini-PC / NAS container  (local-first)"]
-    API["FastAPI app aiglasses_lifelog<br/>/api/lifelog/*<br/>auth · ingest · privacy · timeline"]
+    API["FastAPI app quietframe_lifelog<br/>/api/lifelog/*<br/>auth · ingest · privacy · timeline"]
     FS[("Media store<br/>LIFELOG_DATA_DIR/media/YYYY/MM/DD")]
     DB[("SQLite WAL<br/>FTS5 + vector BLOBs<br/>(+ sqlite-vec if available)")]
     Q["Job queue (jobs table)<br/>+ worker process"]
@@ -83,8 +83,8 @@ flowchart LR
 ### 2.1 Processes on the box
 | Process | Command | Notes |
 |---|---|---|
-| API | `python -m aiglasses_lifelog serve` | uvicorn, default `127.0.0.1:8090`. LAN exposure only behind TLS reverse proxy (Caddy example in docs). |
-| Worker | `python -m aiglasses_lifelog worker` | Single process, picks jobs by kind, model-heavy handlers loaded lazily. `--kinds` filter lets a GPU box run only AI jobs. |
+| API | `python -m quietframe_lifelog serve` | uvicorn, default `127.0.0.1:8090`. LAN exposure only behind TLS reverse proxy (Caddy example in docs). |
+| Worker | `python -m quietframe_lifelog worker` | Single process, picks jobs by kind, model-heavy handlers loaded lazily. `--kinds` filter lets a GPU box run only AI jobs. |
 | Scheduler | inside worker | 03:30 local: `retention.purge`; `summary_time_local` (22:30): `day.segment` → `day.summarize`; backup schedule. Also runs purge once at startup. |
 | Web (live) | `npm run start` in `lifelog/web` with `LIFELOG_MODE=live` | Or `next build` static-exported behind the same reverse proxy so cookies are same-origin. |
 
@@ -145,8 +145,8 @@ lifelog/
     EVAL.md                         Q&A citation/abstention eval on the sample day
     BATTERY.md                      lifelog capture battery protocol + results table (empty until measured)
   server/
-    pyproject.toml                  package aiglasses-lifelog, extras: dev, ai-audio, ai-vision, ai-text, cloud
-    aiglasses_lifelog/
+    pyproject.toml                  package quietframe-lifelog, extras: dev, ai-audio, ai-vision, ai-text, cloud
+    quietframe_lifelog/
       __main__.py  app.py  config.py  db.py  schema.sql  ids.py  timeutil.py  auth.py  ratelimit.py
       media.py  privacy.py  retention.py  jobs.py  worker.py  scheduler.py  fixtures_loader.py
       api/core.py                   core routers
@@ -200,11 +200,11 @@ Defaults are the most private setting: `local_first=true`, `audio_enabled=false`
 | Data sent to LLM | nothing leaves the box | evidence-pack text only (utterance text, captions, OCR, segment titles); **frames only if `cloud_vision_enabled=true`**, as 512 px `detail:low` |
 | Cloud vision captions | disabled | optional, separate toggle, default off |
 | Backup | NAS remotes only (`target_type=nas`); cloud remotes → 409 `local_first_blocks_cloud`; a scheduled run against a cloud remote is recorded as `skipped_local_first` | NAS or cloud |
-| Model weights | runtime downloads disabled; weights fetched only by explicit CLI `python -m aiglasses_lifelog models fetch` | same |
+| Model weights | runtime downloads disabled; weights fetched only by explicit CLI `python -m quietframe_lifelog models fetch` | same |
 | Egress log | stays empty (any attempt is a test failure) | every outbound call logged: provider, purpose, host, byte count, item counts — never content |
 | Turning ON again | takes effect immediately for new requests; running cloud jobs are cancelled | — |
 
-The switch is enforced in one place, `aiglasses_lifelog.privacy.require_egress(purpose, host)`, which every
+The switch is enforced in one place, `quietframe_lifelog.privacy.require_egress(purpose, host)`, which every
 outbound client calls before opening a connection (and which writes the egress log).
 
 ### 5.4 People, faces, voices
@@ -228,7 +228,7 @@ plain-language "tell people you are recording, pause when asked" script. Not leg
   token_hash)`; also require the `X-Device-Id` to match the row. Revocation and rotation are immediate. Tokens and
   hashes never appear in logs, responses (except creation/rotation), screenshots or the web bundle.
 * **Rate limits.** Per device: frames 30/min, audio 12/min, config/heartbeat 60/min (sliding window, in memory;
-  vendored implementation, not imported from `aiglasses`).
+  vendored implementation, not imported from `quietframe`).
 * **Transport.** Default bind 127.0.0.1. LAN/remote use requires TLS via reverse proxy (Caddy internal CA or
   Tailscale); docs say so in bold. ESP32 pins the server certificate fingerprint when HTTPS is used.
 * **Input limits.** Frames ≤ 2 MB JPEG only; audio ≤ 20 MB, ≤ 15 min; JSON bodies ≤ 256 KB; header values

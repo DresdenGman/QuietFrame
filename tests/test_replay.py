@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from aiglasses.replay import replay_events
+from quietframe.replay import replay_events
 
 
 def test_replay_returns_a_result_for_each_demo_event():

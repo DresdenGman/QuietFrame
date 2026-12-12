@@ -1,9 +1,9 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from aiglasses.config import Settings, load_settings
-from aiglasses.service import MAX_FRAME_BYTES, create_app
-from aiglasses.vision import VisionDependencyError, draw_lamp
+from quietframe.config import Settings, load_settings
+from quietframe.service import MAX_FRAME_BYTES, create_app
+from quietframe.vision import VisionDependencyError, draw_lamp
 from tests.conftest import require_opencv
 
 
@@ -42,7 +42,7 @@ def test_empty_frame_is_rejected():
 
 
 def test_oversize_frame_is_rejected(monkeypatch):
-    monkeypatch.setattr("aiglasses.service.MAX_FRAME_BYTES", 8)
+    monkeypatch.setattr("quietframe.service.MAX_FRAME_BYTES", 8)
     response = client().post(
         "/api/vision/frame",
         content=b"0123456789",
@@ -56,7 +56,7 @@ def test_missing_vision_runtime_does_not_invent_a_command(monkeypatch):
     def unavailable(*_args, **_kwargs):
         raise VisionDependencyError("OpenCV is not installed. Install the vision extra: pip install -e '.[vision]'")
 
-    monkeypatch.setattr("aiglasses.service.analyze_frame", unavailable)
+    monkeypatch.setattr("quietframe.service.analyze_frame", unavailable)
     response = client().post("/api/vision/frame", content=b"jpeg", headers={"content-type": "image/jpeg"})
     assert response.status_code == 503
     assert "vision" in response.json()["detail"]
@@ -82,7 +82,7 @@ def _png(image) -> bytes:
 
 def test_red_lamp_upload_returns_an_urgent_prompt_without_pixels_in_the_log(monkeypatch):
     # Pin the engine clock so repeat suppression does not depend on wall time.
-    monkeypatch.setattr("aiglasses.guidance.monotonic", lambda: 0.0)
+    monkeypatch.setattr("quietframe.guidance.monotonic", lambda: 0.0)
     body = _png(draw_lamp((0, 0, 220), radius=36))
     demo = client()
     first = demo.post("/api/vision/frame", content=body, headers={"content-type": "image/png"})
@@ -119,10 +119,10 @@ def test_garbage_image_is_a_client_error():
 
 
 def test_settings_reject_unknown_speech_and_vision_modes(monkeypatch):
-    monkeypatch.setenv("AIGLASSES_TTS", "cloud")
-    with pytest.raises(ValueError, match="AIGLASSES_TTS"):
+    monkeypatch.setenv("QUIETFRAME_TTS", "cloud")
+    with pytest.raises(ValueError, match="QUIETFRAME_TTS"):
         load_settings()
-    monkeypatch.setenv("AIGLASSES_TTS", "none")
-    monkeypatch.setenv("AIGLASSES_VISION", "yolo")
-    with pytest.raises(ValueError, match="AIGLASSES_VISION"):
+    monkeypatch.setenv("QUIETFRAME_TTS", "none")
+    monkeypatch.setenv("QUIETFRAME_VISION", "yolo")
+    with pytest.raises(ValueError, match="QUIETFRAME_VISION"):
         load_settings()

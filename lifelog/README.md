@@ -26,4 +26,4 @@ Owner media and the database stay in the owner's data directory. They are not pa
 - [Data boundaries](docs/LIFELOG_DATA_BOUNDARIES.md)
 - Machine-readable contracts in [`contracts/`](contracts/): OpenAPI, SQLite schema, design tokens, and the sample-day manifest example
 
-The server package under [`server/`](server/) is a skeleton (`aiglasses_lifelog`). Runtime dependencies for the service are specified in [CONTRACTS.md](docs/CONTRACTS.md) §2.5.
+The server package under [`server/`](server/) is a skeleton (`quietframe_lifelog`). Runtime dependencies for the service are specified in [CONTRACTS.md](docs/CONTRACTS.md) §2.5.

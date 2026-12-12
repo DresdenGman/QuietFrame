@@ -40,7 +40,7 @@ from pathlib import Path
 
 import cv2
 
-from aiglasses.vision import LocalVisionAdapter, classify_lamp_colors
+from quietframe.vision import LocalVisionAdapter, classify_lamp_colors
 
 MIN_CROP_SIDE = 20
 

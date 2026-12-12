@@ -1,6 +1,6 @@
 -- AIGlasses Lifelog — SQLite schema, contract version 1 (FROZEN)
 -- Source of truth: lifelog/contracts/schema.sql. The server package ships a byte-identical
--- copy at lifelog/server/aiglasses_lifelog/schema.sql (a test asserts they match).
+-- copy at lifelog/server/quietframe_lifelog/schema.sql (a test asserts they match).
 -- Changes only through a contract-change request to the integrator; bump meta.schema_version.
 --
 -- Conventions
@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS meta (
   value TEXT NOT NULL
 );
 INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', '1');
-INSERT OR IGNORE INTO meta(key, value) VALUES ('contract', 'aiglasses.lifelog.v1');
+INSERT OR IGNORE INTO meta(key, value) VALUES ('contract', 'quietframe.lifelog.v1');
 
 -- Owner settings, one row per key, value is JSON. Keys and defaults are listed in CONTRACTS.md §2.3.
 CREATE TABLE IF NOT EXISTS settings (

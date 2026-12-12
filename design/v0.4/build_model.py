@@ -5,7 +5,7 @@ from pathlib import Path
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 HERE=Path(__file__).resolve().parent
-OUT=Path(os.environ.get('AIGLASSES_OUT',str(HERE)));OUT.mkdir(parents=True,exist_ok=True)
+OUT=Path(os.environ.get('QUIETFRAME_OUT') or os.environ.get('AIGLASSES_OUT') or str(HERE));OUT.mkdir(parents=True,exist_ok=True)
 # The reference library stores the original complete assembly in translated source coordinates.
 with bpy.data.libraries.load(str(HERE/'reference_assembly.blend'),link=False) as (available,loaded):
  loaded.objects=['SOURCE_original_complete_assembly']
@@ -162,7 +162,7 @@ for area in bpy.context.screen.areas:
 for o in studio.objects:o.hide_set(True)
 bpy.ops.object.select_all(action='DESELECT');body.select_set(True);bpy.context.view_layer.objects.active=body
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'AI_Glasses_Continuous_Facets_v0.4.blend'),compress=True)
-if not os.environ.get('AIGLASSES_SKIP_PREVIEW'):
+if not (os.environ.get('QUIETFRAME_SKIP_PREVIEW') or os.environ.get('AIGLASSES_SKIP_PREVIEW')):
  scene.render.filepath=str(OUT/'01_hero.png');bpy.ops.render.render(write_still=True)
  view((0,-2000,152),(0,12,-4),240);scene.render.filepath=str(OUT/'02_front.png');bpy.ops.render.render(write_still=True)
  view((-2000,25,196),(0,25,-4),230);scene.render.filepath=str(OUT/'03_side.png');bpy.ops.render.render(write_still=True)

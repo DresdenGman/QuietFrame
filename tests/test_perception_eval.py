@@ -5,7 +5,7 @@ from copy import deepcopy
 
 import pytest
 
-from aiglasses.eval.harness import (
+from quietframe.eval.harness import (
     SCHEMA_VERSION,
     format_report,
     load_manifest,
@@ -13,7 +13,7 @@ from aiglasses.eval.harness import (
     run_eval,
     validate_manifest,
 )
-from aiglasses.guidance import GuidanceEngine
+from quietframe.guidance import GuidanceEngine
 from tests.conftest import require_opencv
 
 CLEAR_LAMP_CLIPS = ("red-lamp-center", "red-lamp-offset", "green-lamp", "conflicting-lamps")
@@ -191,7 +191,7 @@ def test_latency_is_finite_host_time_without_a_product_threshold(report):
 
 def test_cli_prints_the_table_and_writes_reports(tmp_path, capsys):
     require_opencv()
-    from aiglasses.eval.__main__ import main
+    from quietframe.eval.__main__ import main
 
     json_path = tmp_path / "nested" / "perception_eval.json"
     csv_path = tmp_path / "nested" / "perception_eval.csv"
@@ -213,7 +213,7 @@ def test_cli_prints_the_table_and_writes_reports(tmp_path, capsys):
 
 def test_cli_exits_nonzero_when_the_lock_does_not_match(tmp_path, capsys):
     require_opencv()
-    from aiglasses.eval.__main__ import main
+    from quietframe.eval.__main__ import main
 
     manifest = load_manifest()
     manifest.pop("_source_path", None)

@@ -60,7 +60,7 @@ blender --background design/v0.4/AI_Glasses_Continuous_Facets_v0.4.blend \
   --python design/v0.4/render_gallery.py
 ```
 
-To keep new outputs separate, set `AIGLASSES_OUT` to another directory. The build script always reads the included reference next to the script. It writes the editable model, reference library, construction profiles, validation and a preview. The render script adds mesh exports, evaluated checks and all nine images. Generated PNGs appear in the chosen output folder. The images now published in `assets/renders` and `assets/scenes` are the as-printed renders from [design/print-renders](../print-renders/README.md), which replaced this script's smooth graphite renders in December 2026.
+To keep new outputs separate, set `QUIETFRAME_OUT` to another directory. The build script always reads the included reference next to the script. It writes the editable model, reference library, construction profiles, validation and a preview. The render script adds mesh exports, evaluated checks and all nine images. Generated PNGs appear in the chosen output folder. The images now published in `assets/renders` and `assets/scenes` are the as-printed renders from [design/print-renders](../print-renders/README.md), which replaced this script's smooth graphite renders in December 2026.
 
 All published angles and staged scenes come from the same actual model. No synthesized community or user photographs are included.
 

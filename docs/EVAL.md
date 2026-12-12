@@ -4,7 +4,7 @@ This is a regression harness for the laptop perception path. It draws a few synt
 
 It is not street validation. It does not justify a claim about road crossing, mobility, or how the prototype behaves around real people.
 
-Recorded-video evaluation is a separate command, `python -m aiglasses.eval.recorded`. It scores a private local clip only when a gitignored labels file attests consent and redaction, and it skips when that file is absent. This synthetic command does not read those clips. Do not commit street recordings, bystander video, or other personal data to make either harness look more real. Consent and redaction checklists are in [RECORDED_EVAL.md](RECORDED_EVAL.md). No consented field collection has been run in this repository.
+Recorded-video evaluation is a separate command, `python -m quietframe.eval.recorded`. It scores a private local clip only when a gitignored labels file attests consent and redaction, and it skips when that file is absent. This synthetic command does not read those clips. Do not commit street recordings, bystander video, or other personal data to make either harness look more real. Consent and redaction checklists are in [RECORDED_EVAL.md](RECORDED_EVAL.md). No consented field collection has been run in this repository.
 
 ## Command
 
@@ -12,8 +12,8 @@ Install the same extras CI uses, then:
 
 ```bash
 python -m pip install -e '.[dev,vision]'
-python -m aiglasses.eval
-python -m aiglasses.eval --output demo_output/perception_eval.json --csv demo_output/perception_eval.csv
+python -m quietframe.eval
+python -m quietframe.eval --output demo_output/perception_eval.json --csv demo_output/perception_eval.csv
 ```
 
 The command prints a table. It exits 0 when the live counts match the lock in the fixture, and 1 when they do not. `--no-strict` prints a mismatch without failing. `--fixture path/to/labels.json` scores another labels file of the same schema.
@@ -22,13 +22,13 @@ The command prints a table. It exits 0 when the live counts match the lock in th
 
 ## Recorded video is a different command
 
-`python -m aiglasses.eval.recorded` uses the same frame scorer and the same counter names on a local video or still sequence. Its labels schema is `aiglasses.perception_eval.recorded_labels` version 1, not this file's `aiglasses.perception_eval.labels` version 1. A missing `data/private_eval/labels.json` prints `status=skipped` and exits 0, which is what CI runs. It does not download weights. Exit 0 on that command means the process finished or skipped. It does not mean a street test passed.
+`python -m quietframe.eval.recorded` uses the same frame scorer and the same counter names on a local video or still sequence. Its labels schema is `quietframe.perception_eval.recorded_labels` version 1, not this file's `quietframe.perception_eval.labels` version 1. A missing `data/private_eval/labels.json` prints `status=skipped` and exits 0, which is what CI runs. It does not download weights. Exit 0 on that command means the process finished or skipped. It does not mean a street test passed.
 
 Do not add a recording, a photo, or a file path to `perception_v1.json`. `generate.kind` stays a drawing recipe.
 
 ## What is scored
 
-The fixture pack is `aiglasses/eval/fixtures/perception_v1.json` (schema `aiglasses.perception_eval.labels`, version 1). Each frame is drawn in process from a `generate` recipe: a lamp disc, the existing red square, conflicting lamps, a blank field, or a gray column. Nothing in the pack is a photograph.
+The fixture pack is `quietframe/eval/fixtures/perception_v1.json` (schema `quietframe.perception_eval.labels`, version 1). Each frame is drawn in process from a `generate` recipe: a lamp disc, the existing red square, conflicting lamps, a blank field, or a gray column. Nothing in the pack is a photograph.
 
 For each frame the harness calls `LocalVisionAdapter.analyze_image` and `pipeline.select_guidance` on one `GuidanceEngine` per clip. Clips do not share cooldown state. The engine is the production class; the harness does not reimplement the rules and does not invent a distance. Obstacle observations from this path keep `distance_m` empty, so the near-field urgent warning cannot fire here.
 
@@ -117,15 +117,15 @@ The clock is the frame's `t_seconds` inside that clip. The red-repeat clip is th
 
 Clear radius-36 lamps score about 0.873 under OpenCV 4.14. The test allows ±0.03. The red square scores about 0.446, under 0.70, with a tolerance of ±0.05. Those bands are detector scores, not guidance thresholds.
 
-Changing a count on purpose means updating `expected_summary` in the same change and saying why in the pull request. A silent change fails `python -m aiglasses.eval` and `python -m pytest`.
+Changing a count on purpose means updating `expected_summary` in the same change and saying why in the pull request. A silent change fails `python -m quietframe.eval` and `python -m pytest`.
 
 ## Add a labeled clip
 
-1. Add a clip to `aiglasses/eval/fixtures/perception_v1.json`. Keep `schema_version` at 1.
+1. Add a clip to `quietframe/eval/fixtures/perception_v1.json`. Keep `schema_version` at 1.
 2. Give it a stable `id` and one or more frames. Each frame needs `t_seconds` (non-decreasing within the clip), a `generate` object, and `expect`.
 3. `expect` has `category` (`null`, `traffic_light`, `obstacle`, or `crosswalk`), `traffic_light_state` (`null`, `red`, `green`, or `unknown`), and `actionable` (`true` or `false`). Use `repeat_suppressed: true` only when the frame should hit the cooldown sentence. An actionable frame needs a category. An empty scene uses nulls and `actionable: false`.
 4. `generate.kind` must be one of `blank`, `lamp`, `red_square`, `conflicting_lamps`, or `column`. A lamp takes `color_bgr` as three integers and an optional `radius` and `center`. Stay on the 240×320 canvas used by `draw_lamp`. Do not point `generate` at a video or a photo.
-5. Run `python -m aiglasses.eval --no-strict`, read the new row, and update `expected_summary` so the lock matches the behavior you intend.
+5. Run `python -m quietframe.eval --no-strict`, read the new row, and update `expected_summary` so the lock matches the behavior you intend.
 6. Extend `tests/test_perception_eval.py` if the new clip is meant to hold a particular case, not only a total.
 
 Do not add a clip that needs YOLOX weights, a network fetch, or a picture of a person. A positive obstacle or crosswalk label does not belong in v1: this detector does not see those categories, and the harness must not invent a distance to force the near-obstacle rule.

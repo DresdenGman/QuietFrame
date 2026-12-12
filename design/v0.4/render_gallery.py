@@ -3,7 +3,7 @@ import bpy,bmesh,json,math,os
 from pathlib import Path
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-OUT=Path(os.environ.get('AIGLASSES_OUT',str(Path(bpy.data.filepath).parent)))
+OUT=Path(os.environ.get('QUIETFRAME_OUT') or os.environ.get('AIGLASSES_OUT') or str(Path(bpy.data.filepath).parent))
 scene=bpy.context.scene;cam=scene.camera;studio=bpy.data.collections['03_STUDIO'];design=bpy.data.collections.get('01_DESIGN_V04') or bpy.data.collections['01_DESIGN_V03'];body=bpy.data.objects['Housing_v04 / unified hollow envelope'];cover=bpy.data.objects['Housing_v04 / removable upper cover'];reference=bpy.data.objects['SOURCE_original_complete_assembly']
 design.name="01_DESIGN_V04";scene["version"]="0.4.0"
 scene.cycles.samples=48;scene.render.resolution_x=1800;scene.render.resolution_y=1300;scene.render.resolution_percentage=100

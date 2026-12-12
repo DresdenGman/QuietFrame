@@ -2,10 +2,10 @@ import json
 
 import pytest
 
-from aiglasses.guidance import Guidance, GuidanceEngine, Observation
-from aiglasses.live import iterate_source, main
-from aiglasses.pipeline import run_frames, select_guidance
-from aiglasses.speech import utterance_for
+from quietframe.guidance import Guidance, GuidanceEngine, Observation
+from quietframe.live import iterate_source, main
+from quietframe.pipeline import run_frames, select_guidance
+from quietframe.speech import utterance_for
 
 
 class ScriptedAdapter:
@@ -116,7 +116,7 @@ def test_camera_open_failure_names_the_synthetic_fallback(monkeypatch):
             assert source == 0
             return FakeCapture()
 
-    monkeypatch.setattr("aiglasses.live._require_cv2", lambda: FakeCv())
+    monkeypatch.setattr("quietframe.live._require_cv2", lambda: FakeCv())
     with pytest.raises(RuntimeError, match="synthetic"):
         list(iterate_source("0"))
 
@@ -142,7 +142,7 @@ def test_stride_limits_how_many_camera_frames_are_yielded(monkeypatch):
         def VideoCapture(self, _source):
             return capture
 
-    monkeypatch.setattr("aiglasses.live._require_cv2", lambda: FakeCv())
+    monkeypatch.setattr("quietframe.live._require_cv2", lambda: FakeCv())
     produced = list(iterate_source("0", stride=2, max_frames=2))
     assert len(produced) == 2
     assert capture.released
@@ -158,7 +158,7 @@ def test_still_image_source_uses_imread(tmp_path, monkeypatch):
             assert name == str(image)
             return sentinel
 
-    monkeypatch.setattr("aiglasses.live._require_cv2", lambda: FakeCv())
+    monkeypatch.setattr("quietframe.live._require_cv2", lambda: FakeCv())
     assert list(iterate_source(str(image))) == [sentinel]
 
 

@@ -178,7 +178,7 @@ const copy = {
     plate: "Plate",
     pausedBanner: "Capture is paused. Nothing new will be stored.",
     footerNote: "Research prototype. Not a navigation aid and not a medical device.",
-    contract: "Contract aiglasses.lifelog.v1",
+    contract: "Contract quietframe.lifelog.v1",
     hoursShort: "hours",
     questionsShort: "questions",
     expires: "Deletes on",

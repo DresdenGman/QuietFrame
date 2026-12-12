@@ -50,9 +50,9 @@ and the AI Glasses make the device's own "I don't know" visible.
 
 ## Honesty statement
 
-Reproducible rule replay: `python -m aiglasses.replay demo/safety-regression.jsonl`.
+Reproducible rule replay: `python -m quietframe.replay demo/safety-regression.jsonl`.
 These are hand-constructed structured observations that verify rule behavior; they do not measure camera recognition, traffic safety, or user outcomes.
 
 This device is a research prototype.
-The rules above describe behavior the software currently implements (see the repository's `aiglasses/` and `docs/ARCHITECTURE.md`),
+The rules above describe behavior the software currently implements (see the repository's `quietframe/` and `docs/ARCHITECTURE.md`),
 not a safety promise for future hardware versions. Before any use in a real travel setting, it must be tested in a controlled environment.

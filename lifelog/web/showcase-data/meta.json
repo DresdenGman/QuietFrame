@@ -1,7 +1,7 @@
 {
-  "schema": "aiglasses.lifelog.showcase",
+  "schema": "quietframe.lifelog.showcase",
   "version": 1,
-  "contract": "aiglasses.lifelog.v1 (+ year/showcase extensions)",
+  "contract": "quietframe.lifelog.v1 (+ year/showcase extensions)",
   "provenance": "Invented showcase data. Every person, place, conversation, testimonial and image prompt is fictional; testimonials are not from real users. Hero day = contract fixture sample_day/ with neutral ids; year layer = LLM-expanded outline in year/year_story.yaml. Photographs are fictional plates for those scenes, not captured frames. Keep this note out of UI copy.",
   "generated_from": {
     "hero": "sample_day/ (tools/build.py)",

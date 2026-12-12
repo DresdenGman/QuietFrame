@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   summary: Frozen contract v1 for the opt-in lifelog companion (research prototype).
   description: |
-    Base path `/api/lifelog`. Served by `python -m aiglasses_lifelog serve` (default 127.0.0.1:8090),
+    Base path `/api/lifelog`. Served by `python -m quietframe_lifelog serve` (default 127.0.0.1:8090),
     a separate process from the navigation service. The public web demo implements the GET
     endpoints read-only from the synthetic sample day; writes in demo mode return 403 `demo_read_only`
     (the web app keeps demo edits in browser storage instead).
@@ -50,7 +50,7 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Health'}
-              example: {status: ok, version: 1.0.0, contract: aiglasses.lifelog.v1, mode: live, research_prototype: true, certified_aid: false, capture_paused: false, local_first: true, audio_enabled: false}
+              example: {status: ok, version: 1.0.0, contract: quietframe.lifelog.v1, mode: live, research_prototype: true, certified_aid: false, capture_paused: false, local_first: true, audio_enabled: false}
   /time:
     get:
       tags: [meta]
@@ -122,11 +122,11 @@ paths:
                 properties:
                   device: {$ref: '#/components/schemas/Device'}
                   token: {type: string, description: "lld_ + 43 url-safe base64 chars (32 random bytes)"}
-                  pairing_uri: {type: string, description: "aiglasses-lifelog://pair?host=..&device_id=..&token=.. (rendered as QR, never logged)"}
+                  pairing_uri: {type: string, description: "quietframe-lifelog://pair?host=..&device_id=..&token=.. (rendered as QR, never logged)"}
               example:
                 device: {id: dev_01JD3MZ4A5B6C7D8E9F0G1H2J3, name: Apple Watch, kind: apple_watch, enabled: true, frame_interval_s: 30, created_ms: 1776527525000, last_seen_ms: null, status: null, revoked: false}
                 token: lld_SHOWN_ONCE
-                pairing_uri: "aiglasses-lifelog://pair?host=192.168.1.20%3A8090&device_id=dev_01JD3MZ4A5B6C7D8E9F0G1H2J3&token=lld_SHOWN_ONCE"
+                pairing_uri: "quietframe-lifelog://pair?host=192.168.1.20%3A8090&device_id=dev_01JD3MZ4A5B6C7D8E9F0G1H2J3&token=lld_SHOWN_ONCE"
   /devices/{device_id}:
     parameters: [{$ref: '#/components/parameters/DeviceId'}]
     patch:
@@ -822,7 +822,7 @@ paths:
         content:
           application/json:
             schema: {$ref: '#/components/schemas/BackupConfig'}
-            example: {enabled: true, target_type: nas, remote: lifelog-nas-crypt, path: aiglasses-lifelog, schedule: nightly, include_raw_audio: false}
+            example: {enabled: true, target_type: nas, remote: lifelog-nas-crypt, path: quietframe-lifelog, schedule: nightly, include_raw_audio: false}
       responses:
         '200': {description: Saved, content: {application/json: {schema: {$ref: '#/components/schemas/BackupConfig'}}}}
         '409':
@@ -945,7 +945,7 @@ components:
       properties:
         status: {type: string, enum: [ok]}
         version: {type: string}
-        contract: {type: string, const: aiglasses.lifelog.v1}
+        contract: {type: string, const: quietframe.lifelog.v1}
         mode: {type: string, enum: [live, demo]}
         research_prototype: {type: boolean, const: true}
         certified_aid: {type: boolean, const: false}
@@ -1350,7 +1350,7 @@ components:
         enabled: {type: boolean}
         target_type: {type: [string, 'null'], enum: [cloud, nas, null]}
         remote: {type: [string, 'null'], description: Name of an rclone remote whose type is crypt.}
-        path: {type: string, default: aiglasses-lifelog, pattern: '^[A-Za-z0-9._/-]{1,200}$'}
+        path: {type: string, default: quietframe-lifelog, pattern: '^[A-Za-z0-9._/-]{1,200}$'}
         schedule: {type: string, enum: [nightly, hourly, manual], default: nightly}
         include_raw_audio: {type: boolean, default: false}
     BackupRun:

@@ -90,7 +90,7 @@ for (const frame of frames) frameSlots[frame.id] = frame.scene;
 
 writeFileSync(
   path.join(data, "image-registry.json"),
-  `${JSON.stringify({ schema: "aiglasses.lifelog.showcase.images", version: 1, slots, frames: frameSlots, highlights: Object.keys(PHOTO) }, null, 2)}\n`,
+  `${JSON.stringify({ schema: "quietframe.lifelog.showcase.images", version: 1, slots, frames: frameSlots, highlights: Object.keys(PHOTO) }, null, 2)}\n`,
 );
 
 console.log(JSON.stringify({ scenes: scenes.length, photos: Object.values(slots).filter((slot) => slot.kind === "photo").length, placeholders: Object.values(slots).filter((slot) => slot.kind === "placeholder").length, frames: frames.length }, null, 2));

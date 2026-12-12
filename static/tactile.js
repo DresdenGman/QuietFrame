@@ -22,7 +22,7 @@ function showState(reply) {
     $('#now').textContent = RESULT_TEXT[reply.result] || 'Nothing playing.';
   }
   $('#speech').textContent = reply.speech === 'none'
-    ? 'AIGLASSES_TTS is none, so the service speaks nothing aloud. Set it to pyttsx3 or edge to hear the tour.'
+    ? 'QUIETFRAME_TTS is none, so the service speaks nothing aloud. Set it to pyttsx3 or edge to hear the tour.'
     : `Voice: ${reply.speech}.`;
 }
 

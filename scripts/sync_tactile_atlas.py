@@ -17,7 +17,7 @@ import shutil
 import sys
 from pathlib import Path
 
-DEFAULT_OUT = Path(__file__).resolve().parents[1] / "aiglasses" / "data" / "tactile_atlas"
+DEFAULT_OUT = Path(__file__).resolve().parents[1] / "quietframe" / "data" / "tactile_atlas"
 NOTICE = """# Tactile Math Atlas tour scripts
 
 `manifest.json` and `scripts/*.txt` are copied unchanged from the Tactile Math

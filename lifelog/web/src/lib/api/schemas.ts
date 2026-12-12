@@ -239,7 +239,7 @@ const LocalizedSchema = z.object({
 });
 
 export const YearArchiveSchema = z.object({
-  schema: z.literal("aiglasses.lifelog.showcase.year"),
+  schema: z.literal("quietframe.lifelog.showcase.year"),
   version: z.literal(1),
   synthetic: z.literal(true),
   timezone: z.string(),
@@ -452,7 +452,7 @@ export const LastSeenResponseSchema = z.object({
 export const HealthSchema = z.object({
   status: z.literal("ok"),
   version: z.string(),
-  contract: z.literal("aiglasses.lifelog.v1"),
+  contract: z.literal("quietframe.lifelog.v1"),
   mode: z.enum(["live", "demo"]),
   research_prototype: z.literal(true),
   certified_aid: z.literal(false),

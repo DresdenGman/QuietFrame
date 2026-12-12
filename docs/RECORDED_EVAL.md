@@ -4,7 +4,7 @@ The consent and redaction checklists are in the next two sections; the operating
 
 This command scores a **short local clip** the operator already has. It is ready to run. It is not a finished field study: this repository does not contain consented recordings, and a run here is not street validation or a mobility measurement.
 
-`python -m aiglasses.eval` stays on generated drawings. `python -m aiglasses.eval.recorded` is the recorded-video command. They do not share a labels file. The synthetic pack must not point at a video.
+`python -m quietframe.eval` stays on generated drawings. `python -m quietframe.eval.recorded` is the recorded-video command. They do not share a labels file. The synthetic pack must not point at a video.
 
 ## Informed-consent checklist
 
@@ -40,12 +40,12 @@ Redact the picture and the sound first, then fill in the labels. This command do
 
 - Raw clips, stills, and completed labels stay outside the repository or under `data/private_eval/`. Git ignores that directory except this note's companions (`README.md` and `.gitkeep`).
 - Do not commit recordings, faces, locations, or participant data, including to make the eval look more real.
-- CI runs `python -m aiglasses.eval.recorded`. With no private labels file it prints `status=skipped` and exits 0. CI does not need a real video and does not download YOLOX weights.
+- CI runs `python -m quietframe.eval.recorded`. With no private labels file it prints `status=skipped` and exits 0. CI does not need a real video and does not download YOLOX weights.
 - A report written under `demo_output/` (gitignored) holds counts, times, the redaction enums, confidence notes, and clip descriptions. It does not hold pixels. Consent prose (purpose, retention, access, withdrawal) is not copied into the report, so a pasted report is less likely to carry a name. Do not put names in those fields anyway.
 
 ## Schema
 
-`aiglasses.perception_eval.recorded_labels`, **version 1**. The committed example is `aiglasses/eval/fixtures/recorded_labels.example.json`. It is `example_only` and cannot be scored. Copy it; do not point the command at the copy inside the fixture folder. `session_id` is copied into the report, so use a session label such as `local-2026-11-05`, not a person's name.
+`quietframe.perception_eval.recorded_labels`, **version 1**. The committed example is `quietframe/eval/fixtures/recorded_labels.example.json`. It is `example_only` and cannot be scored. Copy it; do not point the command at the copy inside the fixture folder. `session_id` is copied into the report, so use a session label such as `local-2026-11-05`, not a person's name.
 
 The `expect` object is the same one the synthetic pack uses: `category` (`null`, `traffic_light`, `obstacle`, or `crosswalk`), `traffic_light_state` (`null`, `red`, `green`, or `unknown`), `actionable` (`true` or `false`), and optional `repeat_suppressed`. Definitions of false prompts, misses, latency, and repeat suppression are in [EVAL.md](EVAL.md). This command calls the same `score_labeled_frame` function. It does not add a guidance rule and it does not invent a distance. Obstacle observations from this path keep `distance_m` empty, so the near-field urgent warning cannot fire here.
 
@@ -77,8 +77,8 @@ From the repository root, with the vision extra installed:
 
 ```bash
 python -m pip install -e '.[dev,vision]'
-python -m aiglasses.eval.recorded
-python -m aiglasses.eval recorded --labels data/private_eval/labels.json \
+python -m quietframe.eval.recorded
+python -m quietframe.eval recorded --labels data/private_eval/labels.json \
   --output demo_output/recorded_eval.json \
   --csv demo_output/recorded_eval.csv
 ```
@@ -95,7 +95,7 @@ Exit codes: `0` skipped, scored, or an unlocked result, or a locked result that 
 4. Copy the example and edit the copy:
 
 ```bash
-cp aiglasses/eval/fixtures/recorded_labels.example.json data/private_eval/labels.json
+cp quietframe/eval/fixtures/recorded_labels.example.json data/private_eval/labels.json
 ```
 
 5. Set the media path, one sample per frame you intend to count, the `expect` object, and a confidence note wherever the label is uncertain. Set `example_only` to false and the attestation fields to true only when the checklists are done.

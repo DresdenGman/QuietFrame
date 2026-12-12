@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from aiglasses.weights import LicenseNotAccepted, download_weights, main
+from quietframe.weights import LicenseNotAccepted, download_weights, main
 
 
 def test_download_refuses_without_the_license_flag(tmp_path):

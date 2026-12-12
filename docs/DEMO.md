@@ -24,10 +24,10 @@ Install the vision extra, then use either the dashboard or the command line:
 
 ```bash
 python -m pip install -e '.[vision]'
-python -m aiglasses.live --synthetic
-python -m aiglasses.live --source 0
-python -m aiglasses.live --source path/to/clip.mp4
-python -m aiglasses.live --source path/to/frame.jpg
+python -m quietframe.live --synthetic
+python -m quietframe.live --source 0
+python -m quietframe.live --source path/to/clip.mp4
+python -m quietframe.live --source path/to/frame.jpg
 ```
 
 `--synthetic` runs four built-in pictures (a clear red lamp, a clear green lamp, a yellow disc, and a tiny red speck). It does not open a webcam and does not download weights. A webcam index such as `0` needs a connected camera. `--stride` skips frames so a live camera is not assessed at full frame rate. `--max-frames` stops a long video early. Press Ctrl-C to stop a camera.
@@ -52,10 +52,10 @@ The optional weight file is [OpenCV Zoo YOLOX-S](https://github.com/opencv/openc
 
 ```bash
 python scripts/download_vision_weights.py --accept-license
-python -m aiglasses.live --source path/to/clip.mp4 --detector yolox
+python -m quietframe.live --source path/to/clip.mp4 --detector yolox
 ```
 
-`AIGLASSES_VISION=auto` uses YOLOX only when that file is already present, and otherwise stays on the heuristic. The older ModelScope bundle in [MODEL_DOWNLOAD.md](MODEL_DOWNLOAD.md) is not loaded by this path.
+`QUIETFRAME_VISION=auto` uses YOLOX only when that file is already present, and otherwise stays on the heuristic. The older ModelScope bundle in [MODEL_DOWNLOAD.md](MODEL_DOWNLOAD.md) is not loaded by this path.
 
 ## Optional speech
 
@@ -63,11 +63,11 @@ Text is always printed. Audio stays off unless you opt in, so the demo runs with
 
 ```bash
 python -m pip install -e '.[audio]'
-python -m aiglasses.live --synthetic --tts edge
-python -m aiglasses.live --synthetic --tts pyttsx3
+python -m quietframe.live --synthetic --tts edge
+python -m quietframe.live --synthetic --tts pyttsx3
 ```
 
-- `AIGLASSES_TTS=none` (the default) prints text only.
+- `QUIETFRAME_TTS=none` (the default) prints text only.
 - `edge` uses `edge-tts`. The guidance sentence, not the image, is sent to Microsoft's online speech service. Do not enable it if that sentence should stay on the machine. Playback uses `ffplay`, `mpv`, or `mpg123` when one of them is installed; otherwise the clip is written to `demo_output/last-guidance.mp3`.
 - `pyttsx3` keeps synthesis local. On Linux it needs an operating-system voice such as espeak.
 - The dashboard checkbox uses the browser's own speech API. It is off until the user turns it on, and it does not upload audio.
@@ -77,23 +77,23 @@ Repeated identical sentences and the engine's "repeated prompt suppressed" statu
 ## Reproducible replay
 
 ```bash
-python -m aiglasses.replay demo/events.jsonl
-python -m aiglasses.replay demo/safety-regression.jsonl
+python -m quietframe.replay demo/events.jsonl
+python -m quietframe.replay demo/safety-regression.jsonl
 ```
 
 `demo/events.jsonl` contains standardized observations. Replay sends them through the guidance rules without a camera.
 
 ## Synthetic perception eval
 
-`python -m aiglasses.eval` scores generated lamps and a few object-absence frames through this same adapter and `GuidanceEngine`. It prints false prompts, misses, latency, and repeat suppression, and it can write JSON and CSV under `demo_output/`. Definitions, the label schema, and the limits are in [EVAL.md](EVAL.md). The command does not download weights. It is not a street test.
+`python -m quietframe.eval` scores generated lamps and a few object-absence frames through this same adapter and `GuidanceEngine`. It prints false prompts, misses, latency, and repeat suppression, and it can write JSON and CSV under `demo_output/`. Definitions, the label schema, and the limits are in [EVAL.md](EVAL.md). The command does not download weights. It is not a street test.
 
 ## Recorded-video eval
 
-`python -m aiglasses.eval.recorded` is the local clip command. It uses the same counters on a video or a still sequence, and only after a gitignored labels file attests consent and redaction. With no `data/private_eval/labels.json` it skips and exits 0. It never opens a webcam and it does not download weights. The consent and redaction checklists, the schema, and the flags are in [RECORDED_EVAL.md](RECORDED_EVAL.md). A skipped or successful exit is not a street result.
+`python -m quietframe.eval.recorded` is the local clip command. It uses the same counters on a video or a still sequence, and only after a gitignored labels file attests consent and redaction. With no `data/private_eval/labels.json` it skips and exits 0. It never opens a webcam and it does not download weights. The consent and redaction checklists, the schema, and the flags are in [RECORDED_EVAL.md](RECORDED_EVAL.md). A skipped or successful exit is not a street result.
 
 ## Tests
 
-CI installs the dev and vision extras, runs the suite, and runs `python -m aiglasses.eval` on Python 3.10, 3.11, and 3.12. It uses synthetic frames. It does not download weights or play audio.
+CI installs the dev and vision extras, runs the suite, and runs `python -m quietframe.eval` on Python 3.10, 3.11, and 3.12. It uses synthetic frames. It does not download weights or play audio.
 
 `requirements-dev.txt` installs pytest and httpx. Camera tests also need the vision extra:
 
@@ -109,7 +109,7 @@ The same install is `python -m pip install -e '.[dev,vision]'`.
 
 This repository does not ship a screen recording or a GIF of the dashboard. Capture one from a real run if you want it in a talk or a pull request:
 
-1. Start `python main.py` and open the dashboard, or run `python -m aiglasses.live --synthetic` in a terminal.
+1. Start `python main.py` and open the dashboard, or run `python -m quietframe.live --synthetic` in a terminal.
 2. Exercise a scenario button and, if the vision extra is installed, one camera frame or still image.
 3. Record a short clip with the operating system, Peek, or `ffmpeg`. Keep it short.
 4. Do not record people who have not agreed to appear, and do not present the clip as evidence of street performance.

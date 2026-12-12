@@ -1,7 +1,7 @@
 import uvicorn
 
-from aiglasses.config import load_settings
-from aiglasses.service import create_app
+from quietframe.config import load_settings
+from quietframe.service import create_app
 
 settings = load_settings()
 app = create_app(settings)

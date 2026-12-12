@@ -477,7 +477,7 @@ export const showcase = {
     const first = days[0]?.day ?? FEATURED_DAY;
     const last = days[days.length - 1]?.day ?? FEATURED_DAY;
     return {
-      schema: "aiglasses.lifelog.showcase.year",
+      schema: "quietframe.lifelog.showcase.year",
       version: 1,
       synthetic: true,
       timezone: TIMEZONE,
@@ -503,7 +503,7 @@ export const showcase = {
     return {
       status: "ok",
       version: "0.1.0",
-      contract: "aiglasses.lifelog.v1",
+      contract: "quietframe.lifelog.v1",
       mode: "demo",
       research_prototype: true,
       certified_aid: false,
@@ -725,7 +725,7 @@ export const showcase = {
       enabled: backup.enabled,
       target_type: backup.target_type,
       remote: "home-nas",
-      path: "aiglasses-lifelog",
+      path: "quietframe-lifelog",
       schedule: "nightly",
       include_raw_audio: false,
     };

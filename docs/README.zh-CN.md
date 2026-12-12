@@ -38,7 +38,7 @@ python main.py
 
 然后在浏览器打开 <http://127.0.0.1:8081/>：点四个示例场景（或按键盘 1–4），看引导引擎如何回答；最后一个“低置信度”场景展示了项目的核心——不确定时只说明不确定。界面与提示文字为英文。
 
-可选：摄像头/图片路径 `python -m pip install -e '.[vision]'`，然后 `python -m aiglasses.live --synthetic`；运行测试 `python -m pip install -r requirements-dev.txt && python -m pytest`。
+可选：摄像头/图片路径 `python -m pip install -e '.[vision]'`，然后 `python -m quietframe.live --synthetic`；运行测试 `python -m pip install -r requirements-dev.txt && python -m pytest`。
 
 ## 四、自己做一副
 

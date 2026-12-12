@@ -1,5 +1,5 @@
 {
-  "schema": "aiglasses.perception_eval.labels",
+  "schema": "quietframe.perception_eval.labels",
   "schema_version": 1,
   "fixture_id": "perception_v1",
   "detector": "heuristic",

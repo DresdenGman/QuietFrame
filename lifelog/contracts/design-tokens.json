@@ -1,5 +1,5 @@
 {
-  "$schema_note": "aiglasses.lifelog design tokens v1 (FROZEN). Web maps these to Tailwind theme + CSS variables.",
+  "$schema_note": "quietframe.lifelog design tokens v1 (FROZEN). Web maps these to Tailwind theme + CSS variables.",
   "color": {
     "light": {
       "paper": "#F4F1EA",

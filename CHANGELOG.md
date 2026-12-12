@@ -3,6 +3,19 @@
 Project-level releases are described in `docs/RELEASE_*.md`. This file records
 changes since the last release.
 
+## Unreleased — Package rename with a compatibility layer (2026-12-12)
+
+- The import package is `quietframe`. `aiglasses` remains as a forwarding
+  shim, so `import aiglasses`, `from aiglasses.vision import …` and
+  `python -m aiglasses.eval` resolve to the same module objects — class
+  identity and `isinstance` checks are unaffected. The shim is removed in 2.0.
+- Environment variables are `QUIETFRAME_*`. The old `AIGLASSES_*` names are
+  still read and warn once, so an existing `.env` cannot silently fall back to
+  demo defaults.
+- Evaluation labels carrying the previous schema identifier still load.
+- Documentation, CI workflows, the Lifelog contracts and the packaged fixtures
+  use the new names.
+
 ## Unreleased — Documentation and build housekeeping (2026-12-12)
 
 - `.gitattributes` drops LFS rules for seven file paths that no longer exist in
@@ -40,7 +53,7 @@ changes since the last release.
 - An uncertainty status about a traffic light or obstacle now outranks
   navigation messages. Before, a crosswalk at 0.85 beat a red light at 0.65,
   and no uncertainty notice was given. Urgent actionable guidance still comes
-  first. The order is documented in `aiglasses/pipeline.py`.
+  first. The order is documented in `quietframe/pipeline.py`.
 - A red light or near obstacle that is still in view inside its cooldown
   window now keeps priority as a silent repeat. Before, a red light already
   announced in the previous frame lost to a crosswalk, so "Crosswalk detected.
@@ -109,7 +122,7 @@ changes since the last release.
 - `/api/health` reports the version, confidence gate and cooldown.
 - The dashboard is served with a strict Content-Security-Policy; all responses
   carry `X-Content-Type-Options: nosniff`.
-- `AIGLASSES_MODE=hardware` without `DEVICE_INGEST_TOKEN` now fails at start-up
+- `QUIETFRAME_MODE=hardware` without `DEVICE_INGEST_TOKEN` now fails at start-up
   with instructions; malformed port and rate-limit values give readable errors.
 - The rate limiter forgets idle devices so memory stays bounded.
 - New regression tests (`tests/test_hardening.py`), including a test that the

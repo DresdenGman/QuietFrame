@@ -10,8 +10,8 @@ from itertools import product
 
 import pytest
 
-from aiglasses.guidance import MESSAGES, SUPPRESSED_MESSAGE, GuidanceEngine, Observation
-from aiglasses.pipeline import run_frames, select_guidance
+from quietframe.guidance import MESSAGES, SUPPRESSED_MESSAGE, GuidanceEngine, Observation
+from quietframe.pipeline import run_frames, select_guidance
 
 CONFIDENCES = [0.0, 0.3, 0.65, 0.6999, 0.70, 0.85, 1.0]
 TEMPLATES = [

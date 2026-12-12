@@ -6,11 +6,11 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from aiglasses.config import Settings, load_settings
-from aiglasses.guidance import SUPPRESSED_MESSAGE, GuidanceEngine, Observation
-from aiglasses.ratelimit import SlidingWindowRateLimiter
-from aiglasses.service import create_app
-from aiglasses.speech import utterance_for
+from quietframe.config import Settings, load_settings
+from quietframe.guidance import SUPPRESSED_MESSAGE, GuidanceEngine, Observation
+from quietframe.ratelimit import SlidingWindowRateLimiter
+from quietframe.service import create_app
+from quietframe.speech import utterance_for
 
 ROOT = Path(__file__).resolve().parents[1]
 RED = {"kind": "traffic_light", "confidence": 0.96, "light_state": "red"}
@@ -88,7 +88,7 @@ def test_health_reports_the_confidence_gate():
 
 
 def test_hardware_mode_without_a_token_fails_at_startup(monkeypatch):
-    monkeypatch.setenv("AIGLASSES_MODE", "hardware")
+    monkeypatch.setenv("QUIETFRAME_MODE", "hardware")
     monkeypatch.setenv("DEVICE_INGEST_TOKEN", "")
     with pytest.raises(ValueError, match="DEVICE_INGEST_TOKEN"):
         load_settings()
@@ -96,9 +96,9 @@ def test_hardware_mode_without_a_token_fails_at_startup(monkeypatch):
 
 @pytest.mark.parametrize("value", ["eighty", "0", "70000"])
 def test_bad_port_gives_a_readable_error(monkeypatch, value):
-    monkeypatch.setenv("AIGLASSES_MODE", "demo")
-    monkeypatch.setenv("AIGLASSES_PORT", value)
-    with pytest.raises(ValueError, match="AIGLASSES_PORT"):
+    monkeypatch.setenv("QUIETFRAME_MODE", "demo")
+    monkeypatch.setenv("QUIETFRAME_PORT", value)
+    with pytest.raises(ValueError, match="QUIETFRAME_PORT"):
         load_settings()
 
 
@@ -112,7 +112,7 @@ def test_rate_limiter_forgets_idle_devices():
 def test_navigation_package_never_imports_lifelog():
     """The fence described in the README: navigation code must not reach into Lifelog."""
     offenders = []
-    for path in (ROOT / "aiglasses").rglob("*.py"):
+    for path in (ROOT / "quietframe").rglob("*.py"):
         tree = ast.parse(path.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             names = []

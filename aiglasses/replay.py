@@ -1,34 +1,11 @@
-from __future__ import annotations
+"""Deprecated alias for :mod:`quietframe.replay`. Import that module instead."""
 
-import argparse
-import json
-from dataclasses import asdict
-from pathlib import Path
+import sys
 
-from .guidance import GuidanceEngine, Observation
+from quietframe import replay as _real
 
-
-def replay_events(path: Path, engine: GuidanceEngine | None = None) -> list[dict]:
-    """Replay newline-delimited observations without any camera or hardware."""
-    engine = engine or GuidanceEngine(cooldown_seconds=0)
-    outputs: list[dict] = []
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
-        if not line.strip():
-            continue
-        try:
-            observation = Observation(**json.loads(line))
-        except (TypeError, json.JSONDecodeError) as error:
-            raise ValueError(f"Invalid event on line {number}") from error
-        outputs.append({"line": number, **asdict(engine.assess(observation))})
-    return outputs
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Replay AI Glasses observations from JSONL.")
-    parser.add_argument("events", type=Path, help="Path to a JSONL observation file")
-    args = parser.parse_args()
-    print(json.dumps(replay_events(args.events), ensure_ascii=False, indent=2))
-
+if __name__ != "__main__":
+    sys.modules[__name__] = _real
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(_real.main())

@@ -151,7 +151,7 @@ function liveClient(origin: string): LifelogClient {
     async getYear() {
       const listed = await read("/api/lifelog/days", z.object({ days: z.array(DayInfoSchema) }));
       const parsed = YearArchiveSchema.safeParse({
-        schema: "aiglasses.lifelog.showcase.year",
+        schema: "quietframe.lifelog.showcase.year",
         version: 1,
         synthetic: true,
         timezone: "America/Los_Angeles",

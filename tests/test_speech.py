@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from aiglasses.adapters import SpeechSink
-from aiglasses.speech import (
+from quietframe.adapters import SpeechSink
+from quietframe.speech import (
     EdgeSpeech,
     Pyttsx3Speech,
     SilentSpeech,
@@ -26,13 +26,13 @@ def test_unknown_tts_is_rejected():
 
 
 def test_missing_edge_tts_explains_the_optional_extra(monkeypatch):
-    monkeypatch.setattr("aiglasses.speech.edge_tts_available", lambda: False)
+    monkeypatch.setattr("quietframe.speech.edge_tts_available", lambda: False)
     with pytest.raises(SpeechDependencyError, match=r"\[audio\]"):
         resolve_speech("edge")
 
 
 def test_edge_resolver_can_build_a_sink_when_the_package_exists(monkeypatch):
-    monkeypatch.setattr("aiglasses.speech.edge_tts_available", lambda: True)
+    monkeypatch.setattr("quietframe.speech.edge_tts_available", lambda: True)
     speech = resolve_speech("edge")
     assert isinstance(speech, EdgeSpeech)
     assert speech.enabled is True
@@ -72,6 +72,6 @@ def test_pyttsx3_uses_the_injected_engine():
 
 
 def test_missing_pyttsx3_explains_the_optional_extra(monkeypatch):
-    monkeypatch.setattr("aiglasses.speech.pyttsx3_available", lambda: False)
+    monkeypatch.setattr("quietframe.speech.pyttsx3_available", lambda: False)
     with pytest.raises(SpeechDependencyError, match=r"\[audio\]"):
         resolve_speech("pyttsx3")

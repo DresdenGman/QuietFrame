@@ -2,7 +2,7 @@
 
 **The recorded-media harness, run once on real photographs: no false prompts, one lamp in fifteen over the action threshold**
 
-[EVALUATION.md](EVALUATION.md) measured the camera path on distant driving frames and left one regime explicitly unmeasured: lamps at near-field scale. This page is a first step into that regime, using the recorded-media harness described in [RECORDED_EVAL.md](RECORDED_EVAL.md) (`python -m aiglasses.eval.recorded`). It is a step, not the destination: the frames are published photographs from other people's cameras, not frames collected with the prototype, and nothing here is a street test.
+[EVALUATION.md](EVALUATION.md) measured the camera path on distant driving frames and left one regime explicitly unmeasured: lamps at near-field scale. This page is a first step into that regime, using the recorded-media harness described in [RECORDED_EVAL.md](RECORDED_EVAL.md) (`python -m quietframe.eval.recorded`). It is a step, not the destination: the frames are published photographs from other people's cameras, not frames collected with the prototype, and nothing here is a street test.
 
 ## What was run
 

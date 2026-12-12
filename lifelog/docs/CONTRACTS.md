@@ -1,8 +1,8 @@
-# AIGlasses Lifelog — Frozen Contracts v1 (`aiglasses.lifelog.v1`)
+# AIGlasses Lifelog — Frozen Contracts v1 (`quietframe.lifelog.v1`)
 
 | Artifact | Path in repo | Status |
 |---|---|---|
-| SQLite DDL | `lifelog/contracts/schema.sql` (byte-identical copy at `lifelog/server/aiglasses_lifelog/schema.sql`) | frozen |
+| SQLite DDL | `lifelog/contracts/schema.sql` (byte-identical copy at `lifelog/server/quietframe_lifelog/schema.sql`) | frozen |
 | REST API | `lifelog/contracts/openapi.yaml` (OpenAPI 3.1, 42 paths / 51 operations, validated) | frozen |
 | Sample-day manifest example | `lifelog/contracts/sample_day.manifest.example.json` | frozen |
 | Design tokens | `lifelog/contracts/design-tokens.json` | frozen |
@@ -42,7 +42,7 @@ Conformance tests (WP-I) load these files; a package passes only if its outputs 
 | speakers.display_name/is_self, places.name, frames.place_id/segments.place_id (manual tagging) | WP-A core (owner edits via API) |
 
 ### 2.2 Connection
-`aiglasses_lifelog.db.connect(path: str | Path | None = None) -> sqlite3.Connection` (WP-A): applies pragmas
+`quietframe_lifelog.db.connect(path: str | Path | None = None) -> sqlite3.Connection` (WP-A): applies pragmas
 (`journal_mode=WAL`, `foreign_keys=ON`, `busy_timeout=5000`, `synchronous=NORMAL`), `row_factory=sqlite3.Row`,
 runs `schema.sql` idempotently, tries to load sqlite-vec (`db.VEC_AVAILABLE: bool`). Until WP-A lands, other
 packages use the test helper pattern: `conn = sqlite3.connect(":memory:"); conn.executescript(SCHEMA_SQL)`.
@@ -66,7 +66,7 @@ packages use the test helper pattern: `conn = sqlite3.connect(":memory:"); conn.
 | `face_blur` | bool | `true` | PATCH /privacy |
 | `location_enabled` | bool | `false` | PATCH /privacy |
 | `cloud_vision_enabled` | bool | `false` | PATCH /privacy (ignored while local_first) |
-| `backup` | BackupConfig JSON | `{"enabled":false,"target_type":null,"remote":null,"path":"aiglasses-lifelog","schedule":"nightly","include_raw_audio":false}` | PUT /backup/config |
+| `backup` | BackupConfig JSON | `{"enabled":false,"target_type":null,"remote":null,"path":"quietframe-lifelog","schedule":"nightly","include_raw_audio":false}` | PUT /backup/config |
 | `config_version` | int | `1` | incremented by server on any device-visible change |
 
 Pause state is **not** a setting: it is the open row in `pause_intervals` (`end_ms IS NULL` or `end_ms > now`).
@@ -88,7 +88,7 @@ Pause state is **not** a setting: it is the open row in `pause_intervals` (`end_
 ### 2.5 Python extras (`lifelog/server/pyproject.toml`, created by WP-A exactly like this)
 ```toml
 [project]
-name = "aiglasses-lifelog"
+name = "quietframe-lifelog"
 version = "0.1.0"
 requires-python = ">=3.10"
 dependencies = ["fastapi>=0.110,<1", "uvicorn[standard]>=0.27,<1", "python-dotenv>=1,<2",
@@ -101,7 +101,7 @@ ai-vision = ["transformers>=4.46,<6", "torch>=2.3,<3", "timm>=1.0,<2", "einops>=
 ai-text   = ["sentence-transformers>=3.0,<6", "sqlite-vec>=0.1.6,<0.2"]
 cloud     = []        # DeepSeek uses httpx (core dep); kept as an explicit opt-in marker
 [project.scripts]
-aiglasses-lifelog = "aiglasses_lifelog.__main__:main"
+quietframe-lifelog = "quietframe_lifelog.__main__:main"
 ```
 Packages needing another dependency send a contract-change request; they do not edit `pyproject.toml`.
 
@@ -114,7 +114,7 @@ Packages needing another dependency send a contract-change request; they do not 
   `token_prefix = token[:12]`, verify `hmac.compare_digest(sha256_hex(token), row.token_hash)` and
   `row.id == X-Device-Id`, `revoked_ms IS NULL`, `enabled = 1`. Failures: 401 `invalid_token` (do not reveal which part failed),
   403 `device_disabled`.
-* Owner token creation: `python -m aiglasses_lifelog owner-token` prints a new `llo_` token once and the line to put
+* Owner token creation: `python -m quietframe_lifelog owner-token` prints a new `llo_` token once and the line to put
   in `.env` (`LIFELOG_OWNER_TOKEN_SHA256=...`).
 
 ### 3.2 Endpoint index
@@ -133,11 +133,11 @@ Packages needing another dependency send a contract-change request; they do not 
 | backup | `GET/PUT /backup/config`, `GET /backup/remotes`, `GET /backup/status`, `POST /backup/run` | G |
 | settings/jobs | `GET/PATCH /settings`, `GET /jobs` | A |
 
-Router composition: `aiglasses_lifelog.app.create_app()` (WP-A) always includes `api.core.router`, and includes
-`aiglasses_lifelog.qa.api.router` and `aiglasses_lifelog.backup.api.router` **if importable** (import errors are
+Router composition: `quietframe_lifelog.app.create_app()` (WP-A) always includes `api.core.router`, and includes
+`quietframe_lifelog.qa.api.router` and `quietframe_lifelog.backup.api.router` **if importable** (import errors are
 logged, not fatal, so packages merge in any order). Each router is an `APIRouter()` without prefix; the app mounts
-all under `/api/lifelog`. Shared dependencies exported by WP-A from `aiglasses_lifelog.auth`:
-`require_owner`, `require_device` (returns `DeviceRow`), and from `aiglasses_lifelog.db`: `get_conn` (FastAPI dependency).
+all under `/api/lifelog`. Shared dependencies exported by WP-A from `quietframe_lifelog.auth`:
+`require_owner`, `require_device` (returns `DeviceRow`), and from `quietframe_lifelog.db`: `get_conn` (FastAPI dependency).
 Route order: declare `/devices/me/*` before `/devices/{device_id}` (path ids are also regex-validated).
 The static phone capture page `lifelog/capture/phone/` is mounted at `/capture` if the directory exists.
 
@@ -157,7 +157,7 @@ Quality classification (WP-A, cheap, Pillow): mean luma < 18 → `dark`; > 90 % 
 `lens_covered`; else `ok` (WP-B may later refine to `blurry`). Non-`ok` frames are stored (so the timeline shows
 coverage) but never analyzed or cited.
 
-Face blur (WP-A calls WP-B's function): `aiglasses_lifelog.ai.faces.blur_faces(img: PIL.Image) -> tuple[PIL.Image, int]`.
+Face blur (WP-A calls WP-B's function): `quietframe_lifelog.ai.faces.blur_faces(img: PIL.Image) -> tuple[PIL.Image, int]`.
 If WP-B is absent, WP-A uses its own fallback stub that returns `(img, 0)` **and** marks `blurred=0`; thumbnails are
 then produced at 96 px wide with a heavy box blur (privacy-safe default until real blur exists).
 
@@ -214,11 +214,11 @@ speakers of the same day. Edits enqueue `day.index` (so names are searchable) bu
 | 429 | `rate_limited` | with `Retry-After` |
 | 503 | `provider_unavailable`, `rclone_missing` | dependency down |
 
-## 4. Internal Python interfaces (`aiglasses_lifelog`)
+## 4. Internal Python interfaces (`quietframe_lifelog`)
 
 ### 4.1 Jobs and handler registry (WP-A owns `jobs.py`, `worker.py`)
 ```python
-# aiglasses_lifelog/jobs.py
+# quietframe_lifelog/jobs.py
 JobKind = Literal["frame.analyze","audio.transcribe","day.index","day.segment","day.summarize","retention.purge","backup.sync"]
 def enqueue(conn, kind: JobKind, ref_id: str, day: str | None, *, delay_s: int = 0) -> str: ...
     # UPSERT on (kind, ref_id): if existing status in (done, failed, skipped, queued) → status='queued', attempts=0,
@@ -234,16 +234,16 @@ class RetryableError(Exception): ...   # backoff 30 s * 2**attempts, max 5 attem
 class FatalError(Exception): ...       # → failed immediately; error column = "<code>: <short msg>"
 ```
 Handlers are discovered from fixed modules, each exporting `HANDLERS: dict[str, Handler]`:
-`aiglasses_lifelog.ai.handlers` (`frame.analyze`, `audio.transcribe`), `aiglasses_lifelog.qa.handlers`
-(`day.index`, `day.segment`, `day.summarize`), `aiglasses_lifelog.retention` (`retention.purge`, WP-A),
-`aiglasses_lifelog.backup.handlers` (`backup.sync`). A missing module ⇒ its jobs stay `queued` and `/jobs` shows them.
+`quietframe_lifelog.ai.handlers` (`frame.analyze`, `audio.transcribe`), `quietframe_lifelog.qa.handlers`
+(`day.index`, `day.segment`, `day.summarize`), `quietframe_lifelog.retention` (`retention.purge`, WP-A),
+`quietframe_lifelog.backup.handlers` (`backup.sync`). A missing module ⇒ its jobs stay `queued` and `/jobs` shows them.
 
 Job chaining (each producer enqueues the next): ingest frame → `frame.analyze`(ref=frm id) → `day.index`(ref=day,
 delay 120 s). Ingest audio → `audio.transcribe` → `day.index`(delay 120 s). Scheduler at `summary_time_local` →
 `day.segment`(ref=day) → on done `day.summarize`(ref=day). Owner `POST /summary/{day}/generate` → `day.segment`
 then `day.summarize`. `day.index` is idempotent (rebuilds the day's text units).
 
-### 4.2 AI worker protocols (WP-B, `aiglasses_lifelog/ai/`)
+### 4.2 AI worker protocols (WP-B, `quietframe_lifelog/ai/`)
 ```python
 class Captioner(Protocol):      # Florence-2
     model_id: str
@@ -265,7 +265,7 @@ def blur_faces(img: Image.Image) -> tuple[Image.Image, int]: ...          # ai/f
 def get_backends(settings) -> Backends: ...  # real or mock per LIFELOG_AI_BACKEND; mocks are deterministic (hash of bytes)
 ```
 Also in WP-B: `ai/models.py: fetch(names: list[str] | None, *, accept_licenses: bool) -> list[Path]` (called by WP-A's
-`python -m aiglasses_lifelog models fetch` subcommand; the only code path that downloads weights). WP-A calls
+`python -m quietframe_lifelog models fetch` subcommand; the only code path that downloads weights). WP-A calls
 `ai.faces.blur_faces` from ingest and `ai.models.fetch` from the CLI via guarded imports (fallbacks in §3.3).
 QA uses `get_backends().image_embedder.embed_texts` for text→frame retrieval; it must work in mock mode.
 
@@ -273,7 +273,7 @@ Speaker labelling: per audio chunk, diarizer keys are mapped to day speakers by 
 day (`Speaker A`, `B`, ...). Cross-chunk continuity inside a day may use in-memory embedding similarity **only for the
 duration of the job**; no speaker embedding is persisted.
 
-### 4.3 LLM provider (WP-C, `aiglasses_lifelog/qa/providers/`)
+### 4.3 LLM provider (WP-C, `quietframe_lifelog/qa/providers/`)
 ```python
 class LLMProvider(Protocol):
     name: Literal["extractive","ollama","deepseek"]
@@ -287,7 +287,7 @@ def get_provider(settings, override: str | None = None) -> LLMProvider: ...
 `extractive` never calls a model: it builds answers by templating the top evidence (deterministic; used in CI,
 in demo free-text search parity, and whenever local-first is on without Ollama).
 
-### 4.4 Egress guard (WP-A, `aiglasses_lifelog/privacy.py`)
+### 4.4 Egress guard (WP-A, `quietframe_lifelog/privacy.py`)
 ```python
 class LocalFirstViolation(RuntimeError): ...
 def require_egress(conn, *, provider: str, purpose: Literal["ask","summary","caption","backup"], host: str,
@@ -431,7 +431,7 @@ Rules the validator (`tools/sample_day_gen/validate.py`) enforces and CI runs:
   `ambiguous_speaker`, `object_uncertain`, `out_of_window`).
 * Images: no human faces (people only from behind, hands, or silhouettes), visible watermark "SAMPLE · SYNTHETIC"
   bottom-right, total media ≤ 10 MB, `media/SHA256SUMS` matches.
-* Loading: `python -m aiglasses_lifelog fixtures load lifelog/sample_day --locale en --db <path>` (WP-A) inserts
+* Loading: `python -m quietframe_lifelog fixtures load lifelog/sample_day --locale en --db <path>` (WP-A) inserts
   rows exactly as given (captions/detections/utterances as if WP-B produced them, `model="fixture"`), copies media
   into the data dir, and enqueues `day.index`. Without real AI extras the whole pipeline (index → segment → summary → ask)
   runs on the fixture.
@@ -480,13 +480,13 @@ Remote (inside the crypt remote) path `<path>/`:
 <path>/BACKUP_MANIFEST.json        {contract, created_ms, days[], files, bytes, app_version}
 ```
 `rclone sync --checksum --fast-list --transfers 4 --bwlimit <optional>`; never `--backup-dir` (so retention
-deletes propagate). Restore = `python -m aiglasses_lifelog backup restore --from <remote> --to <dir>`.
+deletes propagate). Restore = `python -m quietframe_lifelog backup restore --from <remote> --to <dir>`.
 Remote classification: rclone types `smb, webdav, sftp, ftp, local` (and `alias`/`union` resolving to them) → `nas`;
 everything else → `cloud`. A remote is accepted only if its type is `crypt`; `wraps` is the wrapped remote's type.
 
 ## 10. Evaluation contract (WP-I)
-`python -m aiglasses_lifelog.eval qa --fixture lifelog/sample_day --locale en|zh-CN --provider extractive|ollama|deepseek`
-prints JSON `{schema:"aiglasses.lifelog.qa_eval", version:1, n, status_accuracy, citation_hit_rate,
+`python -m quietframe_lifelog.eval qa --fixture lifelog/sample_day --locale en|zh-CN --provider extractive|ollama|deepseek`
+prints JSON `{schema:"quietframe.lifelog.qa_eval", version:1, n, status_accuracy, citation_hit_rate,
 fabricated_citations, trap_pass_rate, answered_precision, by_trap{}}` where `fabricated_citations` (citations not in
 the evidence pack) **must be 0** and is a CI gate with `extractive`. Other thresholds are reported, not gated, until
 baselines exist.
