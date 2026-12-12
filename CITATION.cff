@@ -6,7 +6,7 @@ authors:
   - family-names: Goehner
     given-names: Dresden
 type: software
-license: MIT
+license: Apache-2.0
 repository-code: "https://github.com/DresdenGman/QuietFrame"
 doi: "10.5281/zenodo.23977544"
 version: "0.1.0"

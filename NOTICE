@@ -1,0 +1,15 @@
+QuietFrame
+Copyright 2024-2026 Dresden Goehner and contributors
+
+This product includes software developed by the QuietFrame project.
+
+Licensing note: QuietFrame is licensed under the Apache License,
+Version 2.0 (see LICENSE), effective 2026-12-11. Releases published
+before that date were distributed under the MIT License and remain
+available under those terms. Third-party components retain their own
+licenses and notices; see lifelog/web/THIRD_PARTY_NOTICES.md and the
+attribution notes in README.md, including the upstream
+AI-FanGe/OpenAIglasses_for_Navigation project credited there.
+
+The QuietFrame name and logo are trademarks of the project and are not
+licensed under the Apache License; see TRADEMARK.md.

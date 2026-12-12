@@ -40,7 +40,7 @@ assistive technology, low-cost hardware, open source hardware, bilingual build g
 Dresden Goehner
 
 ## License
-Openly available via GitHub (repository: MIT License). Build guide text free for educational reuse with attribution.
+Openly available via GitHub (repository: Apache License 2.0). Build guide text free for educational reuse with attribution.
 
 ## Submitter's checklist
 - [ ] Sign in to the OER account (the user's own identity; account activated)

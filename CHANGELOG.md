@@ -3,6 +3,13 @@
 Project-level releases are described in `docs/RELEASE_*.md`. This file records
 changes since the last release.
 
+## Unreleased — License change (2026-12-11)
+
+- Project license changed from MIT to Apache License 2.0, adding an
+  express patent grant and patent-retaliation clause. Releases before
+  2026-12-11 remain available under MIT. Added NOTICE and TRADEMARK.md
+  (name/logo use policy); third-party components keep their own licenses.
+
 ## Unreleased — README accuracy pass (December 2026)
 
 - README, `docs/V2_PRIORITIES.md` and `docs/SAFETY_NOTE.md` no longer say the

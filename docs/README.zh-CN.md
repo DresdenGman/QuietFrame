@@ -55,4 +55,4 @@ python main.py
 
 ## 六、参与与许可
 
-欢迎提交 Issue 与 PR（请用英文），优先方向与问卷结论一致：提示准确度、续航、音频清晰度。代码采用 MIT 许可证，见 [LICENSE](../LICENSE)。
+欢迎提交 Issue 与 PR（请用英文），优先方向与问卷结论一致：提示准确度、续航、音频清晰度。代码采用 Apache-2.0 许可证，见 [LICENSE](../LICENSE)。

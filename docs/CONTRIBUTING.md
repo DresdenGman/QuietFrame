@@ -35,3 +35,10 @@ change to guidance behavior, privacy boundaries, or hardware integration.
 
 Include the Python version, steps to reproduce, expected/actual behavior, and
 sanitized logs. Never attach personally identifiable video, audio, or secrets.
+
+## License of contributions
+
+By submitting a contribution, you agree that it is licensed under the
+Apache License, Version 2.0 (see [../LICENSE](../LICENSE)), the same
+license that covers the project. The QuietFrame name and logo are not
+part of that license; see [../TRADEMARK.md](../TRADEMARK.md).

@@ -3,7 +3,7 @@ Dresden Goehner — https://github.com/DresdenGman/QuietFrame · Archived: DOI 1
 
 ## The build
 
-A working navigation-glasses prototype for blind and low-vision users: a camera path that reads signals, signs and obstacles and speaks them, built around one rule — a low-confidence detection is surfaced as uncertainty, never as a command. Hardware costed part by part at US$32.29 for the US reference build (under US$20 in China), against a public bill of materials; enclosure is a printable v0.4 design study. MIT-licensed; bilingual build guide published on OER Commons (CC BY).
+A working navigation-glasses prototype for blind and low-vision users: a camera path that reads signals, signs and obstacles and speaks them, built around one rule — a low-confidence detection is surfaced as uncertainty, never as a command. Hardware costed part by part at US$32.29 for the US reference build (under US$20 in China), against a public bill of materials; enclosure is a printable v0.4 design study. Apache-2.0-licensed; bilingual build guide published on OER Commons (CC BY).
 
 ## The deployment
 

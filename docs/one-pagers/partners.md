@@ -3,7 +3,7 @@ Repo: https://github.com/DresdenGman/QuietFrame · Build guide (CC BY): OER Comm
 
 ## What exists today
 
-- A working, costed design: US reference build priced at US$32.29 against a public bill of materials (under US$20 in China); printable v0.4 enclosure; MIT-licensed code.
+- A working, costed design: US reference build priced at US$32.29 against a public bill of materials (under US$20 in China); printable v0.4 enclosure; Apache-2.0-licensed code.
 - A real user base with published data: 20 units in 3 communities; 85 feedback responses with raw data and recomputation scripts public — helpfulness 3.47/5, 9 of 64 users still using, top problems inaccurate prompts (48%) and battery (36%).
 - Two published perception measurements (a public benchmark and a recorded near-field run) that document limits in the open, including a red-light misread. Limits are part of the record, not fine print.
 
