@@ -1,6 +1,6 @@
-# AIGlasses Lifelog
+# QuietFrame Lifelog
 
-Lifelog is an experimental, opt-in research-prototype companion to the AI Glasses navigation prototype. On hardware the owner controls, it can keep a personal day — timed frames, and audio only after an explicit consent acknowledgement — and review that day as a timeline, an object search, and questions that must cite stored evidence.
+Lifelog is an experimental, opt-in research-prototype companion to the QuietFrame navigation prototype. On hardware the owner controls, it can keep a personal day — timed frames, and audio only after an explicit consent acknowledgement — and review that day as a timeline, an object search, and questions that must cite stored evidence.
 
 It is a research prototype. It is not a navigation aid, not a medical device, and not a certified assistive product. It does not change navigation guidance.
 

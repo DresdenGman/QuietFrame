@@ -1,4 +1,4 @@
-# AI Glasses OER Submission Package
+# QuietFrame OER Submission Package
 
 > For both MERLOT and OER Commons. Ready to submit once the OER account is activated; the main conversation handles the submission.
 > Pre-submission checks: links live (verified 200 on 2026-09-25), license wording consistent with the repository.

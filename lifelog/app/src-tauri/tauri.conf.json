@@ -11,7 +11,7 @@
         "minHeight": 600,
         "minWidth": 360,
         "resizable": true,
-        "title": "Lifelog — AI Glasses",
+        "title": "Lifelog — QuietFrame",
         "width": 1280
       }
     ]
@@ -38,11 +38,11 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "longDescription": "Front-end demo of the AI Glasses Lifelog companion app. All records shown are fictional showcase data. Research prototype — not a medical device.",
+    "longDescription": "Front-end demo of the QuietFrame Lifelog companion app. All records shown are fictional showcase data. Research prototype — not a medical device.",
     "macOS": {
       "minimumSystemVersion": "11.0"
     },
-    "shortDescription": "AI Glasses Lifelog companion — timeline, summaries, ask-your-day, object finder.",
+    "shortDescription": "QuietFrame Lifelog companion — timeline, summaries, ask-your-day, object finder.",
     "targets": [
       "app",
       "dmg",

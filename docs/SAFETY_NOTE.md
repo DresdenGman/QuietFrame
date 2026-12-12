@@ -46,7 +46,7 @@ Date: 2026-09-25 | Status: Draft — revisions welcome after community feedback
 
 This is "making uncertainty visible" applied directly to blindness-assistance hardware:
 GERT makes the uncertainty of grid models visible, EPSILON makes backtest assumptions visible,
-and the AI Glasses make the device's own "I don't know" visible.
+and the QuietFrame make the device's own "I don't know" visible.
 
 ## Honesty statement
 

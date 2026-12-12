@@ -1,4 +1,4 @@
-# AI Glasses "Minimum Closed Loop" Follow-up Visit Plan
+# QuietFrame "Minimum Closed Loop" Follow-up Visit Plan
 
 > Status: draft v0.1, 2026-09-25. Phase 0 deliverable, awaiting the user's final sign-off.
 > Goal: complete one documented follow-up loop before the end of October and produce honest numbers that can go into the application activity list.

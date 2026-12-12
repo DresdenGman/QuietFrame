@@ -1,4 +1,4 @@
--- AIGlasses Lifelog — SQLite schema, contract version 1 (FROZEN)
+-- QuietFrame Lifelog — SQLite schema, contract version 1 (FROZEN)
 -- Source of truth: lifelog/contracts/schema.sql. The server package ships a byte-identical
 -- copy at lifelog/server/quietframe_lifelog/schema.sql (a test asserts they match).
 -- Changes only through a contract-change request to the integrator; bump meta.schema_version.

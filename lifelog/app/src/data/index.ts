@@ -49,7 +49,7 @@ export const data = demo as unknown as {
 
 export const L = {
   appName: "Lifelog",
-  tagline: "AI Glasses · Memory Archive",
+  tagline: "QuietFrame · Memory Archive",
   demoBanner:
     "Front-end demo — all records on this device are fictional showcase data (sample day 2026-04-18). No real capture is running.",
   more: "More",

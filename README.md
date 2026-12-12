@@ -238,7 +238,7 @@ Notes on these commands:
 - The test suite uses synthetic frames and does not download weights. `python -m quietframe.eval` locks the synthetic lamp counts; `python -m quietframe.eval.recorded` skips unless `data/private_eval/labels.json` is present on that machine. Consent, redaction and the private-clip flags are in [RECORDED_EVAL.md](docs/RECORDED_EVAL.md).
 - The dashboard can also send one camera frame or one image once the vision extra is installed.
 - Speech stays off unless you install the audio extra and pass `--tts edge` or `--tts pyttsx3`, or enable the browser-speech checkbox. `edge-tts` sends the guidance sentence — not the picture — to Microsoft's online speech service; do not enable it if that sentence should stay on the machine.
-- The current entry point is `main.py`, with the implementation under `quietframe/`. Earlier prototype instructions that refer to other entry points describe a different stage of the project.
+- The current entry point is `main.py`, with the implementation under `quietframe/`.
 
 </details>
 
@@ -741,7 +741,7 @@ Lifelog's interfaces are frozen as published contracts — prepared contract-fir
 
 **Contributing.** Issues and pull requests are welcome — start with the [contributor guide](docs/CONTRIBUTING.md) and the [issue tracker](https://github.com/DresdenGman/QuietFrame/issues). The most useful contributions follow the survey's own priorities: prompt accuracy, battery life, and audio clarity.
 
-**License and attribution.** Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE) (releases before 2026-12-11 were MIT and remain available under those terms). The QuietFrame name and logo are not covered by the code license — see [TRADEMARK.md](TRADEMARK.md). Earlier project documentation credited [AI-FanGe / OpenAIglasses_for_Navigation](https://github.com/AI-FanGe/OpenAIglasses_for_Navigation) as an upstream code project; historical vision and voice work includes upstream contributions, and existing license notices are retained.
+**License and attribution.** Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE) (releases before 2026-12-11 were MIT and remain available under those terms). The QuietFrame name and logo are not covered by the code license — see [TRADEMARK.md](TRADEMARK.md). Third-party code and notices are recorded in [NOTICE](NOTICE), including the [AI-FanGe / OpenAIglasses_for_Navigation](https://github.com/AI-FanGe/OpenAIglasses_for_Navigation) project (MIT). Existing license notices are retained.
 
 **Responsible use.** This is an assistive-technology **research prototype** and not a medical device, and it is not clinically validated. The current release makes no measured mobility-performance or field-safety claim. It must not replace a white cane, a guide dog, professional mobility support, personal judgment or traffic rules. Outreach figures describe community engagement. Lifelog's demo content is fictional showcase data, and its real capture pipeline is not yet wired in — do not rely on it to record anything.
 

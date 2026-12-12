@@ -55,7 +55,7 @@ python scripts/download_vision_weights.py --accept-license
 python -m quietframe.live --source path/to/clip.mp4 --detector yolox
 ```
 
-`QUIETFRAME_VISION=auto` uses YOLOX only when that file is already present, and otherwise stays on the heuristic. The older ModelScope bundle in [MODEL_DOWNLOAD.md](MODEL_DOWNLOAD.md) is not loaded by this path.
+`QUIETFRAME_VISION=auto` uses YOLOX only when that file is already present, and otherwise stays on the heuristic. No other weight bundle is loaded by this path.
 
 ## Optional speech
 

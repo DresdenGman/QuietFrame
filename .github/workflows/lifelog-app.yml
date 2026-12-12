@@ -145,7 +145,7 @@ jobs:
         with:
           name: Lifelog ${{ github.ref_name }}
           body: |
-            AI Glasses Lifelog companion app — front-end demo build (v0.1.0).
+            QuietFrame Lifelog companion app — front-end demo build (v0.1.0).
 
             **Downloads**
             - Windows: `.exe` (NSIS installer) or `.msi`

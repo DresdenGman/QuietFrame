@@ -1,9 +1,9 @@
-# AIGlasses Lifelog — Architecture (contract v1)
+# QuietFrame Lifelog — Architecture (contract v1)
 
 Companion docs: [CONTRACTS.md](CONTRACTS.md) (frozen interfaces),
 `openapi.yaml`, `schema.sql`, `sample_day/manifest.json`.
 
-> **Identity.** Lifelog is an *experimental, opt-in research-prototype companion* to the AIGlasses navigation
+> **Identity.** Lifelog is an *experimental, opt-in research-prototype companion* to the QuietFrame navigation
 > prototype. It is not a navigation aid, not a medical device, and not a certified assistive product. It never
 > changes navigation guidance. No claim of all-day battery life is made until a measured `BATTERY_TEST` run exists.
 

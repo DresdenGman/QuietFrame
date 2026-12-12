@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: AIGlasses Lifelog API
+  title: QuietFrame Lifelog API
   version: 1.0.0
   summary: Frozen contract v1 for the opt-in lifelog companion (research prototype).
   description: |

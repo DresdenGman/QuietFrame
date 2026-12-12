@@ -22,13 +22,13 @@ QuietFrame combines a wearable hardware experiment, a software guidance prototyp
 | Local speech | Optional `edge-tts`, `pyttsx3`, or browser speech for the guidance sentence | Not a conversation, and not a wearable audio system |
 | Device gateway | Token authentication and per-device rate limit | Does not by itself connect a camera, ESP32 or speech system |
 | 3D design | v0.4 Blender assembly, shell exports, render cameras, rebuild script | Physical scale, exact electronic parts, fastening and print tolerances remain unverified |
-| Earlier exploration | Prior documentation described YOLO/YOLO-E, ESP32, voice and IMU concepts | Those descriptions must not be read as fully integrated capabilities of this runnable release |
+| Intended scope | Four workflow goals: tactile-paving guidance, crosswalk and traffic-light awareness, object search, voice interaction | Only structured light, obstacle and crosswalk handling is implemented; the other three are not part of this release |
 
 ## Broader prototype direction
 
-Earlier project materials describe four intended user workflows: following tactile paving with visual guidance, recognizing crosswalks and traffic lights, finding named objects, and asking questions through voice interaction. They reference ESP32 camera capture, YOLO segmentation, YOLO-E object search, MediaPipe hand cues, and cloud speech/multimodal services.
+QuietFrame is aimed at four user workflows: following tactile paving with visual guidance, recognizing crosswalks and traffic lights, finding named objects, and asking questions through voice interaction.
 
-Those materials explain the broader motivation and integration direction. They do not establish that all four workflows are functional in this release. The runnable core here deliberately accepts structured observations so that guidance behavior can be inspected and replayed independently of cameras, model weights and cloud availability. A complete wearable would additionally need reliable capture, perception, audio, power and enclosure integration, followed by testing in appropriately controlled settings.
+Only the guidance core runs in this release: it accepts structured observations and applies deterministic rules. Recognizing objects from camera frames, distance sensing and spoken conversation remain integration work. The runnable core deliberately accepts structured observations so that guidance behavior can be inspected and replayed independently of cameras, model weights and cloud availability. A complete wearable would additionally need reliable capture, perception, audio, power and enclosure integration, followed by testing in appropriately controlled settings.
 
 ## Architecture
 
@@ -49,7 +49,7 @@ The local vision adapter translates frames into observations. Speech, when enabl
 
 ## Attribution and provenance
 
-The earlier repository README credited [AI-FanGe / OpenAIglasses_for_Navigation](https://github.com/AI-FanGe/OpenAIglasses_for_Navigation) as the upstream code project. Historical vision and voice work includes upstream contributions. Existing attribution and license notices are retained.
+Third-party code and notices are recorded in [NOTICE](../NOTICE), including the [AI-FanGe / OpenAIglasses_for_Navigation](https://github.com/AI-FanGe/OpenAIglasses_for_Navigation) project, whose MIT license is retained.
 
 The v0.4 shell was rebuilt for this project from the Continuous Facets concept, using the existing local assembly as a spatial reference. The concept board was an early design study. Published product angles and staged environments are rendered from the editable v0.4 Blender geometry, not documentary photos of a manufactured device or community event.
 

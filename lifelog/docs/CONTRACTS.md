@@ -1,4 +1,4 @@
-# AIGlasses Lifelog — Frozen Contracts v1 (`quietframe.lifelog.v1`)
+# QuietFrame Lifelog — Frozen Contracts v1 (`quietframe.lifelog.v1`)
 
 | Artifact | Path in repo | Status |
 |---|---|---|

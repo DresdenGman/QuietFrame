@@ -1,7 +1,7 @@
 [package]
 name = "lifelog"
 version = "0.1.0"
-description = "AI Glasses Lifelog companion app (front-end demo shell)"
+description = "QuietFrame Lifelog companion app (front-end demo shell)"
 authors = ["DresdenGman"]
 edition = "2021"
 

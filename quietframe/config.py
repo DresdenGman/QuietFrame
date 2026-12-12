@@ -31,11 +31,11 @@ class Settings:
 
 
 def _raw(name: str) -> str | None:
-    """Read an environment value, accepting the deprecated ``AIGLASSES_`` prefix.
+    """Read an environment value, accepting the previous prefix.
 
-    The old prefix still works so existing ``.env`` files and shell exports do
-    not silently fall back to defaults; it warns once per read and goes away in
-    2.0.
+    The earlier prefix still works so existing ``.env`` files and shell exports
+    do not silently fall back to defaults; it warns once per read and goes away
+    in 2.0.
     """
     value = os.getenv(name)
     if value is not None or not name.startswith(_PREFIX):

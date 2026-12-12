@@ -1,4 +1,4 @@
-"""AI Glasses continuous-facet v0.4. Blender 5.1; source units intentionally uncalibrated."""
+"""QuietFrame continuous-facet v0.4. Blender 5.1; source units intentionally uncalibrated."""
 import bpy,bmesh,math,json,sys,os
 import numpy as np
 from pathlib import Path

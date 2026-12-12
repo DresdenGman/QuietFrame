@@ -7,7 +7,7 @@ export default function Today() {
   const { paused, setPaused, go } = useApp();
   const places = [...new Set(data.segments.map((s) => s.place))];
   const devices = [
-    { icon: Glasses, name: "AI Glasses", status: paused ? "Paused" : "Capturing · 1 frame / 5 min", live: !paused },
+    { icon: Glasses, name: "QuietFrame", status: paused ? "Paused" : "Capturing · 1 frame / 5 min", live: !paused },
     { icon: Watch, name: "Apple Watch", status: paused ? "Paused" : "Recording · ambient audio", live: !paused },
     { icon: Smartphone, name: "Phone", status: "Synced · just now", live: true },
     { icon: Monitor, name: "Computer", status: "Synced · backup done 02:30", live: true },

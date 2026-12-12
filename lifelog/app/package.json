@@ -8,7 +8,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
-  "description": "AI Glasses Lifelog — cross-platform companion app (Tauri 2 + React). Front-end demo build with fictional showcase data.",
+  "description": "QuietFrame Lifelog — cross-platform companion app (Tauri 2 + React). Front-end demo build with fictional showcase data.",
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0",
     "@types/react": "^18.3.12",

@@ -24,7 +24,7 @@ def replay_events(path: Path, engine: GuidanceEngine | None = None) -> list[dict
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Replay AI Glasses observations from JSONL.")
+    parser = argparse.ArgumentParser(description="Replay QuietFrame observations from JSONL.")
     parser.add_argument("events", type=Path, help="Path to a JSONL observation file")
     args = parser.parse_args()
     print(json.dumps(replay_events(args.events), ensure_ascii=False, indent=2))

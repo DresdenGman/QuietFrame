@@ -1,4 +1,4 @@
-# Lifelog — AI Glasses companion app
+# Lifelog — QuietFrame companion app
 
 One codebase, five platforms: **iOS · Android · macOS · Windows · Linux**.
 Tauri 2 native shell + React + Vite + TypeScript front-end.

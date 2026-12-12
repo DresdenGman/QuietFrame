@@ -5,14 +5,13 @@ changes since the last release.
 
 ## Unreleased — Package rename with a compatibility layer (2026-12-12)
 
-- The import package is `quietframe`. `aiglasses` remains as a forwarding
-  shim, so `import aiglasses`, `from aiglasses.vision import …` and
-  `python -m aiglasses.eval` resolve to the same module objects — class
-  identity and `isinstance` checks are unaffected. The shim is removed in 2.0.
-- Environment variables are `QUIETFRAME_*`. The old `AIGLASSES_*` names are
-  still read and warn once, so an existing `.env` cannot silently fall back to
-  demo defaults.
-- Evaluation labels carrying the previous schema identifier still load.
+- The import package is `quietframe`. A forwarding alias keeps older imports
+  working until 2.0, and it resolves to the same module objects, so class
+  identity and `isinstance` checks are unaffected.
+- Environment variables are `QUIETFRAME_*`. The previous prefix is still read
+  and warns once, so an existing `.env` cannot silently fall back to demo
+  defaults.
+- Evaluation labels written under the previous schema identifier still load.
 - Documentation, CI workflows, the Lifelog contracts and the packaged fixtures
   use the new names.
 
