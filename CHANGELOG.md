@@ -3,6 +3,13 @@
 Project-level releases are described in `docs/RELEASE_*.md`. This file records
 changes since the last release.
 
+## Unreleased — Documentation and build housekeeping (2026-12-12)
+
+- `.gitattributes` drops LFS rules for seven file paths that no longer exist in
+  the repository.
+- README §6.2 states the current demo scope directly for tactile-paving
+  navigation and object search.
+
 ## Unreleased — License change (2026-12-11)
 
 - Project license changed from MIT to Apache License 2.0, adding an

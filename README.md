@@ -503,9 +503,9 @@ The navigation guidance never promises safety or independent travel, and the nav
 
 | Workflow | Intended assistance | Current repository scope |
 |---|---|---|
-| **Tactile-paving navigation** | Recognise a path, describe alignment, identify nearby obstacles | Earlier materials describe YOLO segmentation experiments. The current demo handles obstacle observations; it does not implement a complete tactile-path pipeline |
+| **Tactile-paving navigation** | Recognise a path, describe alignment, identify nearby obstacles | The current demo handles obstacle observations; it does not implement a complete tactile-path pipeline |
 | **Crosswalk and traffic-light awareness** | Identify a crosswalk; communicate light observations with uncertainty | The engine handles structured crosswalk and red/green/unknown inputs. Live recognition accuracy and safe crossing are not established |
-| **Object search** | Find a named object; give location cues | Earlier materials describe YOLO-E detection and MediaPipe hand cues. Not integrated into the current demo (Lifelog's object finder, §7, covers the memory side) |
+| **Object search** | Find a named object; give location cues | Not integrated into the current demo (Lifelog's object finder, §7, covers the memory side) |
 | **Tactile math plates (desk use)** | Hear the tour of a 3D-printed [Tactile Math Atlas](https://github.com/DresdenGman/Tactile-Math-Atlas) plate when its NFC tag is read | `quietframe-tactile`, `/api/tactile/*` and a `/tactile` page speak only the bundled, hash-checked tours of 32 plates; tags are read by a USB reader on the computer (the glasses have no NFC radio). Tag text and UIDs are never spoken, stored or returned, and the guidance rules are unchanged. Not yet tried with a real tag, reader or student — [details](docs/TACTILE_MATH_ATLAS.md) |
 | **Voice interaction** | Ask and receive spoken help without a visual display | Optional local or browser speech reads a guidance sentence aloud. It does not hold a conversation, and low-confidence vision never becomes a spoken command |
 
