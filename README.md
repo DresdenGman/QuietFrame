@@ -259,7 +259,7 @@ Notes on these commands:
 
 <a name="timeline"></a>
 
-**Latest:** December 2026 — the repository became English-only (with a [one-page Chinese guide](docs/README.zh-CN.md)), the guidance engine was hardened, and the Lifelog site export shrank from about 636 MB to about 46 MB ([changelog](CHANGELOG.md)). November 2026 — Lifelog app v0.1.0 and v0.1.1 released and the demo website published. A fiscal sponsorship application to HCB is **under review and has not been approved**. [Full timeline and dated updates →](docs/TIMELINE.md) · [Development roadmap →](docs/ROADMAP.md)
+**Latest:** December 2026 — the repository became English-only (with a [one-page Chinese guide](docs/README.zh-CN.md)), the guidance engine was hardened, and the Lifelog site export shrank from about 636 MB to about 46 MB ([changelog](CHANGELOG.md)). November 2026 — Lifelog app v0.1.0 and v0.1.1 released and the demo website published. The project is fiscally sponsored by [HCB](https://hcb.hackclub.com/ai-glasses-for-navigation) (Hack Club), approved in December 2026. [Full timeline and dated updates →](docs/TIMELINE.md) · [Development roadmap →](docs/ROADMAP.md)
 
 **What exists, and what still needs work.** The repository provides a working software demonstration and inspectable design assets. It does not yet establish a fully integrated, field-validated navigation device.
 
@@ -297,7 +297,7 @@ Development began in **early 2025** (building started in late 2024); the initial
 - **2026-12** — English-only repository, guidance-engine hardening (per-device repeat suppression, stricter input validation), rebuilt demo dashboard, and a much smaller Lifelog site.
 - **2026-11-20** — Lifelog app released: [lifelog-v0.1.0](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.0) and [lifelog-v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1), seven installer packages each across Windows, macOS, Linux and Android (Android APK unsigned; no iOS installer yet). The demo website and app received a full design polish the same day (plan from a Google AI Studio / Gemini consultation, adjudicated against this project's constraints; post-polish axe accessibility scan: zero violations).
 - **2026-11-19** — Lifelog demo website published. The frozen contracts were prepared contract-first on 2026-11-19 and merged as PR #18 early on 2026-11-20, ahead of the implementations.
-- **2026-11-18** — A fiscal sponsorship application was submitted to HCB (Hack Club's fiscal sponsorship programme). It is **under review and has not been approved**.
+- **2026-11-18** — A fiscal sponsorship application was submitted to HCB (Hack Club's fiscal sponsorship programme); it was approved on 2026-12-06.
 
 The early development dates and community history are provided by the project creator; publication and software milestones are documented in the [commit history](https://github.com/DresdenGman/QuietFrame/commits/main/).
 
@@ -746,3 +746,5 @@ Lifelog's interfaces are frozen as published contracts — prepared contract-fir
 **Responsible use.** This is an assistive-technology **research prototype** and not a medical device, and it is not clinically validated. The current release makes no measured mobility-performance or field-safety claim. It must not replace a white cane, a guide dog, professional mobility support, personal judgment or traffic rules. Outreach figures describe community engagement. Lifelog's demo content is fictional showcase data, and its real capture pipeline is not yet wired in — do not rely on it to record anything.
 
 **Acknowledgements.** Thank you to the residents and organisers of the participating communities, to the 85 survey respondents — including everyone who reported problems plainly — and to the builders who followed the guide and sent back what they learned. The making instruction model is deliberate: knowledge that stays in the community matters alongside the device itself.
+
+**Sponsors.** QuietFrame is fiscally sponsored by [HCB](https://hcb.hackclub.com/ai-glasses-for-navigation) (Hack Club). [PCBWay](https://www.pcbway.com) is sponsoring PCB fabrication and 3D printing for the next hardware revision, starting with the v0.5 ToF sensor housing and the custom carrier board.
