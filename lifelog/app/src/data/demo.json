@@ -309,7 +309,7 @@
    "q": "Which tram line did I take this morning?",
    "a": "You took tram line 4 toward Fernhollow this morning.",
    "status": "answered",
-   "uncertain": true,
+   "uncertain": false,
    "evidence": [
     {
      "label": "Segment",
@@ -432,7 +432,7 @@
    "q": "Where is my desk lamp now?",
    "a": "Your desk lamp is now at home. It was earlier at Fernhollow Repair Cafe on the shelf labeled 'waiting for parts'.",
    "status": "uncertain",
-   "uncertain": false,
+   "uncertain": true,
    "evidence": [
     {
      "label": "Frame · Fernhollow Repair Cafe",
@@ -706,7 +706,7 @@
    "q": "What did she say would be ready on Tuesday?",
    "a": "It's unclear which person 'she' refers to. One speaker said \"The replacement switch should arrive Tuesday\" (repair cafe), while another said \"That lamp repair manual you reserved will be ready Tuesday afternoon\" (library).",
    "status": "uncertain",
-   "uncertain": false,
+   "uncertain": true,
    "evidence": [
     {
      "label": "Speaker B · Speech",
@@ -854,7 +854,7 @@
    "q": "When did I last go swimming?",
    "a": "Your last recorded swim was a morning pool session on August 30, 2026, before a long Sunday dinner later that day.",
    "status": "uncertain",
-   "uncertain": false,
+   "uncertain": true,
    "evidence": [
     {
      "label": "Day",
@@ -890,7 +890,7 @@
    "q": "Who was at Thanksgiving?",
    "a": "Thanksgiving was at your sister's house, with a toast at the family's request, but the record doesn't list who attended. A radio for Pip is mentioned, but it's unclear whether Pip was present.",
    "status": "uncertain",
-   "uncertain": false,
+   "uncertain": true,
    "evidence": [
     {
      "label": "Day",
@@ -913,7 +913,7 @@
    "q": "When did I buy the multimeter?",
    "a": "The latest record of you buying a multimeter is 17 January 2026, at the corner hardware store, where you compared two meters and took the one with the clearer dial and simpler probes. An earlier record on 2 January 2026 also has you buying a multimeter and a reel of solder on the way home, so two purchases are recorded and the later one is the most recent.",
    "status": "uncertain",
-   "uncertain": false,
+   "uncertain": true,
    "evidence": [
     {
      "label": "Day",
@@ -956,7 +956,7 @@
    "q": "Which costumes did I fix for the Larsen kids?",
    "a": "You repaired costumes for the kids, but the records do not name which costumes. One costume involved a robot arm and a loose wrist strap you glued.",
    "status": "uncertain",
-   "uncertain": false,
+   "uncertain": true,
    "evidence": [
     {
      "label": "Highlight · Home",
@@ -1006,7 +1006,7 @@
    "q": "When did I make dumplings with the neighbors?",
    "a": "The records show dumpling making for a neighborhood dinner on February 13, but the folding session that day names family, not neighbors; another folding session on February 17 includes other people but does not label them as neighbors.",
    "status": "uncertain",
-   "uncertain": false,
+   "uncertain": true,
    "evidence": [
     {
      "label": "Day",
@@ -1060,7 +1060,7 @@
    "q": "Did I finish exporting the year book?",
    "a": "You exported a first draft of the year book earlier on. The full export later finished, with a bound copy ordered for the shelf above the bench.",
    "status": "uncertain",
-   "uncertain": false,
+   "uncertain": true,
    "evidence": [
     {
      "label": "Day",

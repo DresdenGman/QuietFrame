@@ -4,6 +4,11 @@ Speech is off unless a caller selects it. ``edge-tts`` sends the sentence to
 Microsoft's online speech service and does not send the camera frame.
 ``pyttsx3`` keeps synthesis on the machine and needs an operating-system voice
 such as espeak. Neither path is a conversational assistant.
+
+Every sink can be interrupted. ``PriorityAnnouncer`` puts one worker thread in
+front of a sink so that an urgent prompt cuts off whatever is playing and
+replaces anything still waiting, while ordinary sentences queue behind it and
+only the newest waiting one is kept (stale guidance is worse than none).
 """
 
 from __future__ import annotations
@@ -11,9 +16,14 @@ from __future__ import annotations
 import shutil
 import subprocess
 import sys
+import threading
+from collections import deque
 from pathlib import Path
 
-from .guidance import SUPPRESSED_MESSAGE, Guidance
+from .guidance import SUPPRESSED_MESSAGES, Guidance, resolve_locale
+
+# Default edge-tts voice for each guidance locale.
+EDGE_VOICES = {"zh-CN": "zh-CN-XiaoxiaoNeural", "en": "en-US-AriaNeural"}
 
 
 class SpeechDependencyError(RuntimeError):
@@ -22,7 +32,7 @@ class SpeechDependencyError(RuntimeError):
 
 def utterance_for(guidance: Guidance) -> str | None:
     """Return the sentence to speak, or None when the engine suppressed a repeat."""
-    if guidance.suppressed or guidance.message == SUPPRESSED_MESSAGE:
+    if guidance.suppressed or guidance.message in SUPPRESSED_MESSAGES:
         return None
     return guidance.message or None
 
@@ -51,36 +61,81 @@ class SilentSpeech:
     def speak(self, text: str) -> None:
         return None
 
+    def interrupt(self) -> None:
+        return None
+
 
 class EdgeSpeech:
-    def __init__(self, voice: str = "en-US-AriaNeural", synthesizer=None, player=None) -> None:
+    def __init__(self, voice: str = EDGE_VOICES["zh-CN"], synthesizer=None, player=None) -> None:
         self.voice = voice
         self.enabled = True
         self._synthesizer = synthesizer
         self._player = player
+        self._lock = threading.Lock()
+        self._process: subprocess.Popen | None = None
+        self._interrupted = False
 
     def speak(self, text: str) -> None:
         import tempfile
 
         synthesize = self._synthesizer or _edge_synthesize
-        player = self._player or _play_or_save
+        player = self._player or self._play
+        with self._lock:
+            self._interrupted = False
         with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as handle:
             path = handle.name
         try:
             synthesize(text, self.voice, path)
+            with self._lock:
+                if self._interrupted:
+                    return
             player(path)
         finally:
             Path(path).unlink(missing_ok=True)
+
+    def interrupt(self) -> None:
+        """Stop the clip that is playing, or skip the one being synthesised."""
+        with self._lock:
+            self._interrupted = True
+            process = self._process
+        if process is not None and process.poll() is None:
+            process.terminate()
+
+    def _play(self, path: str) -> None:
+        command = _player_command(path)
+        if command is None:
+            _save_clip(path)
+            return
+        with self._lock:
+            if self._interrupted:
+                return
+            self._process = subprocess.Popen(command)
+        try:
+            self._process.wait()
+        finally:
+            with self._lock:
+                self._process = None
 
 
 class Pyttsx3Speech:
     def __init__(self, factory=None) -> None:
         self.enabled = True
         self._factory = factory or _pyttsx3_engine
+        self._engine = None
+
+    def interrupt(self) -> None:
+        """Ask the running pyttsx3 engine to stop. Best effort: some drivers ignore it."""
+        engine = self._engine
+        if engine is not None:
+            try:
+                engine.stop()
+            except Exception:  # noqa: BLE001 - a voice that cannot stop must not crash the caller
+                pass
 
     def speak(self, text: str) -> None:
         try:
             engine = self._factory()
+            self._engine = engine
             engine.say(text)
             engine.runAndWait()
         except SpeechDependencyError:
@@ -91,7 +146,106 @@ class Pyttsx3Speech:
             ) from error
 
 
-def resolve_speech(name: str, voice: str | None = None):
+class PriorityAnnouncer:
+    """One worker thread in front of a ``SpeechSink``, with urgent preemption.
+
+    - ``announce(text, urgent=True)`` interrupts the sentence that is playing,
+      drops anything waiting, and is spoken next.
+    - ``announce(text)`` waits behind urgent sentences. Only the newest waiting
+      ordinary sentence is kept; older ones are dropped as stale. An ordinary
+      sentence never interrupts anything.
+    """
+
+    def __init__(self, sink) -> None:
+        self.sink = sink
+        self.enabled = getattr(sink, "enabled", True)
+        self._cond = threading.Condition()
+        self._urgent: deque[str] = deque()
+        self._normal: str | None = None
+        self._speaking: str | None = None
+        self._speaking_urgent = False
+        self._closed = False
+        self.dropped = 0
+        self.interrupted = 0
+        self._thread = threading.Thread(target=self._run, name="speech-announcer", daemon=True)
+        self._thread.start()
+
+    def speak(self, text: str) -> None:
+        self.announce(text)
+
+    def announce(self, text: str, urgent: bool = False) -> None:
+        cut = False
+        with self._cond:
+            if self._closed:
+                return
+            if urgent:
+                self.dropped += len(self._urgent) + (1 if self._normal is not None else 0)
+                self._urgent.clear()
+                self._normal = None
+                self._urgent.append(text)
+                if self._speaking is not None:
+                    cut = True
+                    self.interrupted += 1
+            else:
+                if self._normal is not None:
+                    self.dropped += 1
+                self._normal = text
+            self._cond.notify_all()
+        if cut:
+            interrupt = getattr(self.sink, "interrupt", None)
+            if interrupt is not None:
+                interrupt()
+
+    def interrupt(self) -> None:
+        """Stop what is playing and drop everything waiting."""
+        with self._cond:
+            self._urgent.clear()
+            self._normal = None
+            speaking = self._speaking is not None
+            self._cond.notify_all()
+        if speaking:
+            interrupt = getattr(self.sink, "interrupt", None)
+            if interrupt is not None:
+                interrupt()
+
+    def wait_idle(self, timeout: float = 5.0) -> bool:
+        with self._cond:
+            return self._cond.wait_for(
+                lambda: self._closed or (not self._urgent and self._normal is None and self._speaking is None),
+                timeout=timeout,
+            )
+
+    def close(self, timeout: float = 2.0) -> None:
+        with self._cond:
+            self._closed = True
+            self._cond.notify_all()
+        self.interrupt()
+        self._thread.join(timeout=timeout)
+
+    def _run(self) -> None:
+        while True:
+            with self._cond:
+                self._cond.wait_for(lambda: self._closed or self._urgent or self._normal is not None)
+                if self._closed:
+                    return
+                if self._urgent:
+                    text, urgent = self._urgent.popleft(), True
+                else:
+                    text, urgent = self._normal, False
+                    self._normal = None
+                self._speaking, self._speaking_urgent = text, urgent
+            try:
+                self.sink.speak(text)
+            except Exception as error:  # noqa: BLE001 - a broken voice must not kill the thread
+                print(f"Speech failed: {error}", file=sys.stderr)
+            finally:
+                with self._cond:
+                    self._speaking = None
+                    self._speaking_urgent = False
+                    self._cond.notify_all()
+
+
+def resolve_speech(name: str, voice: str | None = None, locale: str | None = None):
     cleaned = (name or "none").strip().lower()
     if cleaned in {"", "off", "text"}:
         cleaned = "none"
@@ -103,7 +257,7 @@ def resolve_speech(name: str, voice: str | None = None):
                 "edge-tts is not installed. Install the audio extra: pip install -e '.[audio]'. "
                 "This sends the guidance sentence, not the image, to Microsoft's speech service."
             )
-        return EdgeSpeech(voice=voice or "en-US-AriaNeural")
+        return EdgeSpeech(voice=voice or EDGE_VOICES[resolve_locale(locale)])
     if cleaned == "pyttsx3":
         if not pyttsx3_available():
             raise SpeechDependencyError(
@@ -129,16 +283,21 @@ def _edge_synthesize(text: str, voice: str, path: str) -> None:
     asyncio.run(_save())
 
 
-def _play_or_save(path: str) -> None:
-    players = (
-        ("ffplay", ["-nodisp", "-autoexit", "-loglevel", "quiet"]),
-        ("mpv", ["--no-video", "--really-quiet"]),
-        ("mpg123", ["-q"]),
-    )
-    for program, args in players:
+_PLAYERS = (
+    ("ffplay", ["-nodisp", "-autoexit", "-loglevel", "quiet"]),
+    ("mpv", ["--no-video", "--really-quiet"]),
+    ("mpg123", ["-q"]),
+)
+
+
+def _player_command(path: str) -> list[str] | None:
+    for program, args in _PLAYERS:
         if shutil.which(program):
-            subprocess.run([program, *args, path], check=False)
-            return
+            return [program, *args, path]
+    return None
+
+
+def _save_clip(path: str) -> None:
     destination = Path("demo_output")
     destination.mkdir(exist_ok=True)
     target = destination / "last-guidance.mp3"

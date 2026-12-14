@@ -72,9 +72,10 @@ def answers(locale):
         for e in a.get("evidence", [])[:3]:
             ev.append({"label": e["label"], "time": hm(e["ts_local"]),
                        "certainty": e.get("certainty", "confident"), "seg": seg_index_for(e["ts"])})
-        certs = {e["certainty"] for e in a.get("evidence", [])}
+        # The badge follows the answer's own status, not its evidence: an answer
+        # can be uncertain while every cited record is confident (and the reverse).
         out.append({"id": a["id"], "q": a["question"], "a": a["answer"],
-                    "status": a["status"], "uncertain": "uncertain" in certs, "evidence": ev})
+                    "status": a["status"], "uncertain": a["status"] == "uncertain", "evidence": ev})
     return out
 
 # ---------- objects ----------

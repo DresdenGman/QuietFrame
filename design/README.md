@@ -1,5 +1,7 @@
 # Latest 3D design
 
+> **Paused (December 2026).** New renders and marketing assets are paused until the retention north star moves ([roadmap](../docs/ROADMAP.md#north-star-retention)). Existing files stay as they are.
+
 **[Continuous Facets v0.4.0](v0.4/README.md)** is the current exterior direction.
 
 Design v0.4 names this enclosure study only. The Python package in `pyproject.toml` is a separate label (currently 0.1.0) and is not a product release of the glasses.

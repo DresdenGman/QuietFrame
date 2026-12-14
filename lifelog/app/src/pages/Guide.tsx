@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Volume2, Play, Square } from "lucide-react";
 import { data } from "../data";
-import { useApp } from "../components/store";
+import { ANSWER_MIN } from "../components/store";
 import { SectionTitle, UncertainBadge } from "../components/shared";
 
 /**
@@ -10,7 +10,7 @@ import { SectionTitle, UncertainBadge } from "../components/shared";
  * the confidence threshold is announced as "uncertain", never guessed.
  */
 export default function Guide() {
-  const { threshold } = useApp();
+  const threshold = ANSWER_MIN;
   const [playing, setPlaying] = useState(false);
   const [idx, setIdx] = useState(0);
   const feed = data.guideFeed;
@@ -31,7 +31,7 @@ export default function Guide() {
         <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
           <Volume2 size={20} />
           <strong>Voice narration</strong>
-          <span className="mono dim">{`confidence threshold ${threshold.toFixed(2)} (adjustable in Settings)`}</span>
+          <span className="mono dim">{`confidence gate ${threshold.toFixed(2)} (fixed, same as the navigation engine)`}</span>
           <button className="pause-btn" style={{ width: "auto", padding: "10px 18px", marginLeft: "auto", fontSize: "0.98rem" }}
             onClick={() => { if (idx >= feed.length - 1) setIdx(0); setPlaying(!playing); }}>
             {playing ? <Square size={16} /> : <Play size={16} />} {playing ? "Stop" : "Play the sample day"}

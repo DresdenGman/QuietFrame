@@ -1,10 +1,15 @@
+import threading
 from pathlib import Path
 
 import pytest
 
 from quietframe.adapters import SpeechSink
+from quietframe.guidance import GuidanceEngine, Observation
+from quietframe.pipeline import run_frames
 from quietframe.speech import (
+    EDGE_VOICES,
     EdgeSpeech,
+    PriorityAnnouncer,
     Pyttsx3Speech,
     SilentSpeech,
     SpeechDependencyError,
@@ -36,6 +41,9 @@ def test_edge_resolver_can_build_a_sink_when_the_package_exists(monkeypatch):
     speech = resolve_speech("edge")
     assert isinstance(speech, EdgeSpeech)
     assert speech.enabled is True
+    assert speech.voice == EDGE_VOICES["zh-CN"]  # Chinese is the default guidance locale
+    assert resolve_speech("edge", locale="en").voice == EDGE_VOICES["en"]
+    assert resolve_speech("edge", voice="custom", locale="en").voice == "custom"
 
 
 def test_edge_speech_plays_injected_audio_without_a_network_call():
@@ -75,3 +83,183 @@ def test_missing_pyttsx3_explains_the_optional_extra(monkeypatch):
     monkeypatch.setattr("quietframe.speech.pyttsx3_available", lambda: False)
     with pytest.raises(SpeechDependencyError, match=r"\[audio\]"):
         resolve_speech("pyttsx3")
+
+
+# ---------------------------------------------------------------------------
+# Interruption and urgent preemption
+
+
+class BlockingSink:
+    """Records sentences; each one plays until interrupt() or release()."""
+
+    enabled = True
+
+    def __init__(self):
+        self.started = []
+        self.finished = []
+        self.interrupts = 0
+        self._stop = threading.Event()
+        self.playing = threading.Event()
+
+    def speak(self, text):
+        self._stop.clear()
+        self.started.append(text)
+        self.playing.set()
+        cut = self._stop.wait(timeout=5)
+        self.playing.clear()
+        self.finished.append((text, "cut" if cut else "done"))
+
+    def interrupt(self):
+        self.interrupts += 1
+        self._stop.set()
+
+    def release(self):
+        self._stop.set()
+
+
+def test_every_sink_can_be_interrupted():
+    for sink in (SilentSpeech(), EdgeSpeech(synthesizer=lambda *a: None, player=lambda p: None),
+                 Pyttsx3Speech(factory=lambda: None)):
+        assert isinstance(sink, SpeechSink)
+        sink.interrupt()  # safe when nothing is playing
+
+
+def test_pyttsx3_interrupt_stops_the_running_engine():
+    class FakeEngine:
+        stopped = False
+
+        def say(self, text):
+            pass
+
+        def runAndWait(self):
+            pass
+
+        def stop(self):
+            self.stopped = True
+
+    engine = FakeEngine()
+    speech = Pyttsx3Speech(factory=lambda: engine)
+    speech.speak("x")
+    speech.interrupt()
+    assert engine.stopped
+
+
+def test_edge_interrupt_during_synthesis_skips_playback():
+    played = []
+    speech = EdgeSpeech(player=played.append)
+
+    def synthesize(text, voice, path):
+        Path(path).write_bytes(b"ID3fake")
+        speech.interrupt()  # an urgent prompt arrived while this clip was being made
+
+    speech._synthesizer = synthesize
+    speech.speak("前方有障碍。")
+    assert played == []
+
+
+def test_urgent_prompt_cuts_off_a_navigation_sentence():
+    sink = BlockingSink()
+    announcer = PriorityAnnouncer(sink)
+    try:
+        announcer.announce("人行横道。")
+        assert sink.playing.wait(2)
+        announcer.announce("红灯。", urgent=True)
+        assert announcer.wait_idle(timeout=0.2) is False  # the urgent sentence is now playing
+        sink.release()
+        assert announcer.wait_idle(timeout=2)
+    finally:
+        announcer.close()
+    assert sink.started == ["人行横道。", "红灯。"]
+    assert sink.finished[0] == ("人行横道。", "cut")
+    assert sink.interrupts >= 1
+    assert announcer.interrupted == 1
+
+
+def test_urgent_prompt_drops_stale_waiting_sentences():
+    sink = BlockingSink()
+    announcer = PriorityAnnouncer(sink)
+    try:
+        announcer.announce("first")
+        assert sink.playing.wait(2)
+        announcer.announce("stale")             # waits behind "first"
+        announcer.announce("red", urgent=True)  # cuts "first" and drops "stale"
+        for _ in range(2):
+            assert sink.playing.wait(2)
+            sink.release()
+            sink.playing.clear()
+        assert announcer.wait_idle(timeout=2)
+    finally:
+        announcer.close()
+    assert "stale" not in sink.started
+    assert sink.started == ["first", "red"]
+
+
+def test_ordinary_sentences_never_interrupt_and_only_the_newest_waits():
+    sink = BlockingSink()
+    announcer = PriorityAnnouncer(sink)
+    try:
+        announcer.announce("one")
+        assert sink.playing.wait(2)
+        announcer.announce("two")
+        announcer.announce("three")  # replaces "two" while "one" is still playing
+        assert sink.interrupts == 0
+        for _ in range(2):
+            assert sink.playing.wait(2)
+            sink.release()
+            sink.playing.clear()
+        assert announcer.wait_idle(timeout=2)
+    finally:
+        announcer.close()
+    assert sink.started == ["one", "three"]
+    assert announcer.dropped == 1
+
+
+def test_a_failing_voice_does_not_stop_the_announcer():
+    class Broken:
+        enabled = True
+
+        def __init__(self):
+            self.calls = 0
+
+        def speak(self, text):
+            self.calls += 1
+            if self.calls == 1:
+                raise RuntimeError("no audio device")
+
+    sink = Broken()
+    announcer = PriorityAnnouncer(sink)
+    try:
+        announcer.announce("a")
+        assert announcer.wait_idle(timeout=2)
+        announcer.announce("b")
+        assert announcer.wait_idle(timeout=2)
+    finally:
+        announcer.close()
+    assert sink.calls == 2
+
+
+def test_pipeline_marks_urgent_guidance_when_announcing():
+    class Recorder:
+        enabled = True
+
+        def __init__(self):
+            self.calls = []
+
+        def speak(self, text):
+            raise AssertionError("announce should be used")
+
+        def announce(self, text, urgent=False):
+            self.calls.append((text, urgent))
+
+    class Adapter:
+        batches = [
+            [Observation("crosswalk", 0.9)],
+            [Observation("traffic_light", 0.95, light_state="red")],
+        ]
+
+        def analyze_image(self, _frame):
+            return self.batches.pop(0)
+
+    speech = Recorder()
+    run_frames(Adapter(), frames=[0, 1], speech=speech, clock=[0, 1], engine=GuidanceEngine())
+    assert speech.calls == [("人行横道。", False), ("红灯。", True)]

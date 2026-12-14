@@ -28,8 +28,13 @@ def test_observation_endpoint_returns_conservative_guidance():
     )
     assert response.status_code == 200
     assert response.json()["level"] == "urgent"
-    assert response.json()["actionable"] is True
+    assert response.json()["actionable"] is False  # a red light is a prompt, never a command
+    assert response.json()["detail"]
     assert response.json()["event"]["kind"] == "traffic_light"
+
+
+def test_health_reports_the_guidance_locale():
+    assert client().get("/api/health").json()["locale"] == "zh-CN"
 
 
 def test_events_are_bounded_metadata_without_raw_media():

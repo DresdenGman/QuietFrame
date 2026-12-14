@@ -1,4 +1,4 @@
-**Open-source QuietFrame glasses under US$35 that say what they see — and say "uncertain" instead of guessing.**
+**Open-source AI navigation glasses under US$35 that say what they see — and say "uncertain" instead of guessing.**
 
 ## What this is
 
@@ -19,7 +19,7 @@ The moments where it helped are specific (first two translated from Chinese):
 And the honest numbers:
 - Overall helpfulness 3.47 out of 5; of the 64 people who used it, 9 are still using it.
 - Most-reported problems: inaccurate prompts (48%) and short battery life (36%).
-- In everyday use, one charge lasts about 3 hours 15 minutes (the maker's own usage log, not a lab measurement).
+- In everyday use, one charge lasts about 3 hours 15 minutes (the creator's report from mixed everyday use, not a timed run).
 
 ## What it cannot do
 

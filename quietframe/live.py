@@ -12,8 +12,9 @@ from pathlib import Path
 from time import monotonic
 
 from .config import load_settings
+from .guidance import GuidanceEngine, resolve_locale
 from .pipeline import iter_guidance
-from .speech import SpeechDependencyError, resolve_speech
+from .speech import PriorityAnnouncer, SpeechDependencyError, resolve_speech
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 
@@ -92,7 +93,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--detector", choices=("heuristic", "yolox", "auto"))
     parser.add_argument("--weights", type=Path, help="Optional YOLOX ONNX file")
     parser.add_argument("--tts", choices=("none", "edge", "pyttsx3"))
-    parser.add_argument("--voice", help="Voice name for edge-tts, such as en-US-AriaNeural")
+    parser.add_argument("--voice", help="Voice name for edge-tts, such as zh-CN-XiaoxiaoNeural or en-US-AriaNeural")
+    parser.add_argument("--locale", help="Guidance language: zh-CN (default) or en. Overrides QUIETFRAME_LOCALE.")
     parser.add_argument("--max-frames", type=int, default=0, help="Stop after this many processed frames. 0 runs until the source ends.")
     parser.add_argument("--stride", type=int, default=8, help="Process every Nth captured frame. Ignored for a still image.")
     parser.add_argument("--min-confidence", type=float, default=0.70)
@@ -112,9 +114,14 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     detector = args.detector or settings.vision_detector
     tts_name = args.tts or settings.tts
+    try:
+        locale = resolve_locale(args.locale or settings.locale)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 2
     weights = args.weights or (Path(settings.vision_weights) if settings.vision_weights else None)
     try:
-        speech = resolve_speech(tts_name, voice=args.voice)
+        speech = resolve_speech(tts_name, voice=args.voice, locale=locale)
     except (SpeechDependencyError, ValueError) as error:
         print(error, file=sys.stderr)
         return 2
@@ -123,6 +130,7 @@ def main(argv: list[str] | None = None) -> int:
         "Low-confidence results stay non-actionable, and this path does not measure distance.",
         file=sys.stderr,
     )
+    announcer = PriorityAnnouncer(speech) if getattr(speech, "enabled", False) else None
     try:
         if args.synthetic:
             from .vision import LocalVisionAdapter, synthetic_demo_frames
@@ -134,21 +142,26 @@ def main(argv: list[str] | None = None) -> int:
 
             frames = iterate_source(args.source, stride=args.stride, max_frames=args.max_frames)
             adapter = LocalVisionAdapter(detector, weights)
+        engine = GuidanceEngine(min_confidence=args.min_confidence, cooldown_seconds=args.cooldown, locale=locale)
         rows = iter_guidance(
             adapter,
             frames,
-            speech=speech,
+            engine=engine,
+            speech=announcer or speech,
             time_source=monotonic,
-            min_confidence=args.min_confidence,
-            cooldown_seconds=args.cooldown,
         )
         for row in rows:
             print(json.dumps(row, ensure_ascii=False), flush=True)
+        if announcer is not None:
+            announcer.wait_idle(timeout=10)  # let the last sentence finish before exiting
     except KeyboardInterrupt:
         return 0
     except (FileNotFoundError, RuntimeError, ValueError) as error:
         print(error, file=sys.stderr)
         return 1
+    finally:
+        if announcer is not None:
+            announcer.close()
     return 0
 
 

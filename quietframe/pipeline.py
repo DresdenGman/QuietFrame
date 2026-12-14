@@ -2,10 +2,11 @@
 
 ``select_guidance`` picks one message per frame in this order:
 
-1. actionable urgent guidance (a red light, a near obstacle), including a
+1. urgent guidance (a red-light prompt, a near obstacle), including a
    suppressed repeat of one: while a red light stays in view inside its
    cooldown window, the frame outputs the silent repeat status rather than a
-   navigation message;
+   navigation message. A red light is urgent but never actionable: it is a
+   prompt, not a crossing decision;
 2. an uncertainty status about a hazard: a traffic light or obstacle below the
    confidence gate or with an invalid confidence score, a traffic light in an
    unknown state, or an obstacle with an invalid distance;
@@ -27,14 +28,29 @@ from __future__ import annotations
 from dataclasses import dataclass
 from time import monotonic
 
-from .guidance import Assessment, Guidance, GuidanceEngine, Observation
+from .guidance import (
+    DEFAULT_LOCALE,
+    DETAILS_BY_LOCALE,
+    MESSAGES_BY_LOCALE,
+    Assessment,
+    Guidance,
+    GuidanceEngine,
+    Observation,
+)
 from .speech import SilentSpeech, utterance_for
 
-NO_OBSERVATION = Guidance(
-    "status",
-    "No usable observation in this frame. Please check your surroundings carefully.",
-    False,
-)
+
+def no_observation(locale: str) -> Guidance:
+    """The status for a frame with no usable observation, in the engine's locale."""
+    return Guidance(
+        "status",
+        MESSAGES_BY_LOCALE[locale]["no_observation"],
+        False,
+        detail=DETAILS_BY_LOCALE[locale]["no_observation"],
+    )
+
+
+NO_OBSERVATION = no_observation(DEFAULT_LOCALE)
 
 HAZARD_KINDS = frozenset({"traffic_light", "obstacle"})
 UNCERTAINTY_KEYS = frozenset({"low_confidence", "invalid_confidence", "traffic_unknown", "invalid_distance"})
@@ -64,7 +80,7 @@ def select_guidance(
     now: float | None = None,
 ) -> tuple[Guidance, Observation | None]:
     if not observations:
-        return NO_OBSERVATION, None
+        return no_observation(engine.locale), None
     moment = monotonic() if now is None else now
     ranked = sorted(observations, key=lambda item: item.confidence, reverse=True)
     assessed = [(item, engine.evaluate(item, now=moment)) for item in ranked]
@@ -72,7 +88,7 @@ def select_guidance(
     def sort_key(pair: tuple[Observation, Assessment]) -> tuple[int, float]:
         item, assessment = pair
         guidance = assessment.guidance
-        if guidance.actionable and guidance.level == "urgent":
+        if assessment.key in URGENT_KEYS:
             band = 0
         elif guidance.suppressed and assessment.repeat_of in URGENT_KEYS:
             band = 0
@@ -133,6 +149,10 @@ def iter_guidance(
     The command-line tool passes wall-clock time. Tests pass an explicit clock.
     The same uncertainty sentence is not spoken again inside the cooldown;
     the engine's own repeat suppression is left unchanged.
+
+    A ``speech`` object with an ``announce(text, urgent=...)`` method (see
+    ``speech.PriorityAnnouncer``) is given the priority of each sentence, so an
+    urgent prompt can cut off a navigation sentence that is still playing.
     """
     engine = engine or GuidanceEngine(min_confidence=min_confidence, cooldown_seconds=cooldown_seconds)
     speech = speech if speech is not None else SilentSpeech()
@@ -152,7 +172,11 @@ def iter_guidance(
         if text is not None and getattr(speech, "enabled", True):
             repeat = last_text == text and last_at is not None and (now - last_at) < engine.cooldown_seconds
             if not repeat:
-                speech.speak(text)
+                announce = getattr(speech, "announce", None)
+                if announce is not None:
+                    announce(text, urgent=guidance.level == "urgent")
+                else:
+                    speech.speak(text)
                 spoken = True
                 last_text = text
                 last_at = now

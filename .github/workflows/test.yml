@@ -23,7 +23,10 @@ jobs:
       # the invocation consistent with local development.
       - run: python -m ruff check quietframe tests scripts data/feedback main.py
       - run: python -m pytest -p no:cacheprovider
-      # Generated lamp fixtures only. No weight download. Exit 1 if locked counts move.
+      # facts.yml is the single source of truth for figures quoted in code and docs.
+      - run: python scripts/check_facts.py
+      # Regression test, not an evaluation: generated lamp fixtures only, no weight
+      # download. Exit 1 if locked counts move or any dangerous-direction error appears.
       - run: python -m quietframe.eval --output demo_output/perception_eval.json --csv demo_output/perception_eval.csv
       # No private clip is in the repo. Exit 0 when data/private_eval/labels.json is absent.
       # Does not download weights and does not read a recording.

@@ -4,13 +4,13 @@
 > Pre-submission checks: links live (verified 200 on 2026-09-25), license wording consistent with the repository.
 
 ## Title
-Low-cost QuietFrame glasses — bilingual build guide for assistive makers
+Low-cost AI navigation glasses — bilingual build guide for assistive makers
 
 ## One-liner
-A bilingual (Chinese/English) open maker guide for building a sub-US$30 assistive navigation prototype — with an honest bill of materials, a beginner assembly card, troubleshooting sheet, and a Low-Confidence Behavior Code that requires the device to say "I don't know" instead of inventing instructions.
+A bilingual (Chinese/English) open maker guide for building a sub-US$35 assistive navigation prototype — with an honest bill of materials, a beginner assembly card, troubleshooting sheet, and a Low-Confidence Behavior Code that requires the device to say "I don't know" instead of inventing instructions.
 
 ## Description
-This build guide documents a low-cost, open-source QuietFrame prototype (hardware cost under US$30) designed to be reproducible by community makers. It includes:
+This build guide documents a low-cost, open-source AI navigation glasses prototype (hardware parts cost under US$35 in the US, US$32.29 itemised; under US$20 built in China) designed to be reproducible by community makers. It includes:
 
 - A bilingual bill of materials with honest cost scoping (measured vs. estimated figures clearly labeled; no supplier quotes invented);
 - A step-by-step assembly card for beginners (60–90 minutes, with checkpoints and common mistakes);

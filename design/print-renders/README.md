@@ -1,5 +1,7 @@
 # As-printed renders
 
+> **Paused (December 2026).** New renders and marketing assets are paused until the retention north star moves ([roadmap](../../docs/ROADMAP.md#north-star-retention)). Existing files stay as they are.
+
 Photoreal Blender renders of every QuietFrame housing, shaded as FDM prints in nine filaments. They replace the
 earlier studio renders (01–09), which showed the enclosure in a smooth graphite material that no printer produces.
 

@@ -10,7 +10,7 @@ interface AppState {
   paused: boolean; setPaused: (v: boolean) => void;
   localFirst: boolean; setLocalFirst: (v: boolean) => void;
   retentionDays: number; setRetentionDays: (n: number) => void;
-  threshold: number; setThreshold: (n: number) => void;
+  audioEnabled: boolean; setAudioEnabled: (v: boolean) => void;
   backupTarget: BackupTarget; setBackupTarget: (v: BackupTarget) => void;
   focusSegment: number | null; openSegment: (i: number) => void; clearFocus: () => void;
 }
@@ -19,9 +19,11 @@ const Ctx = createContext<AppState | null>(null);
 
 // ---------- persisted settings (validated on read) ----------
 const PREFIX = "lifelog.";
-export const RETENTION_OPTIONS = [30, 90, 180, 365] as const;
-export const THRESHOLD_MIN = 0.5;
-export const THRESHOLD_MAX = 0.95;
+// Contract: retention_days is 1..365 with a default of 14 (lifelog/docs/CONTRACTS.md §1).
+export const RETENTION_OPTIONS = [7, 14, 30, 90, 180, 365] as const;
+export const RETENTION_DEFAULT = 14;
+// Contract: ANSWER_MIN is fixed at 0.70, the same gate as the navigation engine. Not a user setting.
+export const ANSWER_MIN = 0.7;
 
 function read(k: string): string | null {
   try { return localStorage.getItem(PREFIX + k); } catch { return null; }
@@ -46,8 +48,9 @@ function readNumber(k: string, d: number, ok: (n: number) => boolean): number {
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
-// The app is English-only; drop the locale key older builds persisted.
-try { localStorage.removeItem(PREFIX + "locale"); } catch { /* ignore */ }
+// The app is English-only; drop the locale key older builds persisted. The confidence
+// threshold used to be adjustable; the contract fixes it at ANSWER_MIN, so drop that too.
+try { localStorage.removeItem(PREFIX + "locale"); localStorage.removeItem(PREFIX + "threshold"); } catch { /* ignore */ }
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [page, setPage] = useState<PageKey>("today");
@@ -55,9 +58,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [paused, setPausedS] = useState(() => readBool("paused", false));
   const [localFirst, setLocalFirstS] = useState(() => readBool("localFirst", true));
   const [retentionDays, setRetentionDaysS] = useState(() =>
-    readNumber("retention", 365, (n) => (RETENTION_OPTIONS as readonly number[]).includes(n)));
-  const [threshold, setThresholdS] = useState(() =>
-    readNumber("threshold", 0.7, (n) => n >= THRESHOLD_MIN && n <= THRESHOLD_MAX));
+    readNumber("retention", RETENTION_DEFAULT, (n) => (RETENTION_OPTIONS as readonly number[]).includes(n)));
+  // Contract: audio_enabled defaults to false and is turned on only with an explicit consent acknowledgement.
+  const [audioEnabled, setAudioEnabledS] = useState(() => readBool("audioEnabled", false));
   const [backupTarget, setBackupTargetS] = useState<BackupTarget>(() => readEnum("backupTarget", ["nas", "cloud"] as const, "nas"));
   const [focusSegment, setFocusSegment] = useState<number | null>(null);
   const [systemDark, setSystemDark] = useState(() => window.matchMedia(DARK_QUERY).matches);
@@ -82,12 +85,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     paused, setPaused: (v) => { setPausedS(v); save("paused", v ? "1" : "0"); },
     localFirst, setLocalFirst: (v) => { setLocalFirstS(v); save("localFirst", v ? "1" : "0"); },
     retentionDays, setRetentionDays: (n) => { setRetentionDaysS(n); save("retention", String(n)); },
-    threshold, setThreshold: (n) => { setThresholdS(n); save("threshold", String(n)); },
-    backupTarget, setBackupTarget: (v) => { setBackupTargetS(v); save("backupTarget", v); },
+    audioEnabled, setAudioEnabled: (v) => { setAudioEnabledS(v); save("audioEnabled", v ? "1" : "0"); },
+    // Contract: while local-first is on, backups go to the owner's NAS only (409 local_first_blocks_cloud).
+    backupTarget: localFirst ? "nas" : backupTarget,
+    setBackupTarget: (v) => { if (localFirst && v === "cloud") return; setBackupTargetS(v); save("backupTarget", v); },
     focusSegment,
     openSegment: (i) => { setFocusSegment(i); setPage("timeline"); },
     clearFocus: () => setFocusSegment(null),
-  }), [page, theme, paused, localFirst, retentionDays, threshold, backupTarget, focusSegment]);
+  }), [page, theme, paused, localFirst, retentionDays, audioEnabled, backupTarget, focusSegment]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

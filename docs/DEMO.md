@@ -93,7 +93,7 @@ python -m quietframe.replay demo/safety-regression.jsonl
 
 ## Tests
 
-CI installs the dev and vision extras, runs the suite, and runs `python -m quietframe.eval` on Python 3.10, 3.11, and 3.12. It uses synthetic frames. It does not download weights or play audio.
+CI installs the dev and vision extras, runs the suite, and runs `python -m quietframe.eval` on Python 3.10, 3.11, 3.12 and 3.13. It uses synthetic frames. It does not download weights or play audio.
 
 `requirements-dev.txt` installs pytest and httpx. Camera tests also need the vision extra:
 

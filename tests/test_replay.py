@@ -23,5 +23,8 @@ def test_replay_rejects_invalid_jsonl(tmp_path):
 def test_safety_regression_replay_separates_information_from_actions():
     path = Path(__file__).resolve().parents[1] / "demo" / "safety-regression.jsonl"
     results = replay_events(path)
-    assert [row["actionable"] for row in results] == [False, False, False, False, False, True, True]
+    # Only the near obstacle is actionable. The high-confidence red light is an
+    # urgent prompt, never a command.
+    assert [row["actionable"] for row in results] == [False, False, False, False, False, True, False]
     assert all(row["level"] == "status" for row in results[:5])
+    assert results[-1]["level"] == "urgent"

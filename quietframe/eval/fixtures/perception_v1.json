@@ -15,8 +15,8 @@
     "guidance_true_negatives": 9,
     "suppressed_repeats": 1,
     "suppression_failures": 0,
-    "actionable_messages": 5,
-    "other_non_actionable": 8,
+    "actionable_messages": 0,
+    "other_non_actionable": 13,
     "perception_false_positives": 0,
     "perception_misses": 0,
     "perception_matches": 9,
@@ -37,7 +37,7 @@
         {
           "t_seconds": 0.0,
           "generate": {"kind": "lamp", "color_bgr": [0, 0, 220], "radius": 36},
-          "expect": {"category": "traffic_light", "traffic_light_state": "red", "actionable": true}
+          "expect": {"category": "traffic_light", "traffic_light_state": "red", "actionable": false, "urgent_prompt": true}
         }
       ]
     },
@@ -48,7 +48,7 @@
         {
           "t_seconds": 0.0,
           "generate": {"kind": "lamp", "color_bgr": [0, 0, 220], "radius": 36, "center": [70, 70]},
-          "expect": {"category": "traffic_light", "traffic_light_state": "red", "actionable": true}
+          "expect": {"category": "traffic_light", "traffic_light_state": "red", "actionable": false, "urgent_prompt": true}
         }
       ]
     },
@@ -136,7 +136,7 @@
         {
           "t_seconds": 0.0,
           "generate": {"kind": "lamp", "color_bgr": [0, 0, 220], "radius": 36},
-          "expect": {"category": "traffic_light", "traffic_light_state": "red", "actionable": true}
+          "expect": {"category": "traffic_light", "traffic_light_state": "red", "actionable": false, "urgent_prompt": true}
         },
         {
           "t_seconds": 1.0,
@@ -151,7 +151,7 @@
         {
           "t_seconds": 3.0,
           "generate": {"kind": "lamp", "color_bgr": [0, 0, 220], "radius": 36},
-          "expect": {"category": "traffic_light", "traffic_light_state": "red", "actionable": true}
+          "expect": {"category": "traffic_light", "traffic_light_state": "red", "actionable": false, "urgent_prompt": true}
         }
       ]
     },
@@ -167,7 +167,7 @@
         {
           "t_seconds": 1.0,
           "generate": {"kind": "lamp", "color_bgr": [0, 0, 220], "radius": 36},
-          "expect": {"category": "traffic_light", "traffic_light_state": "red", "actionable": true}
+          "expect": {"category": "traffic_light", "traffic_light_state": "red", "actionable": false, "urgent_prompt": true}
         }
       ]
     }

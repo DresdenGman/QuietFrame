@@ -1,4 +1,4 @@
-"""Command line for the synthetic perception eval.
+"""Command line for the synthetic regression fixture (a regression test, not an evaluation).
 
     python -m quietframe.eval
     python -m quietframe.eval --output demo_output/perception_eval.json --csv demo_output/perception_eval.csv
@@ -18,7 +18,8 @@ from .harness import format_report, load_manifest, run_eval, write_csv_report, w
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
-            "Score the lamp heuristic through GuidanceEngine on generated, labeled frames. "
+            "Regression test: score the lamp heuristic through GuidanceEngine on generated, labeled frames. "
+            "Not an evaluation. "
             "Research prototype only: not a certified navigation aid and not street validation."
         )
     )
@@ -32,7 +33,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--no-strict",
         action="store_true",
-        help="Exit 0 even when the locked totals do not match. The default exit is 1 on a mismatch.",
+        help=(
+            "Exit 0 even when the locked totals do not match. The default exit is 1 on a mismatch. "
+            "A dangerous-direction error (a non-green frame read as a confident green) always exits 1."
+        ),
     )
     parser.epilog = (
         "Recorded video is a different command and a different labels schema: "
@@ -51,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(args_in)
     print(
         "Research prototype. Not a certified navigation aid. "
-        "Synthetic frames only; this command does not measure street performance.",
+        "Regression fixture on synthetic frames only; this command does not measure street performance.",
         file=sys.stderr,
     )
     try:
@@ -70,6 +74,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.csv is not None:
         write_csv_report(report, args.csv)
         print(f"wrote {args.csv}", file=sys.stderr)
+    if not report["safety"]["ok"]:
+        return 1
     if report["lock"]["ok"] or args.no_strict:
         return 0
     return 1

@@ -4,26 +4,29 @@ import { useApp } from "../components/store";
 import { SectionTitle, fmtBytes } from "../components/shared";
 
 export default function Backup() {
-  const { backupTarget, setBackupTarget } = useApp();
+  const { backupTarget, setBackupTarget, localFirst } = useApp();
   const used = 0.62; // demo storage figure, labelled as showcase data below
   return (
     <div className="page">
       <SectionTitle index="07" title="Backup"
-        sub="Recordings upload automatically — cloud drive or your own NAS, your choice" />
+        sub="Back up to your own NAS. A cloud drive is available only when local-first is off." />
       <div className="grid2">
         <button className="plate" style={{ textAlign: "left", borderColor: backupTarget === "nas" ? "var(--ink)" : undefined, borderWidth: backupTarget === "nas" ? 2 : 1 }}
           onClick={() => setBackupTarget("nas")} aria-pressed={backupTarget === "nas"}>
           <HardDrive size={22} />
           <h3 className="serif" style={{ fontSize: "1.3rem", margin: "8px 0 4px" }}>Home NAS</h3>
-          <p className="dim" style={{ fontSize: "0.92rem" }}>Data never leaves home. Direct LAN sync, nightly incremental backup at 02:30.</p>
+          <p className="dim" style={{ fontSize: "0.92rem" }}>Stays on your own network. Synced nightly at 02:30 through an encrypted (rclone crypt) remote; each run is written to the egress log.</p>
           <p style={{ marginTop: 8 }}><span className="badge badge-ok">{backupTarget === "nas" ? "Active target" : "Available"}</span></p>
         </button>
         <button className="plate" style={{ textAlign: "left", borderColor: backupTarget === "cloud" ? "var(--ink)" : undefined, borderWidth: backupTarget === "cloud" ? 2 : 1 }}
-          onClick={() => setBackupTarget("cloud")} aria-pressed={backupTarget === "cloud"}>
+          onClick={() => setBackupTarget("cloud")} aria-pressed={backupTarget === "cloud"} disabled={localFirst}
+          aria-describedby={localFirst ? "cloud-blocked" : undefined}>
           <Cloud size={22} />
           <h3 className="serif" style={{ fontSize: "1.3rem", margin: "8px 0 4px" }}>Cloud drive</h3>
-          <p className="dim" style={{ fontSize: "0.92rem" }}>Off-site safety net, reachable anywhere. Encrypted on-device before upload.</p>
-          <p style={{ marginTop: 8 }}><span className="badge badge-ok">{backupTarget === "cloud" ? "Active target" : "Available"}</span></p>
+          <p className="dim" style={{ fontSize: "0.92rem" }}>Off-site safety net. Accepted only through an encrypted (rclone crypt) remote; the provider may keep its own trash copy of deleted files.</p>
+          <p style={{ marginTop: 8 }}>{localFirst
+            ? <span id="cloud-blocked" className="badge badge-notfound">Blocked while local-first is on</span>
+            : <span className="badge badge-ok">{backupTarget === "cloud" ? "Active target" : "Available"}</span>}</p>
         </button>
       </div>
 

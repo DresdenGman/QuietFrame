@@ -5,7 +5,7 @@ demo is hardware-free.
 
 ## Local setup
 
-Python **3.10 or newer**, matching `requires-python` in `pyproject.toml`. CI runs 3.10, 3.11, and 3.12.
+Python **3.10 or newer**, matching `requires-python` in `pyproject.toml`. CI runs 3.10, 3.11, 3.12 and 3.13.
 
 ```bash
 git clone https://github.com/DresdenGman/QuietFrame.git

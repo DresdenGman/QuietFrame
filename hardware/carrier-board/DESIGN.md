@@ -8,6 +8,10 @@ written, and nothing was installed to work around that. The KiCad schematic and
 PCB are to be drawn from this spec, net for net, once the verification list in
 section 10 has been worked through. **Do not order boards from this revision.**
 
+> **Spec freeze (December 2026).** No new board features or sections until the
+> existing spec is drawn in KiCad and verified. Corrections are allowed. See the
+> [roadmap](../../docs/ROADMAP.md#paused-and-frozen-december-2026).
+
 All module facts (part numbers, prices, wiring) are taken from
 `docs/ELECTRONICS.md`, `docs/BOM_BILINGUAL.md`, `docs/BOM_PRICING.md` and
 `design/v0.5-tof/README.md`. Anything not in those documents is marked

@@ -4,11 +4,11 @@ import { useApp } from "../components/store";
 import { SectionTitle } from "../components/shared";
 
 export default function Today() {
-  const { paused, setPaused, go } = useApp();
+  const { paused, setPaused, go, audioEnabled } = useApp();
   const places = [...new Set(data.segments.map((s) => s.place))];
   const devices = [
     { icon: Glasses, name: "QuietFrame", status: paused ? "Paused" : "Capturing · 1 frame / 5 min", live: !paused },
-    { icon: Watch, name: "Apple Watch", status: paused ? "Paused" : "Recording · ambient audio", live: !paused },
+    { icon: Watch, name: "Apple Watch", status: paused ? "Paused" : audioEnabled ? "Recording · ambient audio" : "Audio off · turn on in Privacy", live: !paused && audioEnabled },
     { icon: Smartphone, name: "Phone", status: "Synced · just now", live: true },
     { icon: Monitor, name: "Computer", status: "Synced · backup done 02:30", live: true },
   ];
@@ -29,7 +29,9 @@ export default function Today() {
         <p className="dim" style={{ marginTop: 8, fontSize: "0.92rem" }}>
           {paused
             ? "Glasses and watch have stopped capturing. Existing records are untouched."
-            : "The glasses capture a frame every few minutes and the watch records audio; new segments sync to phone and computer automatically."}
+            : audioEnabled
+              ? "The glasses capture a frame every few minutes and the watch records audio; new segments sync to phone and computer automatically."
+              : "The glasses capture a frame every few minutes; audio is off until you turn it on in Privacy. New segments sync to phone and computer automatically."}
         </p>
         <div style={{ marginTop: 14 }}>
           <button className={"pause-btn" + (paused ? " resume" : "")} onClick={() => setPaused(!paused)}>

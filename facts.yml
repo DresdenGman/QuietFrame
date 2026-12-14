@@ -1,0 +1,73 @@
+# facts.yml — the single source of truth for numbers QuietFrame states in public.
+#
+# Change a number here first, then update the code and documents that state it.
+# `python scripts/check_facts.py` (run in CI) fails when code, data or documents
+# disagree with this file, or when a known stale figure reappears.
+#
+# Values are strings where the exact spelling matters in documents (money),
+# numbers everywhere else.
+
+schema_version: 1
+
+cost:
+  bom_total_usd: "32.29"          # docs/BOM_PRICING.md, priced 2026-11-05
+  us_headline_usd: 35             # "under US$35" for the speaker-based reference build bought direct
+  china_headline_usd: 20          # "under US$20" built in China
+  bom_file: docs/BOM_PRICING.md
+
+deployment:                       # creator-reported project history
+  units_donated: 20
+  communities_taught: 3
+  communities_outreach: 4
+
+survey:                           # recomputed by data/feedback/analyze_feedback.py
+  summary_file: data/feedback/summary.json
+  responses: 85
+  used_glasses: 64
+  helpfulness_mean: 3.47
+  current_use:
+    still_using: 9
+    using_less: 19
+    stopped: 35
+  problem_percent_of_users:       # rounded to whole percent of the 64 users
+    "Prompts inaccurate or missed information": 48
+    "Battery did not last long enough": 36
+    "Audio or instructions unclear": 28
+    "Device stopped or connection unstable": 27
+    "Uncomfortable fit or wrong size": 22
+
+north_star:                       # docs/ROADMAP.md, "North star"
+  metric: retention
+  definition: "Share of people who have used the glasses and still use them"
+  baseline_numerator: 9
+  baseline_denominator: 64
+  baseline_percent: 14
+  baseline_source: "2026 participant survey (August–November 2026)"
+
+software:
+  python_min: "3.10"
+  python_ci: ["3.10", "3.11", "3.12", "3.13"]
+  confidence_gate: 0.70
+  cooldown_seconds: 3.0
+  near_obstacle_m: 1.5
+  default_locale: zh-CN
+
+lifelog:
+  answer_min: 0.70                # contract ANSWER_MIN; same gate as navigation
+  retention_default_days: 14      # contract retention_days default (1..365)
+
+# Figures that are known to be stale. They must not appear in current documents.
+# Release notes, the changelog and docs/archive are historical records and are exempt.
+stale:
+  - pattern: '(?:sub-|under )US\$30\b'
+    reason: "The US headline is under US$35 (US$32.29 itemised); US$30 was an earlier estimate."
+  - pattern: '3\.10, 3\.11,? and 3\.12\b(?!, 3\.13| and 3\.13)'
+    reason: "CI runs Python 3.10, 3.11, 3.12 and 3.13 (.github/workflows/test.yml)."
+  - pattern: "maker's own usage log"
+    reason: "The 3 h 15 min battery figure is a creator's report, not a log or a timed run."
+stale_exempt:
+  - CHANGELOG.md
+  - docs/archive/
+  - docs/RELEASE_
+  - facts.yml
+  - node_modules/

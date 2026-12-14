@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from quietframe.guidance import Guidance, GuidanceEngine, Observation
+from quietframe.guidance import MESSAGES, MESSAGES_BY_LOCALE, Guidance, GuidanceEngine, Observation
 from quietframe.live import iterate_source, main
 from quietframe.pipeline import run_frames, select_guidance
 from quietframe.speech import utterance_for
@@ -36,8 +36,9 @@ def test_selection_prefers_a_red_light_over_a_higher_confidence_obstacle():
     ]
     guidance, chosen = select_guidance(GuidanceEngine(), observations, now=0)
     assert chosen.kind == "traffic_light"
-    assert guidance.actionable
-    assert "Red light" in guidance.message
+    assert guidance.level == "urgent"
+    assert not guidance.actionable  # a prompt, never a command
+    assert guidance.message == MESSAGES["traffic_red"]
 
 
 def test_low_confidence_with_a_tiny_distance_is_still_not_a_command():
@@ -47,15 +48,20 @@ def test_low_confidence_with_a_tiny_distance_is_still_not_a_command():
         now=0,
     )
     assert not guidance.actionable
-    assert "uncertain" in guidance.message
-    assert "close ahead" not in guidance.message
+    assert guidance.message == MESSAGES["low_confidence"]
+    assert "很近" not in guidance.message
 
 
 def test_an_empty_frame_is_non_actionable_status():
     guidance, chosen = select_guidance(GuidanceEngine(), [], now=0)
     assert chosen is None
     assert not guidance.actionable
-    assert "No usable observation" in guidance.message
+    assert guidance.message == MESSAGES["no_observation"]
+
+
+def test_an_empty_frame_follows_the_engine_locale():
+    guidance, _chosen = select_guidance(GuidanceEngine(locale="en"), [], now=0)
+    assert guidance.message == MESSAGES_BY_LOCALE["en"]["no_observation"]
 
 
 def test_uncertainty_is_spoken_but_not_repeated_inside_the_cooldown():
@@ -70,7 +76,7 @@ def test_uncertainty_is_spoken_but_not_repeated_inside_the_cooldown():
     assert [row["actionable"] for row in rows] == [False, False, False]
     assert [row["spoken"] for row in rows] == [True, False, True]
     assert speech.lines == [rows[0]["message"], rows[2]["message"]]
-    assert "uncertain" in speech.lines[0]
+    assert speech.lines[0] == MESSAGES["low_confidence"]
     assert "turn left" not in speech.lines[0]
 
 
@@ -78,23 +84,25 @@ def test_repeat_suppression_is_printed_and_not_spoken():
     red = [Observation("traffic_light", 0.95, light_state="red")]
     speech = CollectingSpeech()
     rows = run_frames(ScriptedAdapter([red, red]), frames=[0, 1], speech=speech, clock=[0, 1])
-    assert rows[0]["actionable"] is True
+    assert rows[0]["level"] == "urgent"
+    assert rows[0]["actionable"] is False
     assert rows[0]["spoken"] is True
     assert rows[1]["actionable"] is False
-    assert "suppressed" in rows[1]["message"]
+    assert rows[1]["suppressed"] is True
     assert rows[1]["spoken"] is False
     assert speech.lines == [rows[0]["message"]]
 
 
 def test_suppressed_text_is_not_an_utterance():
-    assert utterance_for(Guidance("status", "Repeated message suppressed.", False)) is None
+    for table in MESSAGES_BY_LOCALE.values():
+        assert utterance_for(Guidance("status", table["suppressed"], False)) is None
 
 
 def test_text_only_runner_does_not_mark_rows_as_spoken():
     red = [Observation("traffic_light", 0.95, light_state="red")]
     rows = run_frames(ScriptedAdapter([red]), frames=[0], clock=[0])
     assert rows[0]["spoken"] is False
-    assert rows[0]["actionable"] is True
+    assert rows[0]["level"] == "urgent"
 
 
 def test_missing_media_path_is_reported_before_opening_a_camera(tmp_path):
@@ -167,7 +175,7 @@ def test_cli_requires_a_source():
         main([])
 
 
-def test_synthetic_cli_prints_one_actionable_red_and_no_other_commands(capsys):
+def test_synthetic_cli_prints_one_red_prompt_and_no_commands(capsys):
     from tests.conftest import require_opencv
 
     require_opencv()
@@ -175,8 +183,9 @@ def test_synthetic_cli_prints_one_actionable_red_and_no_other_commands(capsys):
     captured = capsys.readouterr()
     assert "not a certified navigation aid" in captured.err.lower()
     rows = [json.loads(line) for line in captured.out.splitlines() if line.startswith("{")]
-    assert rows[0]["actionable"] is True
-    assert "Red light" in rows[0]["message"]
-    assert all(row["actionable"] is False for row in rows[1:])
+    assert rows[0]["level"] == "urgent"
+    assert rows[0]["message"] == MESSAGES["traffic_red"]
+    assert all(row["actionable"] is False for row in rows)
+    assert all(row["level"] != "urgent" for row in rows[1:])
     assert all(row["spoken"] is False for row in rows)
     assert all(item["distance_m"] is None for row in rows for item in row["observations"])

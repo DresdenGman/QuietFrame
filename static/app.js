@@ -32,22 +32,27 @@ const LEVEL_SHORT = { urgent: 'URGENT', navigation: 'NAV', status: 'STATUS' };
 const KIND_NAME = { traffic_light: 'traffic light', obstacle: 'obstacle', crosswalk: 'crosswalk' };
 const NOTE = {
   actionable: 'Passed the confidence gate and repeat suppression, so it was issued as guidance.',
+  prompt: 'Spoken as a prompt only. The system does not make crossing decisions.',
   withheld: 'The system did not turn this result into an instruction.',
   suppressed: 'The same guidance was issued within the cooldown, so it is not repeated.',
 };
 const SPEAK_KEY = 'quietframe.speak';
 
 let minConfidence = 0.7;
+let guidanceLocale = 'zh-CN';
+const SPEECH_LANG = { 'zh-CN': 'zh-CN', en: 'en-US' };
 let cameraStream = null;
 let stillUrl = '';
 let healthTimer = null;
 
 // ---------- rendering ----------
 
-function renderResult({ level = 'neutral', label, title, detail, confidence, suppressed = false }) {
+function renderResult({ level = 'neutral', label, title, detail, confidence, suppressed = false, lang = 'en' }) {
   el.result.className = `result ${level}${suppressed ? ' suppressed' : ''}`;
   el.resultLabel.textContent = label;
   el.resultTitle.textContent = title;
+  // Guidance text is in the service's locale; screen readers need to know.
+  el.resultTitle.lang = lang;
   el.resultDetail.textContent = detail;
   renderMeter(confidence);
 }
@@ -66,9 +71,12 @@ function renderMeter(confidence) {
 }
 
 function showGuidance(guidance, confidence) {
-  const detail = guidance.suppressed
-    ? NOTE.suppressed
-    : guidance.actionable ? NOTE.actionable : NOTE.withheld;
+  let note = NOTE.withheld;
+  if (guidance.suppressed) note = NOTE.suppressed;
+  else if (guidance.actionable) note = NOTE.actionable;
+  else if (guidance.level === 'urgent') note = NOTE.prompt;
+  // The short message is what is spoken; the longer explanation is shown, not spoken.
+  const detail = guidance.detail && !guidance.suppressed ? `${guidance.detail} — ${note}` : note;
   renderResult({
     level: guidance.level,
     label: guidance.suppressed ? 'Repeat suppressed' : (LEVEL_TITLE[guidance.level] || 'Status'),
@@ -76,6 +84,7 @@ function showGuidance(guidance, confidence) {
     detail,
     confidence,
     suppressed: guidance.suppressed,
+    lang: guidanceLocale,
   });
 }
 
@@ -99,6 +108,7 @@ function historyItem(event) {
   level.className = `lvl ${event.level}`;
   level.textContent = LEVEL_SHORT[event.level] || event.level;
   const text = document.createElement('span');
+  text.lang = guidanceLocale;
   const kind = KIND_NAME[event.kind] || event.kind;
   text.textContent = `${event.message} (${kind} · ${Number(event.confidence).toFixed(2)})`;
   item.append(time, level, text);
@@ -158,6 +168,7 @@ async function checkHealth() {
   try {
     const health = await api('/api/health');
     minConfidence = typeof health.min_confidence === 'number' ? health.min_confidence : minConfidence;
+    if (typeof health.locale === 'string' && SPEECH_LANG[health.locale]) guidanceLocale = health.locale;
     setStatus('ok', 'Ready');
     el.mode.textContent = `${String(health.mode).toUpperCase()} MODE`;
     el.gate.textContent = `Gate ${minConfidence.toFixed(2)}`;
@@ -197,7 +208,7 @@ function speakIfEnabled(guidance) {
   try {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(guidance.message);
-    utterance.lang = 'en-US';
+    utterance.lang = SPEECH_LANG[guidanceLocale] || 'zh-CN';
     window.speechSynthesis.speak(utterance);
   } catch {
     // Browser speech is optional. The text result remains on the page.

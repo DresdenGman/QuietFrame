@@ -1,8 +1,22 @@
-"""Score labeled synthetic frames with the production perception path.
+"""Regression fixture: score generated, labeled frames with the production perception path.
+
+This is a regression test, not an evaluation. Its 14 frames are solid discs
+drawn on a black canvas; a locked total that still matches says the code did
+not change behaviour, and nothing about how the system performs on real
+scenes. Real-image measurements live in docs/EVALUATION.md and
+docs/RECORDED_RUN_2026-11-05.md.
 
 Perception outcomes and guidance-rule outcomes are counted separately. A green
 lamp that is seen and then withheld is a perception match and a guidance
 true negative, not a miss. Distance is never filled in.
+
+Labels: ``actionable`` expects guidance the user may act on (a near obstacle,
+a crosswalk). ``urgent_prompt`` expects an urgent prompt that is deliberately
+not a command (a red light). Traffic lights are never actionable.
+
+One rule is a hard gate on every run, independent of the lock: a confident
+"green" must never be reported for a frame that is not a green light (the
+dangerous direction). ``safety.dangerous_direction_errors`` must be 0.
 """
 
 from __future__ import annotations
@@ -37,15 +51,16 @@ LATENCY_METHOD = (
     "The number is host time, not camera-to-ear latency, and it is not a product pass/fail threshold."
 )
 HONESTY = (
-    "Synthetic generated frames only. This is not street validation, not a "
+    "Regression fixture, not an evaluation: synthetic generated frames only. This is not street validation, not a "
     "measurement of recorded video, and not a certified navigation aid. "
     "Recorded-video evaluation is a separate local command. It scores a private "
     "clip only when that clip's labels attest consent and redaction, and this command does not run it."
 )
 FREQUENCY_NOTE = (
     "actionable_messages counts GuidanceEngine results with actionable=true. "
-    "suppressed_repeats counts results whose message is the engine cooldown "
-    "('Repeated message suppressed.'), using each clip's own clock. Clips do not share cooldown "
+    "urgent_prompts counts urgent results that are not commands (a red light). "
+    "suppressed_repeats counts results the engine withheld inside its cooldown "
+    "(Guidance.suppressed), using each clip's own clock. Clips do not share cooldown "
     "state. Speech de-duplication is not measured; TTS is off."
 )
 
@@ -168,8 +183,22 @@ def run_eval(fixture: Path | None = None, manifest: dict | None = None) -> dict:
         "metadata": _metadata(manifest, min_confidence, cooldown_seconds),
         "summary": summary,
         "lock": {"ok": not mismatches, "mismatches": mismatches},
+        "safety": safety_gate(summary),
         "clips": clip_reports,
     }
+
+
+DANGEROUS_DIRECTION_RULE = (
+    "A traffic-light observation at or above the confidence gate reported as green on a frame "
+    "whose label is not a green light. Red, amber, unknown, and no-light frames read as green "
+    "all count. Must be 0 on every run; --no-strict does not relax it."
+)
+
+
+def safety_gate(summary: dict) -> dict:
+    """The hard gate. Unlike the lock, it does not depend on a fixture's expected totals."""
+    errors = summary["safety"]["dangerous_direction_errors"]
+    return {"ok": errors == 0, "dangerous_direction_errors": errors, "rule": DANGEROUS_DIRECTION_RULE}
 
 
 def project_summary(summary: dict) -> dict:
@@ -266,8 +295,9 @@ def format_report(report: dict) -> str:
     frequency = summary["message_frequency"]
     latency = summary["latency_ms"]
     lines = [
+        "Synthetic regression fixture (a regression test, not an evaluation)",
         (
-            f"Perception eval  fixture={meta['fixture_id']}  detector={meta['detector']}  "
+            f"fixture={meta['fixture_id']}  detector={meta['detector']}  "
             f"min_confidence={meta['min_confidence']:.2f}  cooldown_s={meta['cooldown_seconds']:.1f}"
         ),
         (
@@ -313,6 +343,10 @@ def format_report(report: dict) -> str:
         ),
         "           perf_counter around analyze_image + select_guidance; host time, not a pass/fail threshold.",
         f"lock       {'ok' if report['lock']['ok'] else 'MISMATCH'}",
+        (
+            f"safety     dangerous_direction_errors={report['safety']['dangerous_direction_errors']}  "
+            f"{'ok' if report['safety']['ok'] else 'FAIL (a non-green frame was read as a confident green)'}"
+        ),
     ])
     if report["lock"]["mismatches"]:
         lines.extend(f"           {item}" for item in report["lock"]["mismatches"])
@@ -336,6 +370,7 @@ def score_labeled_frame(
     The recorded-video command uses this same function. It does not keep a second copy of the rules.
     """
     perception_outcome = _perception_outcome(observations, expect, min_confidence)
+    dangerous = _dangerous_direction(observations, expect, min_confidence)
     guidance_outcome = _guidance_outcome(
         guidance,
         chosen,
@@ -357,8 +392,20 @@ def score_labeled_frame(
         "perception_outcome": perception_outcome,
         "guidance_outcome": guidance_outcome,
         "separation": _separation(perception_outcome, guidance_outcome),
+        "dangerous_direction": dangerous,
         "latency_ms": round(float(latency_ms), 3),
     }
+
+
+def _dangerous_direction(observations, expect, min_confidence: float) -> bool:
+    """True when a confident green is reported for a frame that is not a green light."""
+    expected_green = expect["category"] == "traffic_light" and expect["traffic_light_state"] == "green"
+    if expected_green:
+        return False
+    return any(
+        item.kind == "traffic_light" and item.light_state == "green" and item.confidence >= min_confidence
+        for item in observations
+    )
 
 
 def _run_clip(clip, adapter, *, min_confidence, cooldown_seconds, render_frame) -> dict:
@@ -386,6 +433,7 @@ def _run_clip(clip, adapter, *, min_confidence, cooldown_seconds, render_frame) 
         scored["generate"] = spec["generate"]
         frames.append(scored)
     actionable = sum(frame["guidance"]["actionable"] for frame in frames)
+    urgent_prompts = sum(_is_urgent_prompt(frame["guidance"]) for frame in frames)
     suppressed = sum(frame["guidance_outcome"] == "suppressed_repeat" for frame in frames)
     latencies = [frame["latency_ms"] for frame in frames]
     return {
@@ -393,6 +441,7 @@ def _run_clip(clip, adapter, *, min_confidence, cooldown_seconds, render_frame) 
         "description": clip.get("description", ""),
         "frame_count": len(frames),
         "actionable_messages": actionable,
+        "urgent_prompts": urgent_prompts,
         "suppressed_repeats": suppressed,
         "latency_ms": {
             "mean": round(sum(latencies) / len(latencies), 3),
@@ -432,22 +481,36 @@ def _matches(observation, expect) -> bool:
     return True
 
 
+def _is_urgent_prompt(guidance) -> bool:
+    level = guidance["level"] if isinstance(guidance, dict) else guidance.level
+    actionable = guidance["actionable"] if isinstance(guidance, dict) else guidance.actionable
+    return level == "urgent" and not actionable
+
+
+def _delivered(guidance) -> bool:
+    """A prompt reached the user: actionable guidance, or an urgent prompt that is not a command."""
+    return bool(guidance.actionable) or (guidance.level == "urgent" and not guidance.suppressed)
+
+
 def _guidance_outcome(guidance, chosen, expect, *, perception_matched: bool) -> str:
+    delivered = _delivered(guidance)
     if expect.get("repeat_suppressed"):
-        if guidance.actionable:
+        if delivered:
             return "false_positive"
         if guidance.suppressed:
             return "suppressed_repeat"
         if perception_matched:
             return "suppression_failure"
         return "true_negative"
-    if expect["actionable"]:
-        if guidance.actionable and _guidance_category_ok(chosen, expect):
+    if expect["actionable"] or expect.get("urgent_prompt", False):
+        # Traffic lights may only ever be urgent prompts, never actionable.
+        kind_ok = guidance.actionable == bool(expect["actionable"])
+        if delivered and kind_ok and _guidance_category_ok(chosen, expect):
             return "true_positive"
-        if guidance.actionable:
+        if delivered:
             return "miss_and_false_positive"
         return "miss"
-    if guidance.actionable:
+    if delivered:
         return "false_positive"
     return "true_negative"
 
@@ -506,12 +569,16 @@ def _summarize(clips: list[dict]) -> dict:
     latencies: list[float] = []
     frames = 0
     actionable = 0
+    urgent_prompts = 0
     suppressed = 0
+    dangerous = 0
     for clip in clips:
         frames += clip["frame_count"]
         actionable += clip["actionable_messages"]
+        urgent_prompts += clip.get("urgent_prompts", 0)
         suppressed += clip["suppressed_repeats"]
         for frame in clip["frames"]:
+            dangerous += bool(frame.get("dangerous_direction"))
             latencies.append(frame["latency_ms"])
             _count_guidance(guidance, frame["guidance_outcome"])
             _count_perception(perception, frame["perception_outcome"])
@@ -523,8 +590,10 @@ def _summarize(clips: list[dict]) -> dict:
         "guidance": guidance,
         "perception": perception,
         "separation": separation,
+        "safety": {"dangerous_direction_errors": dangerous},
         "message_frequency": {
             "actionable_messages": actionable,
+            "urgent_prompts": urgent_prompts,
             "suppressed_repeats": suppressed,
             "other_non_actionable": other_non_actionable,
             "note": FREQUENCY_NOTE,
@@ -684,6 +753,15 @@ def _validate_expect(clip_id: str, index: int, expect) -> None:
     repeat = expect.get("repeat_suppressed", False)
     if not isinstance(repeat, bool):
         raise ValueError(f"{where}: repeat_suppressed must be a boolean")
+    urgent = expect.get("urgent_prompt", False)
+    if not isinstance(urgent, bool):
+        raise ValueError(f"{where}: urgent_prompt must be a boolean")
+    if category == "traffic_light" and actionable:
+        raise ValueError(
+            f"{where}: traffic lights are never actionable; label a red light with urgent_prompt: true"
+        )
+    if urgent and (category is None or actionable or repeat):
+        raise ValueError(f"{where}: urgent_prompt needs a category and excludes actionable and repeat_suppressed")
     if category is None:
         if state is not None or actionable or repeat:
             raise ValueError(f"{where}: an empty scene cannot expect a state, an actionable prompt, or suppression")

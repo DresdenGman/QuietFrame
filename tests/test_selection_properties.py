@@ -59,8 +59,8 @@ def test_an_uncertain_traffic_light_is_never_dropped_for_a_navigation_message(ga
         if not any(is_uncertain_light(item, gate) for item in frame):
             continue
         guidance, _chosen = select_guidance(GuidanceEngine(min_confidence=gate), list(frame), now=0)
-        if guidance.actionable and guidance.level == "urgent":
-            continue  # urgent hazards still come first
+        if guidance.level == "urgent":
+            continue  # urgent hazards (a near obstacle, a red-light prompt) still come first
         checked += 1
         assert guidance.level != "navigation"
         assert guidance.message in HAZARD_UNCERTAINTY_MESSAGES
@@ -117,7 +117,7 @@ def test_regression_unspoken_obstacle_is_not_suppressed_in_the_next_frame():
     assert chosen is pole
     assert not second.suppressed
     assert second.actionable
-    assert second.message == "Pole close ahead. Slow down and steer around it."
+    assert second.message == MESSAGES["near_obstacle"].format(name="pole")
 
 
 def test_regression_unspoken_obstacle_through_run_frames():
@@ -133,7 +133,7 @@ def test_regression_unspoken_obstacle_through_run_frames():
     rows = run_frames(Adapter(), frames=[0, 1], clock=[0, 1])
     assert [row["message"] for row in rows] == [
         MESSAGES["traffic_red"],
-        "Pole close ahead. Slow down and steer around it.",
+        MESSAGES["near_obstacle"].format(name="pole"),
     ]
     assert [row["suppressed"] for row in rows] == [False, False]
 

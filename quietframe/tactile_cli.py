@@ -35,6 +35,11 @@ class PrintingSink:
         print(text, file=self.out, flush=True)
         self.inner.speak(text)
 
+    def interrupt(self) -> None:
+        interrupt = getattr(self.inner, "interrupt", None)
+        if interrupt is not None:
+            interrupt()
+
 
 def _nfc_module():
     try:

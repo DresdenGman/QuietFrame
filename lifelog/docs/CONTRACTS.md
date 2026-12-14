@@ -7,6 +7,8 @@
 | Sample-day manifest example | `lifelog/contracts/sample_day.manifest.example.json` | frozen |
 | Design tokens | `lifelog/contracts/design-tokens.json` | frozen |
 
+> **Spec freeze (December 2026).** These contracts do not expand until the implementation catches up: the server is still a stub. Corrections and clarifications are allowed; new paths, operations, tables or fields are not. See the [roadmap](../../docs/ROADMAP.md#paused-and-frozen-december-2026).
+
 Conformance tests (WP-I) load these files; a package passes only if its outputs validate against them.
 
 ---

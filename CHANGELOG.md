@@ -3,6 +3,22 @@
 Project-level releases are described in `docs/RELEASE_*.md`. This file records
 changes since the last release.
 
+## Unreleased — Stop the bleeding (2026-12-12)
+
+- Spoken guidance defaults to Mandarin Chinese (`zh-CN`), 1–3 words per prompt;
+  `QUIETFRAME_LOCALE=en` switches to English. Each event carries a longer `detail`.
+- Traffic lights are prompts, never commands: red is an urgent, non-actionable
+  prompt. Traffic-light priority moved from P0 to P3 in the v2 list.
+- `SpeechSink.interrupt()` and a preemptive `PriorityAnnouncer`: urgent prompts
+  cut off older speech; stale ordinary prompts are dropped.
+- The synthetic eval is now described as a regression test; both evals fail on
+  any dangerous-direction error, even with `--no-strict`.
+- `facts.yml` plus `scripts/check_facts.py` (run in CI) pin quoted figures.
+- Retention (9 of 64) is the north star; renders and marketing are paused; the
+  Lifelog contracts and the carrier-board spec are frozen.
+- Lifelog app: the "uncertain" badge follows the answer's status; privacy,
+  backup and audio copy now matches the contracts.
+
 ## Unreleased — Package rename with a compatibility layer (2026-12-12)
 
 - The import package is `quietframe`. A forwarding alias keeps older imports

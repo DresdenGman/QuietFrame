@@ -1,4 +1,6 @@
-# Perception evaluation
+# Synthetic regression test
+
+> **A regression test, not an evaluation.** The 14 synthetic frames lock today's behaviour so a code change cannot silently alter it. They say nothing about how well the glasses work. The one hard gate besides the count lock is safety: **zero dangerous-direction errors** (a confident green read on a frame that is not green). One such error fails the run, even with `--no-strict`. Since December 2026, red-light frames are labelled `urgent_prompt: true` and traffic-light frames may never be labelled actionable.
 
 This is a regression harness for the laptop perception path. It draws a few synthetic frames, runs them through the existing vision adapter and `GuidanceEngine`, and counts false prompts, misses, latency, and repeat suppression.
 

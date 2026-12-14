@@ -1,7 +1,7 @@
 import pytest
 
 from quietframe.adapters import ObservationSource, VisionAdapter
-from quietframe.guidance import GuidanceEngine
+from quietframe.guidance import MESSAGES, GuidanceEngine
 from quietframe.pipeline import FrameObservationSource
 from quietframe.vision import (
     Detection,
@@ -46,14 +46,14 @@ def test_person_box_omits_distance_and_does_not_warn_as_near():
     assert observations[0].distance_m is None
     result = GuidanceEngine().assess(observations[0], now=0)
     assert result.actionable
-    assert "close ahead" not in result.message
+    assert "很近" not in result.message
 
 
 def test_low_confidence_person_is_not_a_command():
     observation = map_detections_to_observations([Detection("person", 0.42)])[0]
     result = GuidanceEngine().assess(observation, now=0)
     assert not result.actionable
-    assert "uncertain" in result.message
+    assert result.message == MESSAGES["low_confidence"]
     assert "turn left" not in result.message and "turn right" not in result.message
 
 
@@ -112,7 +112,7 @@ def test_nms_keeps_overlapping_boxes_only_when_the_class_differs():
     assert set(int(index) for index in kept) == {0, 2}
 
 
-def test_clear_red_lamp_is_actionable_and_a_green_lamp_is_not():
+def test_clear_red_lamp_is_an_urgent_prompt_and_a_green_lamp_is_not():
     require_opencv()
     adapter = LocalVisionAdapter()
     red, green, yellow, speck = synthetic_demo_frames()
@@ -121,14 +121,16 @@ def test_clear_red_lamp_is_actionable_and_a_green_lamp_is_not():
     assert red_rows[0].light_state == "red"
     assert red_rows[0].confidence >= 0.70
     red_guidance = GuidanceEngine().assess(red_rows[0], now=0)
-    assert red_guidance.actionable
-    assert "Red light" in red_guidance.message
+    assert red_guidance.level == "urgent"
+    assert not red_guidance.actionable  # a prompt, never a command
+    assert red_guidance.message == MESSAGES["traffic_red"]
 
     assert green_rows[0].light_state == "green"
     assert green_rows[0].confidence >= 0.70
     green_guidance = GuidanceEngine().assess(green_rows[0], now=0)
     assert not green_guidance.actionable
-    assert "cannot be confirmed" in green_guidance.message
+    assert green_guidance.level != "urgent"
+    assert green_guidance.message == MESSAGES["traffic_green"]
 
 
 def test_weak_or_ambiguous_lamps_do_not_become_stop_commands():
@@ -138,7 +140,7 @@ def test_weak_or_ambiguous_lamps_do_not_become_stop_commands():
     for frame in (yellow, speck, red_square(), conflicting_lamps()):
         guidance, observations = _guide(adapter, frame)
         assert not guidance.actionable
-        assert "stop and wait" not in guidance.message
+        assert guidance.level != "urgent"  # no red-light prompt from a weak or ambiguous lamp
         assert all(item.distance_m is None for item in observations)
 
 
@@ -148,8 +150,8 @@ def test_encoded_red_lamp_round_trips_through_analyze():
     assert ok
     observations = LocalVisionAdapter().analyze(encoded.tobytes())
     guidance = GuidanceEngine().assess(observations[0], now=0)
-    assert guidance.actionable
-    assert "Red light" in guidance.message
+    assert guidance.level == "urgent"
+    assert guidance.message == MESSAGES["traffic_red"]
 
 
 def test_garbage_bytes_do_not_invent_an_observation():

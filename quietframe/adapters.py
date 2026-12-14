@@ -30,3 +30,6 @@ class VisionAdapter(Protocol):
 class SpeechSink(Protocol):
     def speak(self, text: str) -> None:
         """Speak one sentence the guidance engine already produced."""
+
+    def interrupt(self) -> None:
+        """Stop the sentence being spoken, if any. Must be safe to call from another thread."""

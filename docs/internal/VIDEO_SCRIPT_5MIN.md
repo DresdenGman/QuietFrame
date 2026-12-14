@@ -6,7 +6,7 @@
 ## 0:00–0:30 | Opening
 
 - **Visual**: presenter on camera, holding the assembled glasses.
-- **Narration**: "Hello everyone, I'm Dresden. These are AI glasses that help visually impaired people. The hardware costs under US$30, and the design and code are all open source — **you can build them yourself too**. In the next 5 minutes I'll take you from nothing to a fully assembled pair."
+- **Narration**: "Hello everyone, I'm Dresden. These are AI glasses that help visually impaired people. The parts cost under US$35, and the design and code are all open source — **you can build them yourself too**. In the next 5 minutes I'll take you from nothing to a fully assembled pair."
 - **Caption bar**: open-source address (GitHub repository link).
 
 ## 0:30–1:15 | Parts overview

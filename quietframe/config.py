@@ -4,6 +4,8 @@ import os
 import warnings
 from dataclasses import dataclass
 
+from .guidance import DEFAULT_LOCALE, resolve_locale
+
 try:
     from dotenv import load_dotenv
 except ImportError:  # pragma: no cover - dependency is declared, but keep imports safe.
@@ -24,6 +26,7 @@ class Settings:
     tts: str = "none"
     vision_detector: str = "heuristic"
     vision_weights: str | None = None
+    locale: str = DEFAULT_LOCALE
 
     @property
     def cloud_voice_enabled(self) -> bool:
@@ -87,6 +90,10 @@ def load_settings() -> Settings:
     if tts in {"", "off", "text"}:
         tts = "none"
     vision = (_raw("QUIETFRAME_VISION") or "heuristic").strip().lower() or "heuristic"
+    try:
+        locale = resolve_locale(_raw("QUIETFRAME_LOCALE") or DEFAULT_LOCALE)
+    except ValueError:
+        raise ValueError("QUIETFRAME_LOCALE must be 'zh-CN' or 'en'") from None
     return Settings(
         mode=mode,
         host=(_raw("QUIETFRAME_HOST") or "127.0.0.1").strip() or "127.0.0.1",
@@ -99,4 +106,5 @@ def load_settings() -> Settings:
         tts=_choice("QUIETFRAME_TTS", tts, {"none", "edge", "pyttsx3"}),
         vision_detector=_choice("QUIETFRAME_VISION", vision, {"heuristic", "yolox", "auto"}),
         vision_weights=_raw("QUIETFRAME_WEIGHTS") or None,
+        locale=locale,
     )

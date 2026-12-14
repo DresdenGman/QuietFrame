@@ -1,4 +1,4 @@
-import { useApp, THRESHOLD_MIN, THRESHOLD_MAX } from "../components/store";
+import { useApp, ANSWER_MIN } from "../components/store";
 import type { ThemeMode } from "../components/store";
 import { SectionTitle } from "../components/shared";
 
@@ -25,21 +25,18 @@ export default function Settings() {
         <div className="row" style={{ display: "block" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
             <div className="row-title">Confidence threshold</div>
-            <span className="mono">{app.threshold.toFixed(2)}</span>
+            <span className="mono">{ANSWER_MIN.toFixed(2)} · fixed</span>
           </div>
-          <div className="row-sub" style={{ marginBottom: 8 }}>
-            {"Results below this score are announced as “uncertain” and never presented as fact. Default 0.70, matching the glasses firmware."}
+          <div className="row-sub">
+            {"Results below this score are labelled “uncertain” and never presented as fact. The gate is fixed at 0.70, the same as the navigation engine, so it cannot be lowered to make answers look more certain."}
           </div>
-          <input type="range" min={THRESHOLD_MIN} max={THRESHOLD_MAX} step={0.01} value={app.threshold}
-            onChange={(e) => app.setThreshold(Number(e.target.value))}
-            aria-label="Confidence threshold" />
         </div>
       </section>
 
       <section className="plate">
         <h3 className="serif" style={{ fontSize: "1.3rem", marginBottom: 8 }}>About</h3>
         <p style={{ marginBottom: 8 }}>
-          Lifelog is the companion app for the QuietFrame glasses: it turns frame captures and watch audio into an archive you can replay, search, and trust — because it admits what it doesn't know.
+          Lifelog is the companion app for the AI navigation glasses: it turns frame captures and watch audio into an archive you can replay, search, and trust — because it admits what it doesn't know.
         </p>
         <p style={{ marginBottom: 8 }}>
           <strong>Prototype statement.</strong>{" "}

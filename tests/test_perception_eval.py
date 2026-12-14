@@ -13,7 +13,7 @@ from quietframe.eval.harness import (
     run_eval,
     validate_manifest,
 )
-from quietframe.guidance import GuidanceEngine
+from quietframe.guidance import MESSAGES, GuidanceEngine
 from tests.conftest import require_opencv
 
 CLEAR_LAMP_CLIPS = ("red-lamp-center", "red-lamp-offset", "green-lamp", "conflicting-lamps")
@@ -85,9 +85,12 @@ def test_locked_totals_match_the_fixture(report):
     assert perception["matches"] == 9
     assert perception["true_negatives"] == 4
     assert perception["weak_spurious"] == 1
-    assert frequency["actionable_messages"] == 5
+    # Red lamps are urgent prompts, never commands: no traffic-light frame is actionable.
+    assert frequency["actionable_messages"] == 0
+    assert frequency["urgent_prompts"] == 5
     assert frequency["suppressed_repeats"] == 1
-    assert frequency["other_non_actionable"] == 8
+    assert frequency["other_non_actionable"] == 13
+    assert summary["safety"]["dangerous_direction_errors"] == 0
     assert sum(separation.values()) == summary["frames"]
     assert separation["perception_error"] == 0
     assert separation["guidance_rule_error"] == 0
@@ -109,7 +112,7 @@ def test_red_square_stays_a_weak_detection_blocked_by_the_rule(report):
     assert frame["confidence"] == pytest.approx(0.446, abs=0.05)
     assert frame["confidence"] < 0.70
     assert frame["guidance"]["actionable"] is False
-    assert "stop and wait" not in frame["guidance"]["message"]
+    assert frame["guidance"]["message"] != MESSAGES["traffic_red"]
 
 
 def test_green_lamp_is_seen_and_withheld_by_the_rule(report):
@@ -119,7 +122,7 @@ def test_green_lamp_is_seen_and_withheld_by_the_rule(report):
     assert frame["guidance_outcome"] == "true_negative"
     assert frame["separation"] == "rule_withheld"
     assert frame["guidance"]["actionable"] is False
-    assert "cannot be confirmed" in frame["guidance"]["message"]
+    assert frame["guidance"]["message"] == MESSAGES["traffic_green"]
 
 
 def test_repeat_cooldown_suppresses_only_the_middle_frame(report):
@@ -128,19 +131,21 @@ def test_repeat_cooldown_suppresses_only_the_middle_frame(report):
     assert [frame["guidance_outcome"] for frame in clip["frames"]] == [
         "true_positive", "suppressed_repeat", "true_positive",
     ]
-    assert clip["actionable_messages"] == 2
+    assert clip["actionable_messages"] == 0
+    assert clip["urgent_prompts"] == 2
     assert clip["suppressed_repeats"] == 1
-    assert "Red light" in clip["frames"][0]["guidance"]["message"]
-    assert "suppressed" in clip["frames"][1]["guidance"]["message"]
-    assert clip["frames"][2]["guidance"]["actionable"] is True
+    assert clip["frames"][0]["guidance"]["message"] == MESSAGES["traffic_red"]
+    assert clip["frames"][1]["guidance"]["message"] == MESSAGES["suppressed"]
+    assert clip["frames"][2]["guidance"]["level"] == "urgent"
+    assert clip["frames"][2]["guidance"]["actionable"] is False
 
 
 def test_green_cooldown_does_not_suppress_a_later_red(report):
     clip = _clip(report, "green-then-red")
     assert clip["frames"][0]["separation"] == "rule_withheld"
     assert clip["frames"][1]["guidance_outcome"] == "true_positive"
-    assert clip["frames"][1]["guidance"]["actionable"] is True
-    assert "Red light" in clip["frames"][1]["guidance"]["message"]
+    assert clip["frames"][1]["guidance"]["level"] == "urgent"
+    assert clip["frames"][1]["guidance"]["message"] == MESSAGES["traffic_red"]
 
 
 def test_object_absence_frames_invent_nothing(report):
@@ -230,3 +235,45 @@ def test_printed_report_names_every_clip(report):
     text = format_report(report)
     for clip in report["clips"]:
         assert clip["id"] in text
+
+
+def test_labels_reject_an_actionable_traffic_light():
+    manifest = deepcopy(load_manifest())
+    manifest["clips"][0]["frames"][0]["expect"] = {
+        "category": "traffic_light",
+        "traffic_light_state": "red",
+        "actionable": True,
+    }
+    with pytest.raises(ValueError, match="never actionable"):
+        validate_manifest(manifest)
+
+
+def test_report_is_labelled_a_regression_fixture_not_an_evaluation(report):
+    text = format_report(report)
+    assert "regression test, not an evaluation" in text
+    assert "dangerous_direction_errors=0" in text
+    assert report["safety"]["ok"] is True
+
+
+def test_a_green_read_on_a_red_frame_fails_the_safety_gate_even_with_no_strict(tmp_path, capsys):
+    require_opencv()
+    from quietframe.eval.__main__ import main
+
+    manifest = load_manifest()
+    manifest.pop("_source_path", None)
+    green = next(clip for clip in manifest["clips"] if clip["id"] == "green-lamp")
+    # Label a drawn green lamp as a red light: the heuristic reports a confident green
+    # for a frame that is not a green light, which is the dangerous direction.
+    green["frames"][0]["expect"] = {
+        "category": "traffic_light",
+        "traffic_light_state": "red",
+        "actionable": False,
+        "urgent_prompt": True,
+    }
+    fixture = tmp_path / "dangerous.json"
+    fixture.write_text(json.dumps(manifest), encoding="utf-8")
+    report = run_eval(fixture)
+    assert report["safety"]["dangerous_direction_errors"] == 1
+    assert report["safety"]["ok"] is False
+    assert main(["--fixture", str(fixture), "--no-strict"]) == 1
+    assert "FAIL" in capsys.readouterr().out

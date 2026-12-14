@@ -1,5 +1,18 @@
 # Roadmap
 
+## North star: retention
+
+The one number this project steers by is **retention: how many people who received a unit are still using it**. In the 2026 participant survey, **9 of 64** users (**14%**) said they still use the glasses (source: [data/feedback/summary.json](../data/feedback/summary.json); the definition and the figure are pinned in [facts.yml](../facts.yml) and checked in CI by `scripts/check_facts.py`).
+
+- **Definition.** Still using = the respondent reported current use in the survey. It is self-reported, not device telemetry, and the denominator is survey users (64), not units shipped.
+- **How work is judged.** A change is worth doing when it plausibly raises retention for the situations people actually use the glasses in (indoor finding and reading first). New renders, marketing assets and new specifications do not move this number and are paused (see below).
+- **Next measurement.** Re-ask the same question with the same wording after the v2 changes ship, and publish the result next to 9 of 64, whether it rises or falls.
+
+## Paused and frozen (December 2026)
+
+- **Renders and marketing assets are paused.** No new Blender renders, demo GIFs, videos or submission packages until retention moves. Existing assets stay as they are, even where they show older guidance wording (for example `assets/demo.gif` still shows the pre-December English sentences).
+- **Specification freeze.** The Lifelog contracts ([CONTRACTS.md](../lifelog/docs/CONTRACTS.md)) and the carrier-board design ([DESIGN.md](../hardware/carrier-board/DESIGN.md)) do not expand until the implementation catches up with what they already describe. Corrections are fine; new endpoints, tables or board features are not.
+
 ## Available
 
 - Hardware-free FastAPI demo service.
@@ -10,7 +23,7 @@
 - Authenticated device-observation endpoint for controlled development networks.
 - Editable v0.4 enclosure, source-assembly reference and Blender renders.
 - Participant feedback report with raw data and a reproducible analysis: 85 bilingual survey responses, published in full including unfavourable results ([FEEDBACK.md](FEEDBACK.md)).
-- Synthetic perception evaluation (`python -m quietframe.eval`) on generated lamp and object-absence frames. It reports false prompts, misses, per-frame wall time, and repeat suppression, with perception errors separated from guidance-rule outcomes. It does not measure street performance. See [EVAL.md](EVAL.md).
+- Synthetic regression test (`python -m quietframe.eval`; a regression test, not an evaluation) on generated lamp and object-absence frames. It fails on any dangerous-direction error. It reports false prompts, misses, per-frame wall time, and repeat suppression, with perception errors separated from guidance-rule outcomes. It does not measure street performance. See [EVAL.md](EVAL.md).
 - A local recorded-video command (`python -m quietframe.eval.recorded`) that scores a short private clip through the same counters when the operator's labels attest consent and redaction. It skips when no private labels file is present, so CI does not need a recording. It does not ship footage and it does not claim street performance. See [RECORDED_EVAL.md](RECORDED_EVAL.md).
 
 ## Integration work

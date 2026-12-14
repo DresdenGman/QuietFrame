@@ -30,6 +30,7 @@ from quietframe.pipeline import select_guidance
 
 from .harness import (
     _design_version,
+    _is_urgent_prompt,
     _lock_mismatches,
     _package_version,
     _short_guidance,
@@ -38,6 +39,7 @@ from .harness import (
     _threshold,
     _validate_expect,
     project_summary,
+    safety_gate,
     score_labeled_frame,
     write_json_report,
 )
@@ -143,6 +145,8 @@ def main(argv: list[str] | None = None) -> int:
             path = DEFAULT_LABELS if args.labels is None else Path(args.labels)
             report = run_recorded(path)
             code = 0 if report["lock"]["ok"] or args.no_strict else 1
+            if not report["safety"]["ok"]:
+                code = 1  # the dangerous-direction gate is not relaxed by --no-strict
     except VisionDependencyError as error:
         print(error, file=sys.stderr)
         return 2
@@ -220,6 +224,7 @@ def run_recorded(labels: Path) -> dict:
         "metadata": metadata,
         "summary": summary,
         "lock": lock,
+        "safety": safety_gate(summary),
         "clips": clip_reports,
     }
 
@@ -436,6 +441,10 @@ def format_recorded_report(report: dict) -> str:
         ),
         "           perf_counter around analyze_image + select_guidance; host time, not a pass/fail threshold.",
         f"lock       {report['lock']['mode']}" + ("" if report["lock"]["ok"] else " MISMATCH"),
+        (
+            f"safety     dangerous_direction_errors={report['safety']['dangerous_direction_errors']}  "
+            f"{'ok' if report['safety']['ok'] else 'FAIL (a non-green sample was read as a confident green)'}"
+        ),
     ])
     if report["lock"]["mismatches"]:
         lines.extend(f"           {item}" for item in report["lock"]["mismatches"])
@@ -544,6 +553,7 @@ def _score_clip(clip, adapter, *, labels_path: Path, min_confidence: float, cool
         scored["locator"] = item["locator"]
         frames.append(scored)
     actionable = sum(frame["guidance"]["actionable"] for frame in frames)
+    urgent_prompts = sum(_is_urgent_prompt(frame["guidance"]) for frame in frames)
     suppressed = sum(frame["guidance_outcome"] == "suppressed_repeat" for frame in frames)
     latencies = [frame["latency_ms"] for frame in frames]
     return {
@@ -556,6 +566,7 @@ def _score_clip(clip, adapter, *, labels_path: Path, min_confidence: float, cool
         "fps_source": fps_source,
         "frame_count": len(frames),
         "actionable_messages": actionable,
+        "urgent_prompts": urgent_prompts,
         "suppressed_repeats": suppressed,
         "latency_ms": {
             "mean": round(sum(latencies) / len(latencies), 3),

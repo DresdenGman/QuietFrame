@@ -23,7 +23,7 @@ from quietframe.eval.recorded import (
     runnable_problems,
     validate_recorded_manifest,
 )
-from quietframe.guidance import GuidanceEngine
+from quietframe.guidance import MESSAGES, GuidanceEngine
 from tests.conftest import require_opencv
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,7 +58,7 @@ def _redaction(**overrides):
     return redaction
 
 
-def _expect(category, state, actionable, repeat=False):
+def _expect(category, state, actionable, repeat=False, urgent=False):
     body = {
         "category": category,
         "traffic_light_state": state,
@@ -66,6 +66,8 @@ def _expect(category, state, actionable, repeat=False):
     }
     if repeat:
         body["repeat_suppressed"] = True
+    if urgent:
+        body["urgent_prompt"] = True
     return body
 
 
@@ -123,8 +125,9 @@ def _expected_suite():
         "guidance_true_positives": 3,
         "guidance_true_negatives": 4,
         "suppressed_repeats": 1,
-        "actionable_messages": 3,
-        "other_non_actionable": 3,
+        # Red lamps are urgent prompts, never commands.
+        "actionable_messages": 0,
+        "other_non_actionable": 6,
         "perception_matches": 5,
         "perception_true_negatives": 1,
         "perception_weak_spurious": 1,
@@ -148,7 +151,7 @@ def _suite(tmp_path: Path) -> Path:
         _png(repeat / name, draw_lamp((0, 0, 220), radius=36))
     square = tmp_path / "square"
     _png(square / "00.png", red_square())
-    red = _expect("traffic_light", "red", True)
+    red = _expect("traffic_light", "red", False, urgent=True)
     manifest = _manifest(
         [
             {
@@ -287,7 +290,7 @@ def test_labels_reject_incomplete_consent_redaction_and_locators(tmp_path):
         "media": {"kind": "image", "path": "frame.png"},
         "samples": [{
             "id": "only",
-            "expect": _expect("traffic_light", "red", True),
+            "expect": _expect("traffic_light", "red", False, urgent=True),
             "label_confidence": "uncertain",
         }],
     }])
@@ -441,16 +444,16 @@ def test_generated_stills_reuse_the_synthetic_counters(tmp_path):
     assert [frame["source_name"] for frame in signals["frames"]] == ["00.png", "01.png", "02.png"]
     assert signals["frames"][0]["confidence"] == pytest.approx(0.873, abs=0.03)
     assert signals["frames"][0]["guidance_outcome"] == "true_positive"
-    assert "Red light" in signals["frames"][0]["guidance"]["message"]
+    assert signals["frames"][0]["guidance"]["message"] == MESSAGES["traffic_red"]
     assert signals["frames"][1]["separation"] == "rule_withheld"
-    assert "cannot be confirmed" in signals["frames"][1]["guidance"]["message"]
+    assert signals["frames"][1]["guidance"]["message"] == MESSAGES["traffic_green"]
     assert signals["frames"][2]["perception_outcome"] == "true_negative"
     assert signals["frames"][2]["label_confidence"] == "uncertain"
     repeat = report["clips"][1]
     assert [frame["guidance_outcome"] for frame in repeat["frames"]] == [
         "true_positive", "suppressed_repeat", "true_positive",
     ]
-    assert "suppressed" in repeat["frames"][1]["guidance"]["message"]
+    assert repeat["frames"][1]["guidance"]["message"] == MESSAGES["suppressed"]
     square = report["clips"][2]["frames"][0]
     assert square["perception_outcome"] == "weak_spurious"
     assert square["separation"] == "rule_blocked_weak"
@@ -492,7 +495,7 @@ def test_stills_are_sorted_by_filename(tmp_path):
         "media": {"kind": "stills", "path": "order"},
         "samples": [
             {"id": "first", "frame_index": 0, "expect": _expect(None, None, False)},
-            {"id": "second", "frame_index": 1, "expect": _expect("traffic_light", "red", True)},
+            {"id": "second", "frame_index": 1, "expect": _expect("traffic_light", "red", False, urgent=True)},
         ],
     }]))
     report = run_recorded(path)
@@ -510,7 +513,7 @@ def test_one_image_can_be_scored_twice_on_the_guidance_clock(tmp_path):
         "id": "same-picture",
         "media": {"kind": "image", "path": "lamp.png"},
         "samples": [
-            {"id": "at-zero", "clock_seconds": 0, "expect": _expect("traffic_light", "red", True)},
+            {"id": "at-zero", "clock_seconds": 0, "expect": _expect("traffic_light", "red", False, urgent=True)},
             {
                 "id": "at-one",
                 "clock_seconds": 1,
@@ -542,7 +545,7 @@ def test_video_locators_score_one_frame_each(tmp_path):
                 "id": "red-window",
                 "t_start_seconds": 0.1,
                 "t_end_seconds": 0.19,
-                "expect": _expect("traffic_light", "red", True),
+                "expect": _expect("traffic_light", "red", False, urgent=True),
             },
             {
                 "id": "green-frame",
@@ -603,8 +606,8 @@ def test_clock_and_placeholder_and_oversize_labels_fail_closed(tmp_path):
         "id": "two",
         "media": {"kind": "stills", "path": "two"},
         "samples": [
-            {"id": "later", "frame_index": 0, "clock_seconds": 2, "expect": _expect("traffic_light", "red", True)},
-            {"id": "earlier", "frame_index": 1, "clock_seconds": 0, "expect": _expect("traffic_light", "red", True)},
+            {"id": "later", "frame_index": 0, "clock_seconds": 2, "expect": _expect("traffic_light", "red", False, urgent=True)},
+            {"id": "earlier", "frame_index": 1, "clock_seconds": 0, "expect": _expect("traffic_light", "red", False, urgent=True)},
         ],
     }])
     with pytest.raises(ValueError, match="backwards"):
@@ -642,7 +645,7 @@ def test_unlocked_miss_still_exits_zero_and_names_the_miss(tmp_path, capsys):
         "media": {"kind": "image", "path": "blank.png"},
         "samples": [{
             "id": "not-red",
-            "expect": _expect("traffic_light", "red", True),
+            "expect": _expect("traffic_light", "red", False, urgent=True),
             "confidence_note": "The frame is empty on purpose.",
         }],
     }]))

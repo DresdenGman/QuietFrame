@@ -68,10 +68,10 @@ class _DeviceEngines:
         self._limit = limit
         self._engines: OrderedDict[str, GuidanceEngine] = OrderedDict()
 
-    def get(self, device_id: str) -> GuidanceEngine:
+    def get(self, device_id: str, locale: str | None = None) -> GuidanceEngine:
         engine = self._engines.get(device_id)
         if engine is None:
-            engine = GuidanceEngine()
+            engine = GuidanceEngine(locale=locale)
             self._engines[device_id] = engine
             while len(self._engines) > self._limit:
                 self._engines.popitem(last=False)
@@ -89,7 +89,7 @@ def create_app(settings: Settings) -> FastAPI:
             "confidence gate are returned as non-actionable status messages, never commands."
         ),
     )
-    engine = GuidanceEngine()
+    engine = GuidanceEngine(locale=settings.locale)
     device_engines = _DeviceEngines()
     events = EventLog()
     lock = threading.Lock()
@@ -128,6 +128,7 @@ def create_app(settings: Settings) -> FastAPI:
             "vision_detector": settings.vision_detector,
             "vision_weights_present": weights.is_file(),
             "tts": settings.tts,
+            "locale": engine.locale,
             "certified_navigation_aid": False,
         }
 
@@ -203,7 +204,7 @@ def create_app(settings: Settings) -> FastAPI:
             raise HTTPException(status_code=400, detail="Missing device identifier")
         if not device_limiter.allow(x_device_id):
             raise HTTPException(status_code=429, detail="Device observation rate limit exceeded")
-        return respond(Observation(**payload.model_dump()), device_engines.get(x_device_id))
+        return respond(Observation(**payload.model_dump()), device_engines.get(x_device_id, settings.locale))
 
     tactile_log = TactileLog()
     tactile: dict = {}
@@ -224,7 +225,7 @@ def create_app(settings: Settings) -> FastAPI:
         with tactile_lock:
             if "player" not in tactile:
                 try:
-                    sink = resolve_speech(settings.tts)
+                    sink = resolve_speech(settings.tts, locale="en")
                 except (SpeechDependencyError, ValueError) as error:
                     raise HTTPException(status_code=503, detail=str(error)) from error
                 tactile["player"] = TourPlayer(atlas, tactile.get("sink") or sink, log=tactile_log)

@@ -2,6 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from quietframe.config import Settings, load_settings
+from quietframe.guidance import MESSAGES
 from quietframe.service import MAX_FRAME_BYTES, create_app
 from quietframe.vision import VisionDependencyError, draw_lamp
 from tests.conftest import require_opencv
@@ -63,13 +64,13 @@ def test_missing_vision_runtime_does_not_invent_a_command(monkeypatch):
     assert "actionable" not in response.json()
 
 
-def test_classic_observation_endpoint_is_unchanged():
+def test_classic_observation_endpoint_reports_red_as_an_urgent_prompt():
     response = client().post(
         "/api/observations",
         json={"kind": "traffic_light", "confidence": 0.96, "light_state": "red"},
     )
     assert response.status_code == 200
-    assert response.json()["actionable"] is True
+    assert response.json()["actionable"] is False
     assert response.json()["level"] == "urgent"
 
 
@@ -89,15 +90,16 @@ def test_red_lamp_upload_returns_an_urgent_prompt_without_pixels_in_the_log(monk
     second = demo.post("/api/vision/frame", content=body, headers={"content-type": "image/png"})
     assert first.status_code == 200
     payload = first.json()
-    assert payload["actionable"] is True
-    assert "Red light" in payload["message"]
+    assert payload["level"] == "urgent"
+    assert payload["actionable"] is False
+    assert payload["message"] == MESSAGES["traffic_red"]
     assert "notice" in payload
     assert "certified" in payload["notice"]
     assert payload["observations"][0]["distance_m"] is None
     assert set(payload["event"]) == {"timestamp", "kind", "confidence", "level", "actionable", "message"}
     assert second.status_code == 200
     assert second.json()["actionable"] is False
-    assert "suppressed" in second.json()["message"]
+    assert second.json()["suppressed"] is True
 
 
 def test_speck_upload_is_not_a_command():
@@ -105,7 +107,7 @@ def test_speck_upload_is_not_a_command():
     response = client().post("/api/vision/frame", content=body, headers={"content-type": "image/png"})
     assert response.status_code == 200
     assert response.json()["actionable"] is False
-    assert "stop and wait" not in response.json()["message"]
+    assert response.json()["level"] != "urgent"
 
 
 def test_garbage_image_is_a_client_error():

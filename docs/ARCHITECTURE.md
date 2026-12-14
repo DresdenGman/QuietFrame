@@ -67,7 +67,7 @@ Laptop webcam, video, or still image
 
 ## Runtime modes
 
-The package requires Python 3.10 or newer (`requires-python` in `pyproject.toml`). That is the version CI tests (3.10, 3.11, and 3.12).
+The package requires Python 3.10 or newer (`requires-python` in `pyproject.toml`). CI tests 3.10, 3.11, 3.12 and 3.13.
 
 `QUIETFRAME_MODE=demo` is the default and needs no camera, ESP32, model file,
 or cloud key. The vision and audio extras are optional installs on top of

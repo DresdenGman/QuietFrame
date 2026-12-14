@@ -219,7 +219,7 @@ python -m quietframe.replay demo/events.jsonl        # replay the included obser
 python -m pip install -r requirements-dev.txt       # dev + test tooling
 python -m pip install -e '.[vision]'                # optional camera path
 python -m pytest
-python -m quietframe.eval                            # synthetic lamp eval — not a street test
+python -m quietframe.eval                            # synthetic regression test — not an evaluation
 python -m quietframe.eval.recorded                   # local clip scoring; skips without a labelled private set
 ```
 
@@ -235,7 +235,7 @@ python -m quietframe.live --synthetic --tts pyttsx3  # spoken output, off unless
 Notes on these commands:
 
 - `requirements-dev.txt` is the same install as `python -m pip install -e '.[dev]'` (pytest and httpx). It is not required to start the demo. Camera tests also need the `vision` extra; the pair is `python -m pip install -e '.[dev,vision]'`.
-- The test suite uses synthetic frames and does not download weights. `python -m quietframe.eval` locks the synthetic lamp counts; `python -m quietframe.eval.recorded` skips unless `data/private_eval/labels.json` is present on that machine. Consent, redaction and the private-clip flags are in [RECORDED_EVAL.md](docs/RECORDED_EVAL.md).
+- The test suite uses synthetic frames and does not download weights. `python -m quietframe.eval` is a regression test: it locks the synthetic lamp counts and fails on any dangerous-direction error; `python -m quietframe.eval.recorded` skips unless `data/private_eval/labels.json` is present on that machine. Consent, redaction and the private-clip flags are in [RECORDED_EVAL.md](docs/RECORDED_EVAL.md).
 - The dashboard can also send one camera frame or one image once the vision extra is installed.
 - Speech stays off unless you install the audio extra and pass `--tts edge` or `--tts pyttsx3`, or enable the browser-speech checkbox. `edge-tts` sends the guidance sentence — not the picture — to Microsoft's online speech service; do not enable it if that sentence should stay on the machine.
 - The current entry point is `main.py`, with the implementation under `quietframe/`.
@@ -295,7 +295,7 @@ Development began in **early 2025** (building started in late 2024); the initial
 **Dated updates:**
 
 - **2026-12** — English-only repository, guidance-engine hardening (per-device repeat suppression, stricter input validation), rebuilt demo dashboard, and a much smaller Lifelog site.
-- **2026-11-20** — Lifelog app released: [lifelog-v0.1.0](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.0) and [lifelog-v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1), seven installer packages each across Windows, macOS, Linux and Android (Android APK unsigned; no iOS installer yet). The demo website and app received a full design polish the same day (plan from a Google AI Studio / Gemini consultation, adjudicated against this project's constraints; post-polish axe accessibility scan: zero violations).
+- **2026-11-20** — Lifelog app released: [lifelog-v0.1.0](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.0) and [lifelog-v0.1.1](https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1), seven installer packages each across Windows, macOS, Linux and Android (Android APK unsigned; no iOS installer yet). The demo website and app received a full design polish the same day (plan from a design consultation, adjudicated against this project's constraints; post-polish axe accessibility scan: zero violations).
 - **2026-11-19** — Lifelog demo website published. The frozen contracts were prepared contract-first on 2026-11-19 and merged as PR #18 early on 2026-11-20, ahead of the implementations.
 - **2026-11-18** — A fiscal sponsorship application was submitted to HCB (Hack Club's fiscal sponsorship programme); it was approved on 2026-12-06.
 
@@ -309,10 +309,10 @@ Every item below is on the list because a published measurement put it there ([f
 
 | Priority | Work | Proposed change |
 |:---:|---|---|
-| **P0** | Confidence calibration | Score lamp reads against the detected lamp region and re-derive the mapping from heuristic score to reported confidence on labelled frames, so a correct near-field read lands in a range the engine may use |
-| **P1** | Crosswalk and obstacle coverage | Strengthen detection of crosswalk markings and near obstacles at walking height, and add crosswalk/obstacle fixtures to the synthetic eval |
-| **P2** | Outdoor audio | A louder or better-placed transducer, speaker-path gain and enclosure changes, and/or a bone-conduction transducer that leaves the ear open |
-| **P3** | Battery | Duty-cycling first (camera and detector sleep between scans), then a larger cell if the enclosure's space and weight budget allows |
+| **P0** | Crosswalk and obstacle coverage | Strengthen detection of crosswalk markings and near obstacles at walking height, and add crosswalk/obstacle fixtures to the regression fixture |
+| **P1** | Outdoor audio | A louder or better-placed transducer, speaker-path gain and enclosure changes, and/or a bone-conduction transducer that leaves the ear open |
+| **P2** | Battery | Duty-cycling first (camera and detector sleep between scans), then a larger cell if the enclosure's space and weight budget allows |
+| **P3** | Traffic-light confidence calibration (prompt only) | Traffic lights stay prompts, never commands; calibration work continues only under the zero dangerous-direction gate. Users mostly need indoor finding and reading, not crossing decisions ([why P3](docs/V2_PRIORITIES.md)) |
 
 Any v2 "improved" claim must pass four gates: at least one third-party replication ([REPLICATION.md](docs/REPLICATION.md) — none exist yet), scoring on consented near-field frames the project collects itself, both eval suites re-run and published next to the old numbers (including whatever got worse), and unchanged claim hygiene (survey results stay survey results; battery figures come only from the protocol).
 
@@ -421,7 +421,7 @@ The survey covers the broader project and the earlier prototype, not the v0.4 en
 |---|---|---|
 | **[Camera path on labelled real frames](docs/EVALUATION.md)** | 215 labelled driving frames, 321 annotated traffic lights (Bosch Small Traffic Lights benchmark); the production heuristic, untuned | **Not a pass.** On 61 single-state red/green frames the path committed to a state on 4 (coverage 6.6%), 3 of them correct; it abstained on 57. Its one wrong call was the dangerous direction: **a red light read as green**. Green was also emitted on 2 of 104 frames with no labelled light. Crop classification abstained on all 24 lit crops |
 | **[Recorded run on 15 published photographs](docs/RECORDED_RUN_2026-11-05.md)** | Red, green and amber signals, crosswalks, hallway obstacles and empty scenes (CC-licensed and public-domain images; frames deleted after the run) | **0 guidance false positives**, 2 misses, 1 true positive, 12 true negatives; 1 of 11 labelled targets matched. Correct reads mostly sat under the 0.70 gate (0.27–0.44), so the engine said "uncertain". Host latency: mean 13.1 ms, max 50.9 ms per frame — not a field figure |
-| **[Synthetic perception eval](docs/EVAL.md)** | Generated lamp and object-absence frames | A regression fixture run in CI: false prompts, misses, per-frame time and repeat suppression, with perception errors separated from guidance-rule outcomes. Says nothing about street performance |
+| **[Synthetic regression fixture](docs/EVAL.md)** | Generated lamp and object-absence frames | A regression test (not an evaluation) run in CI: false prompts, misses, per-frame time and repeat suppression, with perception errors separated from guidance-rule outcomes. Says nothing about street performance |
 | **[Battery endurance](docs/BATTERY_TEST.md)** | Protocol: continuous guidance use, check-ins every 15 minutes, three runs | **Protocol defined; no measurement recorded yet.** The creator reports about 3 h 15 min per charge in everyday mixed use — anecdotal, not a protocol result |
 
 Neither real-image evaluation is a street test. Together they show where the work is: in these two runs the guidance rules made no errors and every failure was on the perception side; the guidance-selection defects found in code review are listed in the [changelog](CHANGELOG.md).
@@ -454,14 +454,14 @@ Observations carry a category and a confidence value, plus fields such as traffi
 
 | Input | Guidance |
 |---|---|
-| **Traffic light** | Red → a stop-and-wait message. Green is informational and **non-actionable** — the engine cannot decide whether crossing is possible. An unknown state → an uncertainty message |
+| **Traffic light** | Prompt only, **never actionable** (since December 2026). Red → an **urgent prompt** ("红灯。" / "Red light.") that interrupts other speech but is not a command. Green → informational, non-actionable — the engine cannot decide whether crossing is possible. An unknown state → an uncertainty message |
 | **Obstacle** | At 1.5 metres or less, a nearby-obstacle warning; otherwise a general caution. The laptop camera adapter attaches no distance, so a bounding box can never become the nearby-obstacle warning |
 | **Crosswalk** | A message about orientation and checking the signal |
 | **Low confidence** | Anything below the **0.70** threshold produces an uncertainty message marked non-actionable |
 | **Repetition** | The same guidance category is suppressed within a three-second cooldown, tracked separately for each device; informational green-light messages are suppressed the same way |
 | **Invalid values** | Negative, non-finite or non-numeric distances and confidences produce a non-actionable status message, including from replay files |
 
-These rules respond to supplied observations; they do not prove a camera read the scene correctly. Guidance messages, the demo interface and all documentation are in English (a [one-page Chinese guide](docs/README.zh-CN.md) is the single exception). **Data handling:** the demo keeps the latest 100 guidance events in process memory (timestamp, category, confidence, severity, actionability, message text) and clears them on restart; it retains no raw frames, audio, location or device IDs. [Architecture](docs/ARCHITECTURE.md) · [Device gateway](docs/HARDWARE_GATEWAY.md) · [Data boundaries](docs/DATA_BOUNDARIES.md)
+These rules respond to supplied observations; they do not prove a camera read the scene correctly. **Spoken guidance defaults to Mandarin Chinese** (`zh-CN`) and is kept to 1–3 words ("人行横道。", "柱子，很近。"); set `QUIETFRAME_LOCALE=en` for English. Each guidance event also carries a longer `detail` sentence for the dashboard. The demo interface and the documentation are in English (a [one-page Chinese guide](docs/README.zh-CN.md) is the exception). **Data handling:** the demo keeps the latest 100 guidance events in process memory (timestamp, category, confidence, severity, actionability, message text) and clears them on restart; it retains no raw frames, audio, location or device IDs. [Architecture](docs/ARCHITECTURE.md) · [Device gateway](docs/HARDWARE_GATEWAY.md) · [Data boundaries](docs/DATA_BOUNDARIES.md)
 
 <details>
 <summary><b>🧩 Components</b> — what each part of the software does today</summary>
@@ -490,8 +490,8 @@ Setting hardware mode enables the observation endpoint; it does not automaticall
 | Rule | In practice |
 |---|---|
 | **1. Low confidence = report uncertainty only** | Below 0.70, only an uncertainty notice, marked non-actionable; no "turn left / turn right / go forward" |
-| **2. Unknown light = no hint that it is OK to go** | Red → "Red light. Please stop and wait."; green → reported only, non-actionable, with no crossing permission; unknown → "Traffic light state is uncertain. Please wait to confirm." (non-actionable) |
-| **3. Uncertain distance = caution only** | Sufficient confidence and ≤ 1.5 m → a near-obstacle warning; sufficient confidence with distance > 1.5 m or unknown → "Obstacle detected ahead. Watch the path." with no avoidance manoeuvre; confidence below 0.70 → only the Rule 1 uncertainty notice; invalid distances → a non-actionable notice |
+| **2. Unknown light = no hint that it is OK to go** | Traffic lights are prompts, never commands. Red → "红灯。" ("Red light."), an urgent but non-actionable prompt; green → "绿灯，未确认。" ("Green, unconfirmed."), reported only, with no crossing permission; unknown → "灯色不明。" ("Light unclear."), non-actionable. The eval gate requires **zero dangerous-direction errors** (a confident green on a frame that is not green) |
+| **3. Uncertain distance = caution only** | Sufficient confidence and ≤ 1.5 m → a near-obstacle warning; sufficient confidence with distance > 1.5 m or unknown → "前方有障碍。" ("Obstacle ahead.") with no avoidance manoeuvre; confidence below 0.70 → only the Rule 1 uncertainty notice; invalid distances → a non-actionable notice |
 | **4. Do not bombard the user** | The same message category is not repeated within 3 seconds (after PR #39, only guidance actually output starts the cooldown) |
 | **5. Always an aid, never the decision-maker** | No crossing decisions; traffic rules always take priority over device prompts |
 
@@ -639,7 +639,7 @@ Lifelog is an opt-in companion in the fenced subproject [`lifelog/`](lifelog/). 
 
 **[▶ Open the Lifelog demo site](https://dresdengman.github.io/QuietFrame/)**
 
-On 2026-11-20 the website and app received a full design polish: the plan came from a Google AI Studio (Gemini) design consultation and was adjudicated against this project's own constraints before implementation — among them no readable text below 13 px and a dark-mode heatmap scale that never reaches near-white, to avoid glare for low-vision readers. A post-polish axe accessibility scan reported zero violations. The app carries the same design tokens.
+On 2026-11-20 the website and app received a full design polish: the plan came from a design consultation and was adjudicated against this project's own constraints before implementation — among them no readable text below 13 px and a dark-mode heatmap scale that never reaches near-white, to avoid glare for low-vision readers. A post-polish axe accessibility scan reported zero violations. The app carries the same design tokens.
 
 ### The eight functions
 

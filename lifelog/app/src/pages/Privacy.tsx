@@ -1,13 +1,24 @@
 import { useState } from "react";
 import { Trash2, ShieldCheck } from "lucide-react";
 import { data } from "../data";
-import { useApp, RETENTION_OPTIONS } from "../components/store";
+import { useApp, RETENTION_OPTIONS, RETENTION_DEFAULT } from "../components/store";
 import { SectionTitle, Toggle, fmtBytes } from "../components/shared";
 
 export default function Privacy() {
   const app = useApp();
   const [confirmPurge, setConfirmPurge] = useState(false);
   const [purged, setPurged] = useState(false);
+  const [askAudio, setAskAudio] = useState(false);
+  const [audioAck, setAudioAck] = useState(false);
+  const [askCloud, setAskCloud] = useState(false);
+  const onAudio = (v: boolean) => {
+    if (!v) { app.setAudioEnabled(false); return; }
+    setAudioAck(false); setAskAudio(true);
+  };
+  const onLocalFirst = (v: boolean) => {
+    if (v) { app.setLocalFirst(true); setAskCloud(false); return; }
+    setAskCloud(true);
+  };
   return (
     <div className="page">
       <SectionTitle index="08" title="Privacy"
@@ -23,14 +34,45 @@ export default function Privacy() {
         <div className="row">
           <div className="row-main">
             <div className="row-title">Local-first</div>
-            <div className="row-sub">On-device processing first. Cloud models are called only when needed, and every send is written to the log below.</div>
+            <div className="row-sub">While this is on, no cloud model is called: answers come from on-device extraction or a local model. The only thing allowed off this device is an encrypted backup to your own NAS, and each run is written to the log below.</div>
           </div>
-          <Toggle on={app.localFirst} onChange={app.setLocalFirst} label="Local-first" />
+          <Toggle on={app.localFirst} onChange={onLocalFirst} label="Local-first" />
         </div>
+        {askCloud && (
+          <div className="row" style={{ display: "block" }}>
+            <p style={{ marginBottom: 8 }}>
+              Turning local-first off allows a cloud model (DeepSeek) to receive evidence text — transcripts, captions and OCR, never record ids — and allows a cloud backup through an encrypted remote. Every send is logged.
+            </p>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <button className="danger-btn" onClick={() => { app.setLocalFirst(false); setAskCloud(false); }}>Turn local-first off</button>
+              <button className="text-btn" onClick={() => setAskCloud(false)}>Keep it on</button>
+            </div>
+          </div>
+        )}
+        <div className="row">
+          <div className="row-main">
+            <div className="row-title">Ambient audio</div>
+            <div className="row-sub">Off by default. The watch records audio only after you confirm that the people around you may be recorded.</div>
+          </div>
+          <Toggle on={app.audioEnabled} onChange={onAudio} label="Ambient audio" />
+        </div>
+        {askAudio && (
+          <div className="row" style={{ display: "block" }}>
+            <label style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 8 }}>
+              <input type="checkbox" checked={audioAck} onChange={(e) => setAudioAck(e.target.checked)} />
+              <span>I will tell the people I talk to that audio is being recorded, and I will pause recording where that is not allowed.</span>
+            </label>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <button className="danger-btn" disabled={!audioAck}
+                onClick={() => { app.setAudioEnabled(true); setAskAudio(false); }}>Turn audio on</button>
+              <button className="text-btn" onClick={() => setAskAudio(false)}>Cancel</button>
+            </div>
+          </div>
+        )}
         <div className="row">
           <div className="row-main">
             <div className="row-title">Auto-delete</div>
-            <div className="row-sub">Raw frames and audio older than the retention window are deleted automatically (summaries and indexes stay).</div>
+            <div className="row-sub">{`A day is deleted in full once it is older than this window: frames, audio, transcripts, captions, image embeddings, summaries and search rows. Only a purge log of counts remains. Lowering the window does not delete right away. Default ${RETENTION_DEFAULT} days.`}</div>
           </div>
           <select value={app.retentionDays} onChange={(e) => app.setRetentionDays(Number(e.target.value))}
             aria-label="Retention days">
@@ -66,7 +108,7 @@ export default function Privacy() {
       <section className="plate" style={{ borderColor: "var(--danger)" }}>
         <h3 className="serif" style={{ fontSize: "1.25rem", color: "var(--danger)" }}>Delete records</h3>
         <p className="dim" style={{ fontSize: "0.92rem", margin: "6px 0 12px" }}>
-          Permanently delete a whole day of frames, audio and transcripts. This cannot be undone; the deletion itself leaves an audit entry.
+          Permanently delete a whole day: frames, audio, transcripts, summaries and search rows. This cannot be undone on this device; the deletion itself leaves an audit entry of counts. An existing backup drops the day at its next run, and a cloud provider may keep its own trash copy for a while.
         </p>
         {!confirmPurge && !purged && (
           <button className="danger-btn" onClick={() => setConfirmPurge(true)}>

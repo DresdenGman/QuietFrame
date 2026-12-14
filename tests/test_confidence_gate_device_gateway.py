@@ -34,7 +34,7 @@ def test_just_below_the_gate_is_withheld_not_spoken(confidence):
     assert not result.actionable
     assert result.level == "status"
     assert result.message == MESSAGES["low_confidence"]
-    assert "close ahead" not in result.message
+    assert "很近" not in result.message
 
 
 def test_exactly_at_the_gate_is_actionable():
@@ -63,14 +63,14 @@ def test_red_light_just_below_the_gate_gives_no_direction():
     )
     assert not result.actionable
     assert result.message == MESSAGES["low_confidence"]
-    assert "Red light" not in result.message
+    assert result.message != MESSAGES["traffic_red"]
 
 
 def test_red_light_exactly_at_the_gate_is_an_urgent_prompt():
     result = GuidanceEngine().assess(
         Observation("traffic_light", 0.70, light_state="red"), now=0
     )
-    assert result.actionable
+    assert not result.actionable  # a red light is a prompt, never a command
     assert result.level == "urgent"
     assert result.message == MESSAGES["traffic_red"]
 
@@ -130,7 +130,7 @@ def test_distance_bearing_obstacle_beyond_1_5m_is_far_not_near(distance_m):
     )
     assert result.actionable
     assert result.level == "navigation"
-    assert "close ahead" not in result.message
+    assert "很近" not in result.message
 
 
 def test_vision_only_obstacle_at_the_gate_is_far_not_near():
@@ -141,7 +141,7 @@ def test_vision_only_obstacle_at_the_gate_is_far_not_near():
     )
     assert result.actionable
     assert result.level == "navigation"
-    assert "close ahead" not in result.message
+    assert "很近" not in result.message
 
 
 def test_distance_does_not_turn_a_crosswalk_into_a_near_warning():
@@ -153,17 +153,17 @@ def test_distance_does_not_turn_a_crosswalk_into_a_near_warning():
     assert result.actionable
     assert result.level == "navigation"
     assert result.message == MESSAGES["crosswalk"]
-    assert "close ahead" not in result.message
+    assert "很近" not in result.message
 
 
 def test_distance_does_not_turn_a_red_light_into_a_near_warning():
     result = GuidanceEngine().assess(
         Observation("traffic_light", 0.95, distance_m=0.5, light_state="red"), now=0
     )
-    assert result.actionable
+    assert not result.actionable
     assert result.level == "urgent"
     assert result.message == MESSAGES["traffic_red"]
-    assert "close ahead" not in result.message
+    assert "很近" not in result.message
 
 
 # ---------------------------------------------------------------------------
@@ -245,7 +245,7 @@ def test_well_formed_vision_only_report_is_far_not_near():
     body = response.json()
     assert body["actionable"] is True
     assert body["level"] == "navigation"
-    assert "close ahead" not in body["message"]
+    assert "很近" not in body["message"]
 
 
 def test_well_formed_green_light_report_is_not_actionable():

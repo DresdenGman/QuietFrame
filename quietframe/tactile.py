@@ -325,7 +325,8 @@ class TourPlayer:
     """Speaks a TourState through a SpeechSink on one worker thread.
 
     A new tag takes effect at the next sentence boundary; the sentence being
-    spoken is not cut off, because SpeechSink has no interrupt.
+    spoken is not cut off. (SpeechSink now has ``interrupt``; desk tours do not
+    use it yet, because nothing in a tour is urgent.)
     """
 
     def __init__(self, atlas: Atlas, sink, clock=monotonic, log: TactileLog | None = None) -> None:
