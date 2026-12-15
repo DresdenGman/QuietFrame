@@ -76,7 +76,7 @@ export function SiteChrome({
           </button>
         </div>
         <p className="status-line" aria-live={prefs.overrides.paused ? "assertive" : "polite"}>
-          <span className="border border-ink px-2 font-semibold uppercase">{copy.synthetic}</span>
+          <span className="mr-3 self-center border border-ink px-2 py-0.5 font-semibold uppercase leading-none">{copy.synthetic}</span>
           <Link href="/privacy">
             <span className={`status-dot ${prefs.overrides.paused ? "is-paused" : ""}`} aria-hidden="true" />
             {prefs.overrides.paused ? `${copy.paused} · ${formatClock(prefs.overrides.pausedAt ?? now, prefs.locale)}` : prefs.overrides.localFirst ? "LOCAL-FIRST ON" : "LOCAL-FIRST OFF"}

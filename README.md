@@ -44,7 +44,7 @@
 
 </div>
 
-**Contents** — [At a glance](#at-a-glance) · [Showcase](#showcase) · [1. What it is](#1-what-quietframe-is) · [2. Who it is for](#2-who-it-is-for) · [3. Try it](#3-try-it-in-five-minutes) · [4. Honest status](#4-honest-status) · [5. Evidence](#5-evidence) · [6. Navigation glasses](#6-navigation-glasses) · [7. Lifelog](#7-lifelog--the-memory-extension) · [8. Repository map](#8-repository-map) · [9. Contributing](#9-contributing-license-responsible-use)
+**Contents** — [At a glance](#at-a-glance) · [See it work](#see-it-work) · [Showcase](#showcase) · [1. What it is](#1-what-quietframe-is) · [2. Who it is for](#2-who-it-is-for) · [3. Try it](#3-try-it-in-five-minutes) · [4. Honest status](#4-honest-status) · [5. Evidence](#5-evidence) · [6. Navigation glasses](#6-navigation-glasses) · [7. Lifelog](#7-lifelog--the-memory-extension) · [8. Repository map](#8-repository-map) · [9. Contributing](#9-contributing-license-responsible-use)
 
 ---
 
@@ -86,6 +86,31 @@ Under US$35 in parts with a full build guide; outreach in four communities and m
 </table>
 
 **Also here:** [Tactile Math Atlas plate tags](docs/TACTILE_MATH_ATLAS.md) — at a desk, QuietFrame can speak the tour of a 3D-printed math plate when its NFC tag is read (desk use only; tested with simulated tags so far).
+
+<a name="see-it-work"></a>
+
+## See it work
+
+**One frame, one decision, one short word.** The glasses turn what the camera sees into an observation with a confidence value. At or above the **0.70** gate they say a 1–3 word prompt — in Mandarin Chinese by default. Below it, the only thing they say is "不确定。" (uncertain). A red light is an urgent prompt, never a command; the system makes no crossing decision.
+
+<img src="assets/svg/pipeline.svg" alt="Animated diagram: a camera frame becomes an observation with a confidence value; at or above 0.70 the glasses speak a 1 to 3 word prompt such as 人行横道 (crosswalk) or 红灯 (red light, an urgent prompt that is never a command); below 0.70 they say 不确定 (uncertain)." width="100%" />
+
+<table>
+<tr>
+<td width="50%"><img src="assets/screens/dashboard.jpg" alt="Screenshot of the demo dashboard after the red-light scene: the result card reads 红灯。 with a confidence bar at 0.96 above the 0.70 gate, labelled needs attention now, and the note says it is spoken as a prompt only and the system does not make crossing decisions" width="100%" /></td>
+<td width="50%"><img src="assets/screens/dashboard-uncertain.jpg" alt="Screenshot of the demo dashboard after the low-confidence scene: the result card reads 不确定。 with a confidence bar at 0.40 below the 0.70 gate, and the note says the system did not turn this result into an instruction" width="100%" /></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Red light, 0.96</b> → "红灯。" — urgent, but a prompt, not a command</sub></td>
+<td align="center"><sub><b>Unknown object, 0.40</b> → "不确定。" — below the gate, never an instruction</sub></td>
+</tr>
+</table>
+
+*Screenshots of the included dashboard (`python main.py`), taken in December 2026 from this repository's code. The big line is what is spoken; the smaller line is the longer explanation shown on screen.*
+
+**And the measure that matters most:** whether people keep wearing it.
+
+<img src="assets/svg/north-star.svg" alt="64 circles, one per survey respondent who used the glasses; 9 are filled because those people still use them, 14 percent. Retention is the project's north star; the figure is self-reported in the 2026 survey." width="100%" />
 
 <a name="showcase"></a>
 
@@ -192,7 +217,7 @@ The runnable core is the **observation-to-guidance** step. Demo mode needs no ca
 </tr>
 </table>
 
-*Left: the included demo in four scenes — sample observations and the guidance engine's actual answers. The last scene is the point of the project — a low-confidence detection is surfaced as uncertainty, never as a command. Right: a scripted run of the dashboard recorded in a headless browser, with the pointer drawn in; the frames are not edited afterwards. Both are rebuilt by [design/demo-gifs](design/demo-gifs/render.mjs).*
+*These two recordings were made **before December 2026** and show the earlier, longer English sentences; today the same scenes speak short Chinese prompts by default (see the [screenshots above](#see-it-work); set `QUIETFRAME_LOCALE=en` for English). Renders and recordings are paused, so they have not been re-recorded. Left: the included demo in four scenes — sample observations and the guidance engine's actual answers at the time. The last scene is the point of the project — a low-confidence detection is surfaced as uncertainty, never as a command. Right: a scripted run of the dashboard recorded in a headless browser, with the pointer drawn in; the frames are not edited afterwards. Both are rebuilt by [design/demo-gifs](design/demo-gifs/render.mjs).*
 
 ```bash
 git clone https://github.com/DresdenGman/QuietFrame.git
@@ -259,7 +284,7 @@ Notes on these commands:
 
 <a name="timeline"></a>
 
-**Latest:** December 2026 — the repository became English-only (with a [one-page Chinese guide](docs/README.zh-CN.md)), the guidance engine was hardened, and the Lifelog site export shrank from about 636 MB to about 46 MB ([changelog](CHANGELOG.md)). November 2026 — Lifelog app v0.1.0 and v0.1.1 released and the demo website published. The project is fiscally sponsored by [HCB](https://hcb.hackclub.com/ai-glasses-for-navigation) (Hack Club), approved in December 2026. [Full timeline and dated updates →](docs/TIMELINE.md) · [Development roadmap →](docs/ROADMAP.md)
+**Latest:** 12 December 2026 — spoken guidance now defaults to short Mandarin prompts (1–3 words); traffic lights became prompt-only, never commands, and dropped to P3; an urgent prompt now interrupts older speech; every figure quoted in the docs is checked against [`facts.yml`](facts.yml) in CI; retention (9 of 64) became the [north star](docs/ROADMAP.md#north-star-retention). Earlier in December 2026 — the documentation became English-only (with a [one-page Chinese guide](docs/README.zh-CN.md)), the guidance engine was hardened, and the Lifelog site export shrank from about 636 MB to about 46 MB ([changelog](CHANGELOG.md)). November 2026 — Lifelog app v0.1.0 and v0.1.1 released and the demo website published. The project is fiscally sponsored by [HCB](https://hcb.hackclub.com/ai-glasses-for-navigation) (Hack Club), approved in December 2026. [Full timeline and dated updates →](docs/TIMELINE.md) · [Development roadmap →](docs/ROADMAP.md)
 
 **What exists, and what still needs work.** The repository provides a working software demonstration and inspectable design assets. It does not yet establish a fully integrated, field-validated navigation device.
 
@@ -499,6 +524,14 @@ The navigation guidance never promises safety or independent travel, and the nav
 
 </details>
 
+**The gate in motion.** Five observations against the 0.70 line — what clears it becomes a short prompt, what does not becomes "uncertain":
+
+<img src="assets/svg/confidence-gate.svg" alt="Animated bar chart of five observations. Red light 0.96, crosswalk 0.85 and a pole at 1.1 metres 0.78 clear the 0.70 gate and become short Chinese prompts. A green light at 0.66 and an unknown object at 0.40 do not, and the only output is 不确定 (uncertain)." width="100%" />
+
+**One voice, newest urgent thing first.** With one earpiece, a late warning is worse than none. An urgent prompt clears the queue and cuts off the sentence being spoken; ordinary prompts keep only the newest one waiting ([`quietframe/speech.py`](quietframe/speech.py)):
+
+<img src="assets/svg/speech-preemption.svg" alt="Animated timeline: the glasses are saying 前方有障碍 (obstacle ahead) with 人行横道 (crosswalk) waiting. An urgent 红灯 (red light) prompt arrives, interrupts the current sentence, drops the waiting one, and is spoken at once." width="100%" />
+
 ### 6.2 What the glasses are for — and what is implemented
 
 | Workflow | Intended assistance | Current repository scope |
@@ -639,9 +672,61 @@ Lifelog is an opt-in companion in the fenced subproject [`lifelog/`](lifelog/). 
 
 **[▶ Open the Lifelog demo site](https://dresdengman.github.io/QuietFrame/)**
 
+<img src="assets/svg/lifelog-loop.svg" alt="Animated loop of five steps: capture a frame every five minutes with audio only after consent; keep it on the owner's hardware with local-first on; understand it as a day summary; ask questions answered with cited evidence or not in records; forget with automatic deletion after 14 days." width="100%" />
+
+<table>
+<tr>
+<td width="50%"><img src="assets/screens/web-home.jpg" alt="Screenshot of the Lifelog demo website home page: a SAMPLE DATA label leads the status bar, then a large photograph from the sample day and the year 2026 with a short summary of days remembered, paused and deleted" width="100%" /></td>
+<td width="50%"><img src="assets/screens/web-ask.jpg" alt="Screenshot of the Lifelog website Ask page: the heading Ask the record, a note that answers are phrased only from the day's frames and transcript and that the page says so when the record does not support an answer, and a list of suggested questions" width="100%" /></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Website · Year</b> — the "Sample data" label leads every page</sub></td>
+<td align="center"><sub><b>Website · Ask the record</b> — answers only from the day's frames and transcript</sub></td>
+</tr>
+<tr>
+<td><img src="assets/screens/app-today.jpg" alt="Screenshot of the Lifelog desktop app Today page: a dashed banner says all records are fictional showcase data and no real capture is running; a recording card with a pause button; counts of 162 frames, 14 segments and 5 places; devices list with the watch's audio off until turned on in Privacy" width="100%" /></td>
+<td><img src="assets/screens/app-ask-closest.jpg" alt="Screenshot of the Lifelog app Ask page: the question Where did I put the screwdriver today returns not in records, says the question has no answer in the sample day and it will not answer a different question in its place, and offers the closest prepared question, Where did I put the screws" width="100%" /></td>
+</tr>
+<tr>
+<td align="center"><sub><b>App · Today</b> — audio stays off until turned on in Privacy</sub></td>
+<td align="center"><sub><b>App · Ask</b> — no answer to a question it was not asked; the closest one is offered instead</sub></td>
+</tr>
+<tr>
+<td><img src="assets/screens/app-timeline.jpg" alt="Screenshot of the Lifelog app Timeline page: the sample day laid out segment by segment with times and frames" width="100%" /></td>
+<td><img src="assets/screens/app-privacy.jpg" alt="Screenshot of the Lifelog app Privacy page: local-first, ambient audio, auto-delete and delete-day controls with their explanations" width="100%" /></td>
+</tr>
+<tr>
+<td align="center"><sub><b>App · Timeline</b> — the day, segment by segment</sub></td>
+<td align="center"><sub><b>App · Privacy</b> — local-first on, audio off, deletion explained</sub></td>
+</tr>
+</table>
+
+*Screenshots of the website and the desktop app built from this repository in December 2026. Everything they show is sample data.*
+
+**The sample day, frame by frame.** These are the photographs the demo uses for its sample day — sample data, lightly blurred as on the site:
+
+<table>
+<tr>
+<td width="25%"><img src="lifelog/web/public/showcase/photos/hero/hero-01-home-desk-packing-720.jpg" alt="Sample-day photograph: packing a bag at a home desk in the morning" width="100%" /></td>
+<td width="25%"><img src="lifelog/web/public/showcase/photos/hero/hero-03-street-walk-to-tram-720.jpg" alt="Sample-day photograph: walking along a street towards the tram" width="100%" /></td>
+<td width="25%"><img src="lifelog/web/public/showcase/photos/hero/hero-05-cafe-lamp-diagnosis-720.jpg" alt="Sample-day photograph: at a repair café, a hand points into the opened base of an old desk lamp beside a multimeter" width="100%" /></td>
+<td width="25%"><img src="lifelog/web/public/showcase/photos/hero/hero-08-cafe-parts-bin-720.jpg" alt="Sample-day photograph: a parts bin at the repair café" width="100%" /></td>
+</tr>
+<tr><td align="center"><sub>Packing at the desk</sub></td><td align="center"><sub>Walk to the tram</sub></td><td align="center"><sub>Repair café · the lamp</sub></td><td align="center"><sub>The parts bin</sub></td></tr>
+<tr>
+<td><img src="lifelog/web/public/showcase/photos/hero/hero-11-library-holds-desk-720.jpg" alt="Sample-day photograph: the holds desk at a community library" width="100%" /></td>
+<td><img src="lifelog/web/public/showcase/photos/hero/hero-12-tram-line4-evening-720.jpg" alt="Sample-day photograph: tram line 4 in the evening" width="100%" /></td>
+<td><img src="lifelog/web/public/showcase/photos/hero/hero-13-home-kitchen-dinner-720.jpg" alt="Sample-day photograph: dinner in a home kitchen" width="100%" /></td>
+<td><img src="lifelog/web/public/showcase/photos/hero/hero-14-home-desk-evening-720.jpg" alt="Sample-day photograph: the home desk in the evening" width="100%" /></td>
+</tr>
+<tr><td align="center"><sub>Library holds desk</sub></td><td align="center"><sub>Tram line 4, evening</sub></td><td align="center"><sub>Dinner at home</sub></td><td align="center"><sub>Back at the desk</sub></td></tr>
+</table>
+
 On 2026-11-20 the website and app received a full design polish: the plan came from a design consultation and was adjudicated against this project's own constraints before implementation — among them no readable text below 13 px and a dark-mode heatmap scale that never reaches near-white, to avoid glare for low-vision readers. A post-polish axe accessibility scan reported zero violations. The app carries the same design tokens.
 
 ### The eight functions
+
+<img src="assets/svg/ask-honesty.svg" alt="Animated cards: an exact question is answered with a cited record; a different question gets no answer and the closest prepared question is offered; a question with no support says not in records." width="100%" />
 
 | # | Function | What it does |
 |:---:|---|---|

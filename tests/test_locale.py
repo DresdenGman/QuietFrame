@@ -109,6 +109,12 @@ def test_chinese_obstacle_names():
     assert spoken_label("路障", "zh-CN") == "路障"
 
 
+def test_unmapped_label_never_mixes_languages_in_chinese():
+    assert spoken_label("pole", "zh-CN") == "柱子"
+    assert spoken_label("hoverboard", "zh-CN") == "障碍物"
+    assert spoken_label("hoverboard", "en") == "Hoverboard"
+
+
 def test_red_light_is_a_prompt_in_every_locale():
     for locale in LOCALES:
         result = GuidanceEngine(locale=locale).assess(Observation("traffic_light", 0.99, light_state="red"), now=0)

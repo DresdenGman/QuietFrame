@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="356" viewBox="0 0 960 356" role="img" aria-labelledby="t d">
+<title id="t">Three honest Ask outcomes</title>
+<desc id="d">Animated cards: an exact question is answered with a cited record; a different question gets no answer and the closest prepared question is offered; a question with no support says not in records.</desc>
+<style>
+  text { font-family: -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #14213d; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .muted { fill: #5b6475; }
+  .card { fill: #ffffff; stroke: #d8dce4; stroke-width: 1.5; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  .c { animation: 12s linear infinite; }
+  .c0 { animation-name: a0; } .c1 { animation-name: a1; } .c2 { animation-name: a2; }
+  @keyframes a0 { 0%,30% {opacity:1} 33.3%,97% {opacity:0} 100% {opacity:1} }
+  @keyframes a1 { 0%,33.3% {opacity:0} 36.6%,63.3% {opacity:1} 66.6%,100% {opacity:0} }
+  @keyframes a2 { 0%,66.6% {opacity:0} 69.9%,96.6% {opacity:1} 100% {opacity:0} }
+</style>
+<rect width="960" height="356" rx="18" fill="#f7f5f0"/>
+
+<text x="32" y="48" font-size="22" font-weight="800">Ask your day: three honest outcomes</text>
+<text x="32" y="74" font-size="15" class="muted">It never shows the answer to a different question as if it were yours. (Sample-day questions from the demo app.)</text>
+
+<g class="c c0" opacity="1">
+  <rect x="40" y="104" width="880" height="56" rx="12" class="card"/>
+  <text x="64" y="139" font-size="19" class="mono">What did I eat for breakfast?</text>
+  <rect x="40" y="180" width="880" height="120" rx="14" fill="#ffffff" stroke="#0f7b55" stroke-width="2"/>
+  <rect x="64" y="200" width="116" height="28" rx="6" fill="#0f7b55"/>
+  <text x="78" y="219" font-size="14" font-weight="800" fill="#ffffff" style="fill:#ffffff" class="mono">ANSWERED</text>
+  <text x="64" y="256" font-size="18" font-weight="700">A cited record answers it.</text>
+  <text x="64" y="282" font-size="16" class="muted">E1 · 08:12 kitchen frame</text>
+</g>
+<g class="c c1" opacity="0">
+  <rect x="40" y="104" width="880" height="56" rx="12" class="card"/>
+  <text x="64" y="139" font-size="19" class="mono">Where did I put the screwdriver?</text>
+  <rect x="40" y="180" width="880" height="120" rx="14" fill="#ffffff" stroke="#9a6700" stroke-width="2"/>
+  <rect x="64" y="200" width="127" height="28" rx="6" fill="#9a6700"/>
+  <text x="78" y="219" font-size="14" font-weight="800" fill="#ffffff" style="fill:#ffffff" class="mono">NO ANSWER</text>
+  <text x="64" y="256" font-size="18" font-weight="700">Closest prepared question:</text>
+  <text x="64" y="282" font-size="16" class="muted">“Where did I put the screws?” — tap to open</text>
+</g>
+<g class="c c2" opacity="0">
+  <rect x="40" y="104" width="880" height="56" rx="12" class="card"/>
+  <text x="64" y="139" font-size="19" class="mono">Where is my charger?</text>
+  <rect x="40" y="180" width="880" height="120" rx="14" fill="#ffffff" stroke="#5b6475" stroke-width="2"/>
+  <rect x="64" y="200" width="182" height="28" rx="6" fill="#5b6475"/>
+  <text x="78" y="219" font-size="14" font-weight="800" fill="#ffffff" style="fill:#ffffff" class="mono">NOT IN RECORDS</text>
+  <text x="64" y="256" font-size="18" font-weight="700">Nothing in the day supports an answer.</text>
+  <text x="64" y="282" font-size="16" class="muted">It does not invent one.</text>
+</g>
+<text x="32" y="336" font-size="13" class="muted mono">answered  ·  no answer, here is the closest question  ·  not in records</text>
+
+</svg>

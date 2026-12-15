@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="t d">
+<title id="t">The Lifelog loop</title>
+<desc id="d">Animated loop of five steps: capture a frame every five minutes with audio only after consent; keep it on the owner's hardware with local-first on; understand it as a day summary; ask questions answered with cited evidence or not in records; forget with automatic deletion after 14 days.</desc>
+<style>
+  text { font-family: -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #14213d; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .muted { fill: #5b6475; }
+  .card { fill: #ffffff; stroke: #d8dce4; stroke-width: 1.5; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+.node circle { animation: glow 10s ease-in-out infinite; }
+@keyframes glow { 0%,16% { fill:#1D4E46 } 20%,100% { fill:#ffffff } }
+.node text { animation: glowt 10s ease-in-out infinite; }
+@keyframes glowt { 0%,16% { fill:#ffffff } 20%,100% { fill:#1D4E46 } }
+.orbit { transform-origin: 480px 300px; animation: spin 10s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+.n0 circle, .n0 text { animation-delay: 0s; }
+.n1 circle, .n1 text { animation-delay: 2s; }
+.n2 circle, .n2 text { animation-delay: 4s; }
+.n3 circle, .n3 text { animation-delay: 6s; }
+.n4 circle, .n4 text { animation-delay: 8s; }</style>
+<rect width="960" height="500" rx="18" fill="#f7f5f0"/>
+
+<text x="32" y="48" font-size="22" font-weight="800">Lifelog: a day you can ask back — with evidence</text>
+<text x="32" y="74" font-size="15" class="muted">The same honesty rule as the glasses, applied to memory. Demo runs on a sample day; real capture is not wired in yet.</text>
+<circle cx="480" cy="300" r="150" fill="none" stroke="#d8dce4" stroke-width="2" stroke-dasharray="6 6"/>
+<g class="orbit"><circle cx="480" cy="150" r="7" fill="#1D4E46"/></g>
+
+<g class="node n0"><circle cx="480" cy="150" r="32" fill="#ffffff" stroke="#1D4E46" stroke-width="2.5"/>
+<text x="480" y="156" font-size="18" font-weight="800" text-anchor="middle" style="fill:#1D4E46">1</text></g>
+<text x="524" y="144" font-size="17" font-weight="800" text-anchor="start">Capture</text>
+<text x="524" y="164" font-size="13" class="muted" text-anchor="start">a frame every 5 min</text>
+<text x="524" y="182" font-size="13" class="muted" text-anchor="start">audio only after consent</text>
+<g class="node n1"><circle cx="623" cy="254" r="32" fill="#ffffff" stroke="#1D4E46" stroke-width="2.5"/>
+<text x="623" y="260" font-size="18" font-weight="800" text-anchor="middle" style="fill:#1D4E46">2</text></g>
+<text x="667" y="248" font-size="17" font-weight="800" text-anchor="start">Keep</text>
+<text x="667" y="268" font-size="13" class="muted" text-anchor="start">on the owner's hardware</text>
+<text x="667" y="286" font-size="13" class="muted" text-anchor="start">local-first is on</text>
+<g class="node n2"><circle cx="568" cy="421" r="32" fill="#ffffff" stroke="#1D4E46" stroke-width="2.5"/>
+<text x="568" y="427" font-size="18" font-weight="800" text-anchor="middle" style="fill:#1D4E46">3</text></g>
+<text x="612" y="415" font-size="17" font-weight="800" text-anchor="start">Understand</text>
+<text x="612" y="435" font-size="13" class="muted" text-anchor="start">a four-part day summary</text>
+<text x="612" y="453" font-size="13" class="muted" text-anchor="start">weak evidence → uncertain</text>
+<g class="node n3"><circle cx="392" cy="421" r="32" fill="#ffffff" stroke="#1D4E46" stroke-width="2.5"/>
+<text x="392" y="427" font-size="18" font-weight="800" text-anchor="middle" style="fill:#1D4E46">4</text></g>
+<text x="348" y="415" font-size="17" font-weight="800" text-anchor="end">Ask</text>
+<text x="348" y="435" font-size="13" class="muted" text-anchor="end">answers cite E1 · E2</text>
+<text x="348" y="453" font-size="13" class="muted" text-anchor="end">or say “not in records”</text>
+<g class="node n4"><circle cx="337" cy="254" r="32" fill="#ffffff" stroke="#1D4E46" stroke-width="2.5"/>
+<text x="337" y="260" font-size="18" font-weight="800" text-anchor="middle" style="fill:#1D4E46">5</text></g>
+<text x="293" y="248" font-size="17" font-weight="800" text-anchor="end">Forget</text>
+<text x="293" y="268" font-size="13" class="muted" text-anchor="end">auto-delete after 14 days</text>
+<text x="293" y="286" font-size="13" class="muted" text-anchor="end">one-tap pause any time</text>
+<text x="480" y="296" font-size="15" font-weight="800" text-anchor="middle">evidence</text>
+<text x="480" y="316" font-size="15" font-weight="800" text-anchor="middle">or “uncertain”</text>
+
+</svg>

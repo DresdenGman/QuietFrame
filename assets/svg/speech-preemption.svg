@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="348" viewBox="0 0 960 348" role="img" aria-labelledby="t d">
+<title id="t">Urgent prompts interrupt older speech</title>
+<desc id="d">Animated timeline: the glasses are saying 前方有障碍 (obstacle ahead) with 人行横道 (crosswalk) waiting. An urgent 红灯 (red light) prompt arrives, interrupts the current sentence, drops the waiting one, and is spoken at once.</desc>
+<style>
+  text { font-family: -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #14213d; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .muted { fill: #5b6475; }
+  .card { fill: #ffffff; stroke: #d8dce4; stroke-width: 1.5; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  .play1 { transform-box: fill-box; transform-origin: left center; animation: p1 9s linear infinite; }
+  @keyframes p1 { 0% { transform: scaleX(0) } 33% { transform: scaleX(0.55) } 100% { transform: scaleX(0.55) } }
+  .cut { animation: cut 9s linear infinite; }
+  @keyframes cut { 0%,33% { opacity:0 } 36%,95% { opacity:1 } 100% { opacity:0 } }
+  .queued { animation: q 9s linear infinite; }
+  @keyframes q { 0%,8% { opacity:0 } 12%,33% { opacity:1 } 36%,100% { opacity:0.25 } }
+  .strike { transform-box: fill-box; transform-origin: left center; animation: st 9s linear infinite; }
+  @keyframes st { 0%,33% { transform: scaleX(0) } 37%,100% { transform: scaleX(1) } }
+  .urgent { animation: u 9s linear infinite; }
+  @keyframes u { 0%,30% { opacity:0; transform: translateY(-14px) } 34%,95% { opacity:1; transform: translateY(0) } 100% { opacity:0 } }
+  .play2 { transform-box: fill-box; transform-origin: left center; animation: p2 9s linear infinite; }
+  @keyframes p2 { 0%,34% { transform: scaleX(0) } 60%,100% { transform: scaleX(1) } }
+  .wave rect { transform-box: fill-box; transform-origin: center; animation: w 0.6s ease-in-out infinite alternate; }
+  @keyframes w { from { transform: scaleY(0.3) } to { transform: scaleY(1) } }
+  .wave rect:nth-child(2) { animation-delay: .15s } .wave rect:nth-child(3) { animation-delay: .3s } .wave rect:nth-child(4) { animation-delay: .45s }
+</style>
+<rect width="960" height="348" rx="18" fill="#f7f5f0"/>
+
+<text x="32" y="48" font-size="22" font-weight="800">Urgent prompts cut in — stale ones are dropped</text>
+<text x="32" y="74" font-size="15" class="muted">SpeechSink.interrupt() + PriorityAnnouncer: one speaker, one voice, and the newest urgent thing always wins.</text>
+<text x="40" y="132" font-size="14" font-weight="700" class="muted">SPEAKING</text>
+<rect x="160" y="112" width="560" height="32" rx="8" fill="#e4e7ec"/>
+<rect class="play1" x="160" y="112" width="560" height="32" rx="8" fill="#1d4ed8" opacity="0.85"/>
+<text x="172" y="134" font-size="16" font-weight="700" fill="#ffffff" style="fill:#ffffff">前方有障碍。 Obstacle ahead.</text>
+<g class="cut"><text x="476" y="134" font-size="14" font-weight="700" style="fill:#b42318">✂ interrupted</text></g>
+<text x="40" y="192" font-size="14" font-weight="700" class="muted">WAITING</text>
+<g class="queued">
+  <rect x="160" y="172" width="220" height="32" rx="8" class="card"/>
+  <text x="174" y="194" font-size="16" font-weight="600">人行横道。 Crosswalk.</text>
+  <rect class="strike" x="166" y="187" width="208" height="3" fill="#b42318"/>
+</g>
+<g class="cut"><text x="392" y="194" font-size="14" class="muted">dropped — the queue is cleared</text></g>
+<text x="40" y="252" font-size="14" font-weight="700" class="muted">URGENT</text>
+<g class="urgent">
+  <rect x="160" y="232" width="560" height="32" rx="8" fill="#fde8e6" stroke="#b42318" stroke-width="1.5"/>
+  <rect class="play2" x="160" y="232" width="560" height="32" rx="8" fill="#b42318" opacity="0.9"/>
+  <text x="174" y="254" font-size="17" font-weight="800" fill="#ffffff" style="fill:#ffffff">红灯。 Red light. — urgent prompt, never a command</text>
+</g>
+<g class="wave" transform="translate(760 104)">
+  <rect x="0" y="10" width="10" height="40" rx="4" fill="#1D4E46"/>
+  <rect x="18" y="0" width="10" height="60" rx="4" fill="#1D4E46"/>
+  <rect x="36" y="14" width="10" height="34" rx="4" fill="#1D4E46"/>
+  <rect x="54" y="6" width="10" height="50" rx="4" fill="#1D4E46"/>
+</g>
+<text x="760" y="196" font-size="14" class="muted">one earpiece,</text>
+<text x="760" y="216" font-size="14" class="muted">no talking over itself</text>
+<text x="32" y="306" font-size="14" class="muted">Rules: an urgent prompt clears the queue and stops the current sentence.</text>
+<text x="32" y="326" font-size="14" class="muted">An ordinary prompt keeps only the newest one waiting, so the user never hears old news.</text>
+
+</svg>

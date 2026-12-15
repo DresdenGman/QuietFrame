@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="t d">
+<title id="t">The 0.70 confidence gate</title>
+<desc id="d">Animated bar chart of five observations. Red light 0.96, crosswalk 0.85 and a pole at 1.1 metres 0.78 clear the 0.70 gate and become short Chinese prompts. A green light at 0.66 and an unknown object at 0.40 do not, and the only output is 不确定 (uncertain).</desc>
+<style>
+  text { font-family: -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #14213d; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .muted { fill: #5b6475; }
+  .card { fill: #ffffff; stroke: #d8dce4; stroke-width: 1.5; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+.bar { transform-box: fill-box; transform-origin: left center; animation: grow 8s ease-out infinite; }
+.out { animation: appear 8s ease-out infinite; }
+@keyframes grow { 0% { transform: scaleX(0); opacity:1 } 25%,92% { transform: scaleX(1); opacity:1 } 100% { transform: scaleX(1); opacity:0 } }
+@keyframes appear { 0%,28% { opacity:0 } 34%,92% { opacity:1 } 100% { opacity:0 } }
+.b0 { animation-delay: 0.00s; } .o0 { animation-delay: 0.00s; }
+.b1 { animation-delay: 0.25s; } .o1 { animation-delay: 0.25s; }
+.b2 { animation-delay: 0.50s; } .o2 { animation-delay: 0.50s; }
+.b3 { animation-delay: 0.75s; } .o3 { animation-delay: 0.75s; }
+.b4 { animation-delay: 1.00s; } .o4 { animation-delay: 1.00s; }</style>
+<rect width="960" height="420" rx="18" fill="#f7f5f0"/>
+
+<text x="32" y="48" font-size="22" font-weight="800">The 0.70 gate decides what may be said</text>
+<text x="32" y="74" font-size="15" class="muted">Green bars clear the gate and become a short prompt. Amber bars do not: the only thing said is “不确定。” (uncertain).</text>
+
+<text x="40" y="135" font-size="16" font-weight="600">Red light</text>
+<rect x="220" y="120" width="420" height="20" rx="10" fill="#e4e7ec"/>
+<rect class="bar b0" x="220" y="120" width="403" height="20" rx="10" fill="#0f7b55"/>
+<text x="654" y="135" font-size="14" class="mono muted">0.96</text>
+<g class="out o0"><text x="716" y="136" font-size="20" font-weight="800" style="fill:#b42318">红灯。</text></g>
+<text x="40" y="185" font-size="16" font-weight="600">Crosswalk</text>
+<rect x="220" y="170" width="420" height="20" rx="10" fill="#e4e7ec"/>
+<rect class="bar b1" x="220" y="170" width="357" height="20" rx="10" fill="#0f7b55"/>
+<text x="654" y="185" font-size="14" class="mono muted">0.85</text>
+<g class="out o1"><text x="716" y="186" font-size="20" font-weight="800" style="fill:#1d4ed8">人行横道。</text></g>
+<text x="40" y="235" font-size="16" font-weight="600">Pole, 1.1 m</text>
+<rect x="220" y="220" width="420" height="20" rx="10" fill="#e4e7ec"/>
+<rect class="bar b2" x="220" y="220" width="328" height="20" rx="10" fill="#0f7b55"/>
+<text x="654" y="235" font-size="14" class="mono muted">0.78</text>
+<g class="out o2"><text x="716" y="236" font-size="20" font-weight="800" style="fill:#b42318">柱子，很近。</text></g>
+<text x="40" y="285" font-size="16" font-weight="600">Green light</text>
+<rect x="220" y="270" width="420" height="20" rx="10" fill="#e4e7ec"/>
+<rect class="bar b3" x="220" y="270" width="277" height="20" rx="10" fill="#9a6700"/>
+<text x="654" y="285" font-size="14" class="mono muted">0.66</text>
+<g class="out o3"><text x="716" y="286" font-size="20" font-weight="800" style="fill:#9a6700">不确定。</text></g>
+<text x="40" y="335" font-size="16" font-weight="600">Unknown object</text>
+<rect x="220" y="320" width="420" height="20" rx="10" fill="#e4e7ec"/>
+<rect class="bar b4" x="220" y="320" width="168" height="20" rx="10" fill="#9a6700"/>
+<text x="654" y="335" font-size="14" class="mono muted">0.40</text>
+<g class="out o4"><text x="716" y="336" font-size="20" font-weight="800" style="fill:#9a6700">不确定。</text></g>
+<line x1="514" y1="104" x2="514" y2="364" stroke="#14213d" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="514" y="98" font-size="13" font-weight="700" text-anchor="middle" class="mono">0.70</text>
+<text x="32" y="400" font-size="13" class="muted">A green light above the gate is still only reported, never permitted: “绿灯，未确认。” (green, unconfirmed).</text>
+
+</svg>

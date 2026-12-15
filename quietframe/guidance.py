@@ -120,6 +120,25 @@ LABELS_BY_LOCALE: dict[str, dict[str, str]] = {
         "stop sign": "停车标志",
         "roadblock": "路障",
         "unknown object": "不明物体",
+        "person": "行人",
+        "pole": "柱子",
+        "pillar": "柱子",
+        "post": "柱子",
+        "bollard": "路桩",
+        "cone": "锥桶",
+        "traffic cone": "锥桶",
+        "bench": "长椅",
+        "chair": "椅子",
+        "table": "桌子",
+        "door": "门",
+        "stairs": "台阶",
+        "step": "台阶",
+        "curb": "路沿",
+        "wall": "墙",
+        "tree": "树",
+        "trash can": "垃圾桶",
+        "fire hydrant": "消防栓",
+        "scooter": "滑板车",
     },
     "en": {},
 }
@@ -158,6 +177,10 @@ def spoken_label(label: str | None, locale: str | None = None) -> str:
     name = LABELS_BY_LOCALE[loc].get(name.lower(), name)
     if loc == "en":
         return name[:1].upper() + name[1:]
+    # A label with no Chinese name is spoken as the generic word, so a
+    # Chinese prompt never switches language mid-sentence.
+    if not any("\u4e00" <= ch <= "\u9fff" for ch in name):
+        return LABELS_BY_LOCALE[loc][DEFAULT_OBSTACLE_NAME]
     return name
 
 

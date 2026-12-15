@@ -10,7 +10,13 @@ from itertools import product
 
 import pytest
 
-from quietframe.guidance import MESSAGES, SUPPRESSED_MESSAGE, GuidanceEngine, Observation
+from quietframe.guidance import (
+    MESSAGES,
+    SUPPRESSED_MESSAGE,
+    GuidanceEngine,
+    Observation,
+    spoken_label,
+)
 from quietframe.pipeline import run_frames, select_guidance
 
 CONFIDENCES = [0.0, 0.3, 0.65, 0.6999, 0.70, 0.85, 1.0]
@@ -117,7 +123,7 @@ def test_regression_unspoken_obstacle_is_not_suppressed_in_the_next_frame():
     assert chosen is pole
     assert not second.suppressed
     assert second.actionable
-    assert second.message == MESSAGES["near_obstacle"].format(name="pole")
+    assert second.message == MESSAGES["near_obstacle"].format(name=spoken_label("pole"))
 
 
 def test_regression_unspoken_obstacle_through_run_frames():
@@ -133,7 +139,7 @@ def test_regression_unspoken_obstacle_through_run_frames():
     rows = run_frames(Adapter(), frames=[0, 1], clock=[0, 1])
     assert [row["message"] for row in rows] == [
         MESSAGES["traffic_red"],
-        MESSAGES["near_obstacle"].format(name="pole"),
+        MESSAGES["near_obstacle"].format(name=spoken_label("pole")),
     ]
     assert [row["suppressed"] for row in rows] == [False, False]
 
