@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/api/schemas";
 const copy = {
   en: {
     skip: "Skip to content",
-    synthetic: "Synthetic sample day · research prototype",
+    synthetic: "Sample data",
     taglineA: "A memory of a day",
     taglineB: "from AI glasses",
     dayCover: "Day cover",

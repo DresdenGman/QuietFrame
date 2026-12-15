@@ -12,7 +12,7 @@ export default async function VoicesPage() {
   const voices = showcase.testimonials(locale);
   return (
     <article className="mx-auto max-w-page px-4 py-12 md:px-8">
-      <p className="eyebrow">{copy.voicesTitle}</p>
+      <p className="eyebrow">{copy.voicesTitle} · {copy.synthetic}</p>
       <h1 className="enter serif mt-4 text-display">{copy.readAllVoices}</h1>
       <p className="mt-6">
         <Link href="/" className="editorial-link">{copy.year}</Link>

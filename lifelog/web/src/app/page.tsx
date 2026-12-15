@@ -169,7 +169,7 @@ export default async function YearPage() {
 
       <section className="mx-auto mt-24 max-w-page px-4 pb-8 md:px-8" aria-labelledby="voices-title">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <h2 id="voices-title" className="eyebrow">{copy.voicesTitle}</h2>
+          <h2 id="voices-title" className="eyebrow">{copy.voicesTitle} · {copy.synthetic}</h2>
           <Link href="/voices" className="editorial-link inline-flex min-h-11 items-center">{copy.readAllVoices}</Link>
         </div>
         <ul className="mt-12 grid grid-cols-1 gap-x-12 gap-y-14 lg:grid-cols-2">
