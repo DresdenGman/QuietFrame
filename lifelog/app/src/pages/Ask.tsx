@@ -4,18 +4,7 @@ import { data } from "../data";
 import type { Answer } from "../data";
 import { useApp } from "../components/store";
 import { SectionTitle, UncertainBadge, NotFoundBadge } from "../components/shared";
-
-function matchScore(q: string, a: Answer): number {
-  const query = q.toLowerCase().trim();
-  if (!query) return 0;
-  const target = (a.q + " " + a.a).toLowerCase();
-  if (a.q.toLowerCase() === query) return 100;
-  let score = 0;
-  for (const w of query.split(/[\s,?.!]+/).filter((w) => w.length > 1)) {
-    if (target.includes(w)) score += w.length;
-  }
-  return score;
-}
+import { matchQuestion } from "../lib/askMatch";
 
 export default function Ask() {
   const { openSegment } = useApp();
@@ -23,17 +12,19 @@ export default function Ask() {
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState<Answer | null>(null);
   const [notFound, setNotFound] = useState(false);
+  const [closest, setClosest] = useState<Answer | null>(null);
 
   const presets = useMemo(() => answers.slice(0, 10), [answers]);
 
   const submit = (q: string) => {
-    const scored = answers.map((a) => ({ a, s: matchScore(q, a) })).sort((x, y) => y.s - x.s);
-    if (scored.length && scored[0].s >= 4) { setPicked(scored[0].a); setNotFound(false); }
-    else { setPicked(null); setNotFound(true); }
+    const match = matchQuestion(q, answers);
+    setPicked(match.kind === "exact" ? match.answer : null);
+    setClosest(match.kind === "closest" ? match.answer : null);
+    setNotFound(match.kind !== "exact");
   };
 
   const showAnswer = (a: Answer) => {
-    setPicked(a); setNotFound(false);
+    setPicked(a); setNotFound(false); setClosest(null);
     document.getElementById("ask-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -43,7 +34,7 @@ export default function Ask() {
         sub="Answers carry evidence timestamps — tap to jump to the segment. No match means it says so." />
       <form className="ask-input" onSubmit={(e) => { e.preventDefault(); submit(query); }}>
         <input value={query} onChange={(e) => setQuery(e.target.value)}
-          placeholder="e.g. Where did I put the screwdriver?"
+          placeholder={answers[0] ? `e.g. ${answers[0].q}` : "Ask a question"}
           aria-label="Ask a question" />
         <button type="submit"><Search size={17} style={{ verticalAlign: -3 }} /> Ask</button>
       </form>
@@ -58,8 +49,16 @@ export default function Ask() {
           <div className="answer-card">
             <NotFoundBadge />
             <p style={{ marginTop: 10 }}>
-              There is no evidence in the records that answers this. Recording may have been paused, or it was never captured. I won't invent an answer.
+              {closest
+                ? "This question has no answer in the sample day. I won't answer a different question in its place."
+                : "There is no evidence in the records that answers this. Recording may have been paused, or it was never captured. I won't invent an answer."}
             </p>
+            {closest && (
+              <p style={{ marginTop: 10 }}>
+                Closest prepared question:{" "}
+                <button type="button" className="q-chip" onClick={() => { setQuery(closest.q); showAnswer(closest); }}>{closest.q}</button>
+              </p>
+            )}
           </div>
         )}
         {picked && (
@@ -82,7 +81,7 @@ export default function Ask() {
               })}
             </div>
             <p className="mono dim" style={{ marginTop: 10 }}>
-              Demo mode: keyword match over the preset answer set (46 questions)
+              Demo mode: answers only the {answers.length} prepared questions; anything else names the closest one or says not found
             </p>
           </article>
         )}
