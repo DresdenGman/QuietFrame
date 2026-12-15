@@ -707,7 +707,7 @@ Lifelog is an opt-in companion in the fenced subproject [`lifelog/`](lifelog/). 
 
 <table>
 <tr>
-<td width="25%"><img src="lifelog/web/public/showcase/photos/hero/hero-01-home-desk-packing-720.jpg" alt="Sample-day photograph: packing a bag at a home desk in the morning" width="100%" /></td>
+<td width="25%"><img src="lifelog/web/public/showcase/photos/hero/hero-01-home-desk-packing-720.jpg" alt="Sample-day photograph: wrapping an old desk lamp in a cloth at a home desk to take it out" width="100%" /></td>
 <td width="25%"><img src="lifelog/web/public/showcase/photos/hero/hero-03-street-walk-to-tram-720.jpg" alt="Sample-day photograph: walking along a street towards the tram" width="100%" /></td>
 <td width="25%"><img src="lifelog/web/public/showcase/photos/hero/hero-05-cafe-lamp-diagnosis-720.jpg" alt="Sample-day photograph: at a repair café, a hand points into the opened base of an old desk lamp beside a multimeter" width="100%" /></td>
 <td width="25%"><img src="lifelog/web/public/showcase/photos/hero/hero-08-cafe-parts-bin-720.jpg" alt="Sample-day photograph: a parts bin at the repair café" width="100%" /></td>
