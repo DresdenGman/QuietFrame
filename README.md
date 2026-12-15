@@ -1,9 +1,8 @@
 <div align="center">
 
-# QuietFrame
-### Open-source, sub-$35 AI glasses and an all-day memory app built on one rule: stay silent or admit uncertainty rather than guess.
+<img src="assets/svg/cover.svg" alt="QuietFrame. Stay silent, or say you're unsure. Glasses for blind and low-vision people that speak only when they are sure enough, and say so when they are not, plus a memory app with the same rule. Under US$35 to build (US$32.29 itemised); a 0.70 confidence gate; 9 of 64 users still wearing it. Beside the headline, a render of the v0.4 enclosure." width="100%" />
 
-*A research prototype for low-vision navigation and daily recall — not a medical device.*
+*Open-source, sub-$35 AI glasses and an all-day memory app built on one rule: stay silent or admit uncertainty rather than guess. A research prototype for low-vision navigation and daily recall — not a medical device.*
 
 [![Test prototype](https://img.shields.io/github/actions/workflow/status/DresdenGman/QuietFrame/test.yml?branch=main&label=Test%20prototype&style=flat-square)](https://github.com/DresdenGman/QuietFrame/actions/workflows/test.yml)
 [![Stars](https://img.shields.io/github/stars/DresdenGman/QuietFrame?style=flat-square)](https://github.com/DresdenGman/QuietFrame/stargazers)
@@ -17,30 +16,7 @@
 <a href="https://dresdengman.github.io/QuietFrame/"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Lifelog-demo%20site-1D4E46?style=for-the-badge" alt="🌐 Lifelog demo site" /></a>
 <a href="https://github.com/DresdenGman/QuietFrame/releases/tag/lifelog-v0.1.1"><img src="https://img.shields.io/badge/%E2%AC%87%20App-v0.1.1-1D4E46?style=for-the-badge" alt="⬇ App v0.1.1" /></a>
 <a href="#65-build-one-yourself"><img src="https://img.shields.io/badge/%F0%9F%94%A7%20Build%20one-under%20%2435-1D4E46?style=for-the-badge" alt="🔧 Build one" /></a>
-<a href="docs/README.zh-CN.md"><img src="https://img.shields.io/badge/Chinese%20guide-%E4%B8%AD%E6%96%87-555555?style=for-the-badge" alt="Chinese guide" /></a>
 </p>
-
-<table>
-<tr>
-<td align="center" width="16%"><h2>700+</h2><sub>GitHub stars</sub></td>
-<td align="center" width="16%"><h2>&lt; $35</h2><sub>to build<br />(US$32.29 itemised)</sub></td>
-<td align="center" width="16%"><h2>20</h2><sub>units donated</sub></td>
-<td align="center" width="16%"><h2>64</h2><sub>people have used them</sub></td>
-<td align="center" width="16%"><h2>85</h2><sub>feedback responses</sub></td>
-<td align="center" width="16%"><h2>3</h2><sub>communities taught<br />to build them</sub></td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td width="56%"><img src="assets/renders/01_hero.jpg" alt="Continuous Facets v0.4 rendered as a matte black PLA FDM print, three-quarter view" width="100%" /></td>
-<td width="44%"><img src="assets/hardware-five-panel.png" alt="Five photographs of the physical earlier-prototype glasses: the grey 3D-printed frame on a wooden desk in three-quarter view, front view showing the camera, side view, top-down on a cutting mat with a ruler, and the frame seen from inside" width="100%" /></td>
-</tr>
-<tr>
-<td align="center"><sub><b>Left:</b> Continuous Facets v0.4, the current enclosure study, rendered as it would look printed in matte black PLA (0.20 mm layers). Blender render — not a photograph; v0.4 has not been fabricated, and the black filament is a visualisation.</sub></td>
-<td align="center"><sub><b>Right:</b> the earlier hardware prototype — the glasses people actually used — in five views. Photographs of the physical unit (details in <a href="#63-the-hardware">§6.3</a>).</sub></td>
-</tr>
-</table>
 
 </div>
 
@@ -91,26 +67,26 @@ Under US$35 in parts with a full build guide; outreach in four communities and m
 
 ## See it work
 
-**One frame, one decision, one short word.** The glasses turn what the camera sees into an observation with a confidence value. At or above the **0.70** gate they say a 1–3 word prompt — in Mandarin Chinese by default. Below it, the only thing they say is "不确定。" (uncertain). A red light is an urgent prompt, never a command; the system makes no crossing decision.
+**One frame, one decision, one short word.** The glasses turn what the camera sees into an observation with a confidence value. At or above the **0.70** gate they say a prompt of one to three words, spoken in Mandarin by default and in English with `QUIETFRAME_LOCALE=en`. Below it, the only thing they say is "Uncertain." A red light is an urgent prompt, never a command; the system makes no crossing decision.
 
-<img src="assets/svg/pipeline.svg" alt="Animated diagram: a camera frame becomes an observation with a confidence value; at or above 0.70 the glasses speak a 1 to 3 word prompt such as 人行横道 (crosswalk) or 红灯 (red light, an urgent prompt that is never a command); below 0.70 they say 不确定 (uncertain)." width="100%" />
+<img src="assets/svg/pipeline.svg" alt="Animated diagram in four boxes: camera, observation, the 0.70 gate, spoken. A crosswalk at 0.85 is spoken as Crosswalk; an unknown object at 0.40 is spoken only as Uncertain; a red light at 0.96 is spoken as Red light, an urgent prompt that is never a command." width="100%" />
 
 <table>
 <tr>
-<td width="50%"><img src="assets/screens/dashboard.jpg" alt="Screenshot of the demo dashboard after the red-light scene: the result card reads 红灯。 with a confidence bar at 0.96 above the 0.70 gate, labelled needs attention now, and the note says it is spoken as a prompt only and the system does not make crossing decisions" width="100%" /></td>
-<td width="50%"><img src="assets/screens/dashboard-uncertain.jpg" alt="Screenshot of the demo dashboard after the low-confidence scene: the result card reads 不确定。 with a confidence bar at 0.40 below the 0.70 gate, and the note says the system did not turn this result into an instruction" width="100%" /></td>
+<td width="50%"><img src="assets/screens/dashboard.jpg" alt="Screenshot of the demo dashboard after the red-light scene: the result card reads Red light. with a confidence bar at 0.96 above the 0.70 gate, labelled needs attention now, and the note says it is spoken as a prompt only and the system does not make crossing decisions" width="100%" /></td>
+<td width="50%"><img src="assets/screens/dashboard-uncertain.jpg" alt="Screenshot of the demo dashboard after the low-confidence scene: the result card reads Uncertain. with a confidence bar at 0.40 below the 0.70 gate, and the note says the system did not turn this result into an instruction" width="100%" /></td>
 </tr>
 <tr>
-<td align="center"><sub><b>Red light, 0.96</b> → "红灯。" — urgent, but a prompt, not a command</sub></td>
-<td align="center"><sub><b>Unknown object, 0.40</b> → "不确定。" — below the gate, never an instruction</sub></td>
+<td align="center"><sub><b>Red light, 0.96</b> → "Red light." — urgent, but a prompt, not a command</sub></td>
+<td align="center"><sub><b>Unknown object, 0.40</b> → "Uncertain." — below the gate, never an instruction</sub></td>
 </tr>
 </table>
 
-*Screenshots of the included dashboard (`python main.py`), taken in December 2026 from this repository's code. The big line is what is spoken; the smaller line is the longer explanation shown on screen.*
+*Screenshots of the included dashboard (`QUIETFRAME_LOCALE=en python main.py`), taken in December 2026 from this repository's code. The big line is what is spoken; the smaller line is the longer explanation shown on screen.*
 
 **And the measure that matters most:** whether people keep wearing it.
 
-<img src="assets/svg/north-star.svg" alt="64 circles, one per survey respondent who used the glasses; 9 are filled because those people still use them, 14 percent. Retention is the project's north star; the figure is self-reported in the 2026 survey." width="100%" />
+<img src="assets/svg/north-star.svg" alt="64 squares, one per survey respondent who used the glasses; 9 are filled because those people still use them, 14 percent. Retention is the project's north star; the figure is self-reported in the 2026 survey." width="100%" />
 
 <a name="showcase"></a>
 
@@ -479,14 +455,14 @@ Observations carry a category and a confidence value, plus fields such as traffi
 
 | Input | Guidance |
 |---|---|
-| **Traffic light** | Prompt only, **never actionable** (since December 2026). Red → an **urgent prompt** ("红灯。" / "Red light.") that interrupts other speech but is not a command. Green → informational, non-actionable — the engine cannot decide whether crossing is possible. An unknown state → an uncertainty message |
+| **Traffic light** | Prompt only, **never actionable** (since December 2026). Red → an **urgent prompt** ("Red light.") that interrupts other speech but is not a command. Green → informational, non-actionable — the engine cannot decide whether crossing is possible. An unknown state → an uncertainty message |
 | **Obstacle** | At 1.5 metres or less, a nearby-obstacle warning; otherwise a general caution. The laptop camera adapter attaches no distance, so a bounding box can never become the nearby-obstacle warning |
 | **Crosswalk** | A message about orientation and checking the signal |
 | **Low confidence** | Anything below the **0.70** threshold produces an uncertainty message marked non-actionable |
 | **Repetition** | The same guidance category is suppressed within a three-second cooldown, tracked separately for each device; informational green-light messages are suppressed the same way |
 | **Invalid values** | Negative, non-finite or non-numeric distances and confidences produce a non-actionable status message, including from replay files |
 
-These rules respond to supplied observations; they do not prove a camera read the scene correctly. **Spoken guidance defaults to Mandarin Chinese** (`zh-CN`) and is kept to 1–3 words ("人行横道。", "柱子，很近。"); set `QUIETFRAME_LOCALE=en` for English. Each guidance event also carries a longer `detail` sentence for the dashboard. The demo interface and the documentation are in English (a [one-page Chinese guide](docs/README.zh-CN.md) is the exception). **Data handling:** the demo keeps the latest 100 guidance events in process memory (timestamp, category, confidence, severity, actionability, message text) and clears them on restart; it retains no raw frames, audio, location or device IDs. [Architecture](docs/ARCHITECTURE.md) · [Device gateway](docs/HARDWARE_GATEWAY.md) · [Data boundaries](docs/DATA_BOUNDARIES.md)
+These rules respond to supplied observations; they do not prove a camera read the scene correctly. **Spoken guidance defaults to Mandarin Chinese** (`zh-CN`) and is kept to one to three words ("Crosswalk.", "Pole close." in English); set `QUIETFRAME_LOCALE=en` for English. Each guidance event also carries a longer `detail` sentence for the dashboard. The demo interface and the documentation are in English (a [one-page Chinese guide](docs/README.zh-CN.md) is the exception). **Data handling:** the demo keeps the latest 100 guidance events in process memory (timestamp, category, confidence, severity, actionability, message text) and clears them on restart; it retains no raw frames, audio, location or device IDs. [Architecture](docs/ARCHITECTURE.md) · [Device gateway](docs/HARDWARE_GATEWAY.md) · [Data boundaries](docs/DATA_BOUNDARIES.md)
 
 <details>
 <summary><b>🧩 Components</b> — what each part of the software does today</summary>
@@ -515,8 +491,8 @@ Setting hardware mode enables the observation endpoint; it does not automaticall
 | Rule | In practice |
 |---|---|
 | **1. Low confidence = report uncertainty only** | Below 0.70, only an uncertainty notice, marked non-actionable; no "turn left / turn right / go forward" |
-| **2. Unknown light = no hint that it is OK to go** | Traffic lights are prompts, never commands. Red → "红灯。" ("Red light."), an urgent but non-actionable prompt; green → "绿灯，未确认。" ("Green, unconfirmed."), reported only, with no crossing permission; unknown → "灯色不明。" ("Light unclear."), non-actionable. The eval gate requires **zero dangerous-direction errors** (a confident green on a frame that is not green) |
-| **3. Uncertain distance = caution only** | Sufficient confidence and ≤ 1.5 m → a near-obstacle warning; sufficient confidence with distance > 1.5 m or unknown → "前方有障碍。" ("Obstacle ahead.") with no avoidance manoeuvre; confidence below 0.70 → only the Rule 1 uncertainty notice; invalid distances → a non-actionable notice |
+| **2. Unknown light = no hint that it is OK to go** | Traffic lights are prompts, never commands. Red → "Red light.", an urgent but non-actionable prompt; green → "Green, unconfirmed.", reported only, with no crossing permission; unknown → "Light unclear.", non-actionable. The eval gate requires **zero dangerous-direction errors** (a confident green on a frame that is not green) |
+| **3. Uncertain distance = caution only** | Sufficient confidence and ≤ 1.5 m → a near-obstacle warning; sufficient confidence with distance > 1.5 m or unknown → "Obstacle ahead." with no avoidance manoeuvre; confidence below 0.70 → only the Rule 1 uncertainty notice; invalid distances → a non-actionable notice |
 | **4. Do not bombard the user** | The same message category is not repeated within 3 seconds (after PR #39, only guidance actually output starts the cooldown) |
 | **5. Always an aid, never the decision-maker** | No crossing decisions; traffic rules always take priority over device prompts |
 
@@ -526,11 +502,11 @@ The navigation guidance never promises safety or independent travel, and the nav
 
 **The gate in motion.** Five observations against the 0.70 line — what clears it becomes a short prompt, what does not becomes "uncertain":
 
-<img src="assets/svg/confidence-gate.svg" alt="Animated bar chart of five observations. Red light 0.96, crosswalk 0.85 and a pole at 1.1 metres 0.78 clear the 0.70 gate and become short Chinese prompts. A green light at 0.66 and an unknown object at 0.40 do not, and the only output is 不确定 (uncertain)." width="100%" />
+<img src="assets/svg/confidence-gate.svg" alt="Animated bar chart of five observations against an orange line at 0.70. Red light 0.96, crosswalk 0.85 and a pole at 1.1 metres 0.78 clear the 0.70 gate and become short prompts. A green light at 0.66 and an unknown object at 0.40 do not, and the only output is Uncertain." width="100%" />
 
 **One voice, newest urgent thing first.** With one earpiece, a late warning is worse than none. An urgent prompt clears the queue and cuts off the sentence being spoken; ordinary prompts keep only the newest one waiting ([`quietframe/speech.py`](quietframe/speech.py)):
 
-<img src="assets/svg/speech-preemption.svg" alt="Animated timeline: the glasses are saying 前方有障碍 (obstacle ahead) with 人行横道 (crosswalk) waiting. An urgent 红灯 (red light) prompt arrives, interrupts the current sentence, drops the waiting one, and is spoken at once." width="100%" />
+<img src="assets/svg/speech-preemption.svg" alt="Animated timeline with three lanes. The glasses are saying Obstacle ahead, with Crosswalk waiting. An urgent Red light prompt arrives, interrupts the sentence being spoken, drops the waiting prompt, and plays at once." width="100%" />
 
 ### 6.2 What the glasses are for — and what is implemented
 
@@ -546,7 +522,9 @@ The navigation guidance never promises safety or independent travel, and the nav
 
 ### 6.3 The hardware
 
-*The earlier hardware prototype — the one that was donated and used — photographed in five views, shown at the [top of this page](#quietframe). These are photographs of the physical unit. A six-view version, which adds the frame beside a laptop, calipers and a spool of cable, is kept at [assets/hardware-six-panel.png](assets/hardware-six-panel.png).*
+<img src="assets/hardware-five-panel.png" alt="Five photographs of the physical earlier-prototype glasses: the grey 3D-printed frame on a wooden desk in three-quarter view, front view showing the camera, side view, top-down on a cutting mat with a ruler, and the frame seen from inside" width="100%" />
+
+*The earlier hardware prototype — the one that was donated and used — photographed in five views. These are photographs of the physical unit. A six-view version, which adds the frame beside a laptop, calipers and a spool of cable, is kept at [assets/hardware-six-panel.png](assets/hardware-six-panel.png).*
 
 The current enclosure direction, **Continuous Facets v0.4**, is a lensless wraparound design study: a straighter brow, clipped corners and integrated temple surfaces, published as editable Blender geometry with GLB/STL exports and geometry checks. It has **not** been fabricated or deployed; the checks cover topology, intersections and containment, not calibrated units, component fit, thermal behaviour or assembly tolerances.
 
@@ -672,7 +650,7 @@ Lifelog is an opt-in companion in the fenced subproject [`lifelog/`](lifelog/). 
 
 **[▶ Open the Lifelog demo site](https://dresdengman.github.io/QuietFrame/)**
 
-<img src="assets/svg/lifelog-loop.svg" alt="Animated loop of five steps: capture a frame every five minutes with audio only after consent; keep it on the owner's hardware with local-first on; understand it as a day summary; ask questions answered with cited evidence or not in records; forget with automatic deletion after 14 days." width="100%" />
+<img src="assets/svg/lifelog-loop.svg" alt="Five steps in a row, highlighted in turn: capture a frame every five minutes with audio only after consent; keep it on the owner's hardware with local-first on; understand it as a day summary; ask questions answered with cited evidence or not in records; forget with automatic deletion after 14 days." width="100%" />
 
 <table>
 <tr>

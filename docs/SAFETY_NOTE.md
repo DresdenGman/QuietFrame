@@ -1,13 +1,15 @@
 # Low-Confidence Behavior Code
 
 **QuietFrame — Safety Note v0.1**
-Date: 2026-09-25, revised 2026-12 (traffic lights prompt-only; short Chinese prompts) | Status: Draft — revisions welcome after community feedback
+Date: 2026-09-25, revised 2026-12 (traffic lights prompt-only; prompts of one to three words, spoken in Mandarin by default) | Status: Draft — revisions welcome after community feedback
 
 ## The one-line principle
 
 **When the glasses are unsure, they must admit "I don't know" — never invent instructions.**
 
 ## The five rules
+
+Prompts are quoted in English. By default the glasses speak the Mandarin equivalents; `QUIETFRAME_LOCALE=en` makes them speak English.
 
 ### Rule 1: Low confidence = report uncertainty only, no action instructions
 
@@ -17,15 +19,15 @@ Date: 2026-09-25, revised 2026-12 (traffic lights prompt-only; short Chinese pro
 ### Rule 2: Traffic-light state unknown = no hint that it is OK to go
 
 - Traffic lights are **prompts, never commands** (December 2026). No traffic-light message is ever marked actionable.
-- Red light → "红灯。" ("Red light.") — an **urgent** prompt that interrupts other speech, marked non-actionable.
-- Green light → "绿灯，未确认。" ("Green, unconfirmed.") — report the observation only, marked non-actionable; state clearly that the device cannot judge whether it is safe to cross, and give no crossing permission. Repeated information is likewise suppressed.
-- Unknown → say only "灯色不明。" ("Light unclear."), non-actionable; never hint that crossing is possible.
+- Red light → "Red light." — an **urgent** prompt that interrupts other speech, marked non-actionable.
+- Green light → "Green, unconfirmed." — report the observation only, marked non-actionable; state clearly that the device cannot judge whether it is safe to cross, and give no crossing permission. Repeated information is likewise suppressed.
+- Unknown → say only "Light unclear.", non-actionable; never hint that crossing is possible.
 - Release gate: the regression fixture and the recorded eval must report **zero dangerous-direction errors** (a confident green read on a frame that is not green). One such error fails the run, even with `--no-strict`.
 
 ### Rule 3: Distance / obstacle uncertain = caution only, no avoidance commands
 
 - Distance ≤ **1.5 metres** (default threshold) with sufficient confidence → a near-obstacle warning.
-- Distance over 1.5 metres or unknown, with sufficient confidence → say only "前方有障碍。" ("Obstacle ahead."), with no specific avoidance maneuver.
+- Distance over 1.5 metres or unknown, with sufficient confidence → say only "Obstacle ahead.", with no specific avoidance maneuver.
 - Confidence below 0.70 → only the Rule 1 uncertainty notice.
 - Negative or non-finite distance → a non-actionable invalid-distance notice; replay inputs observe the same boundary.
 

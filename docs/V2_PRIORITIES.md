@@ -97,7 +97,7 @@ respondents), 31 named finding objects or people indoors and 23 reading signs
 or text, against 11 for a short trial outdoors
 ([summary.json](../data/feedback/summary.json)). From
 this change on, the engine treats every traffic light as a **prompt, never a
-command**: a red light is spoken with urgent priority ("Red light." / "红灯。")
+command**: a red light is spoken with urgent priority ("Red light.")
 but is never actionable, green is never actionable, and every evaluation run
 must report **zero dangerous-direction errors** (a non-green frame read as a
 confident green) or it fails, whatever its other numbers.
