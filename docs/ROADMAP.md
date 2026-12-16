@@ -10,7 +10,7 @@ The one number this project steers by is **retention: how many people who receiv
 
 ## Paused and frozen (December 2026)
 
-- **Renders and marketing assets are paused.** No new Blender renders, demo GIFs, videos or submission packages until retention moves. Existing assets stay as they are, even where they show older guidance wording (for example `assets/demo.gif` still shows the pre-December English sentences).
+- **Renders and marketing assets are paused.** No new Blender renders, demo GIFs, videos or submission packages until retention moves. The two demo GIFs were re-recorded once in December 2026 so that they match the current short prompts.
 - **Specification freeze.** The Lifelog contracts ([CONTRACTS.md](../lifelog/docs/CONTRACTS.md)) and the carrier-board design ([DESIGN.md](../hardware/carrier-board/DESIGN.md)) do not expand until the implementation catches up with what they already describe. Corrections are fine; new endpoints, tables or board features are not.
 
 ## Available

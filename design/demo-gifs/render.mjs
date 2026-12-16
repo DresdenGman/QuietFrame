@@ -63,10 +63,10 @@ if (mode === 'scenes') {
   await page.evaluate(() => {
     const c = document.createElement('div');
     c.id = 'qf-cursor';
-    c.innerHTML = '<svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 2 L3 21 L8.5 16 L12.5 24.5 L16 23 L12 14.8 L19.5 14.8 Z" fill="#0d1b2e" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span></span>';
+    c.innerHTML = '<svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 2 L3 21 L8.5 16 L12.5 24.5 L16 23 L12 14.8 L19.5 14.8 Z" fill="#0e0e0e" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/></svg><span></span>';
     Object.assign(c.style, { position: 'fixed', left: '0', top: '0', zIndex: 99, pointerEvents: 'none' });
     const st = document.createElement('style');
-    st.textContent = '#qf-cursor span{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:3px solid #1d5fb8;opacity:0}';
+    st.textContent = '#qf-cursor span{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:3px solid #ff4f00;opacity:0}';
     document.body.append(c, st);
     window.qfMove = (x, y) => { c.style.transform = `translate(${x}px, ${y}px)`; };
     window.qfRing = (k) => { const s = c.querySelector('span'); s.style.opacity = 1 - k; s.style.transform = `scale(${0.5 + k})`; };

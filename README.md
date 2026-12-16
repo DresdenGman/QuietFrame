@@ -184,7 +184,7 @@ The runnable core is the **observation-to-guidance** step. Demo mode needs no ca
 
 <table>
 <tr>
-<td width="50%"><img src="assets/demo.gif" alt="Animation of the demo's four sample observations, each shown with its confidence against the 0.70 gate and the guidance engine's output: a red light at 0.96 — 'Red light. Please stop and wait.', urgent and actionable; a roadblock 1.1 m ahead at 0.89 — 'Roadblock close ahead. Slow down and steer around it.', urgent and actionable; a crosswalk at 0.85 — 'Crosswalk detected. Keep your heading and confirm the signal.', navigation; an unknown object at 0.40 — 'The situation ahead is uncertain. Please check carefully.', marked not a command" width="100%" /></td>
+<td width="50%"><img src="assets/demo.gif" alt="Animation of the demo's four sample observations, each shown with its confidence against the 0.70 gate and the guidance engine's spoken output: a red light at 0.96 — 'Red light.', urgent but a prompt, not a command; a roadblock 1.1 m ahead at 0.89 — 'Roadblock close.', urgent and actionable; a crosswalk at 0.85 — 'Crosswalk.', navigation; an unknown object at 0.40, below the gate — 'Uncertain.', not a command" width="100%" /></td>
 <td width="50%"><img src="assets/demo-recording.gif" alt="Screen recording of the demo dashboard: the four scene buttons are clicked in turn and the guidance engine's answer appears below each with its confidence bar; a second red-light click inside the 3-second cooldown shows 'Repeated message suppressed'" width="100%" /></td>
 </tr>
 <tr>
@@ -193,7 +193,7 @@ The runnable core is the **observation-to-guidance** step. Demo mode needs no ca
 </tr>
 </table>
 
-*These two recordings were made **before December 2026** and show the earlier, longer English sentences; today the same scenes speak short Chinese prompts by default (see the [screenshots above](#see-it-work); set `QUIETFRAME_LOCALE=en` for English). Renders and recordings are paused, so they have not been re-recorded. Left: the included demo in four scenes — sample observations and the guidance engine's actual answers at the time. The last scene is the point of the project — a low-confidence detection is surfaced as uncertainty, never as a command. Right: a scripted run of the dashboard recorded in a headless browser, with the pointer drawn in; the frames are not edited afterwards. Both are rebuilt by [design/demo-gifs](design/demo-gifs/render.mjs).*
+*Recorded in December 2026 from this repository's code with `QUIETFRAME_LOCALE=en`; by default the same scenes are spoken as short Mandarin prompts. Left: the included demo in four scenes — sample observations and the guidance engine's actual answers; the renderer checks every line against the running engine before drawing it. The last scene is the point of the project — a low-confidence detection is surfaced as uncertainty, never as a command. Right: a scripted run of the dashboard recorded in a headless browser, with the pointer drawn in; the frames are not edited afterwards. Both are rebuilt by [design/demo-gifs](design/demo-gifs/render.mjs).*
 
 ```bash
 git clone https://github.com/DresdenGman/QuietFrame.git

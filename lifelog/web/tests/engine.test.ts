@@ -1,6 +1,5 @@
 /**
- * Engine and data guards, modelled on the test list the AI Studio
- * build shipped with: citations must resolve, quotes must be verbatim,
+ * Engine and data guards: citations must resolve, quotes must be verbatim,
  * the three answer states must keep their published distribution, the
  * privacy baseline must stay local-first, and the free-question search
  * must answer / abstain / refuse-for-pause correctly. Run with
