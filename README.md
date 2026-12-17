@@ -354,6 +354,8 @@ The emphasis is on **affordable hardware and knowledge that communities can reta
 
 Separately, the creator reports a deployment step in the same three communities: **20 assembled units of the earlier prototype, plus additional parts kits**, handed over to participants. That is a count of devices built and shared, not of devices in current use — the survey below asked about continued use separately (9 of 64 users still using). The 64 users and 85 responses come from the participant survey analysed below, whose respondents include people from community sessions, presentations and the online guide, so they are not limited to the three communities that received making instruction.
 
+One hardware change came from a participant who stopped wearing the earlier prototype. On a walk he had made for decades, it kept announcing curbs he already knew, passers-by turned to look, and the only way to quiet it was to take the glasses off. The creator reports adding a **physical mute switch on the temple** in a later build and giving that participant a pair with the switch. The switch is not yet in the published BOM or the v0.4 enclosure files.
+
 These figures are creator-reported project history, not an independently audited deployment study; neither set counts daily active users, and independent production volume, long-term use and improvements in mobility have not been quantified. Participant names and health records are not included. [Community and cost details →](docs/COMMUNITY_AND_COST.md)
 
 </td>
