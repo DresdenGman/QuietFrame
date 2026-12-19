@@ -13,6 +13,7 @@ from quietframe.speech import (
     Pyttsx3Speech,
     SilentSpeech,
     SpeechDependencyError,
+    _player_command,
     resolve_speech,
 )
 
@@ -263,3 +264,33 @@ def test_pipeline_marks_urgent_guidance_when_announcing():
     speech = Recorder()
     run_frames(Adapter(), frames=[0, 1], speech=speech, clock=[0, 1], engine=GuidanceEngine())
     assert speech.calls == [("人行横道。", False), ("红灯。", True)]
+
+
+def test_player_command_falls_back_to_afplay_on_a_stock_mac(monkeypatch):
+    monkeypatch.setattr(
+        "quietframe.speech.shutil.which",
+        lambda program: "/usr/bin/afplay" if program == "afplay" else None,
+    )
+    assert _player_command("clip.mp3") == ["afplay", "clip.mp3"]
+
+
+def test_player_command_still_prefers_ffplay_over_afplay(monkeypatch):
+    monkeypatch.setattr("quietframe.speech.shutil.which", lambda program: f"/usr/bin/{program}")
+    assert _player_command("clip.mp3")[0] == "ffplay"
+
+
+def test_edge_speech_warns_once_at_startup_when_no_player_exists(monkeypatch, capsys):
+    monkeypatch.setattr("quietframe.speech.shutil.which", lambda program: None)
+    EdgeSpeech()
+    err = capsys.readouterr().err
+    assert "no audio player found" in err
+    assert "Install ffmpeg" in err
+
+
+def test_edge_speech_with_a_player_does_not_warn_at_startup(monkeypatch, capsys):
+    monkeypatch.setattr(
+        "quietframe.speech.shutil.which",
+        lambda program: "/usr/bin/afplay" if program == "afplay" else None,
+    )
+    EdgeSpeech()
+    assert capsys.readouterr().err == ""

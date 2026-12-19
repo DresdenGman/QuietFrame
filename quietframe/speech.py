@@ -74,6 +74,17 @@ class EdgeSpeech:
         self._lock = threading.Lock()
         self._process: subprocess.Popen | None = None
         self._interrupted = False
+        if player is None and _find_player() is None:
+            # Warn once at start-up, before any prompt is due: without a
+            # player the user would otherwise hear nothing and believe
+            # speech is on. Clips are still saved by _save_clip.
+            print(
+                "Warning: no audio player found (tried ffplay, mpv, mpg123, afplay), "
+                "so edge speech will not be heard. Install ffmpeg (provides ffplay) "
+                "or mpv; afplay is built into macOS. Spoken clips will be saved to "
+                "demo_output/last-guidance.mp3 instead.",
+                file=sys.stderr,
+            )
 
     def speak(self, text: str) -> None:
         import tempfile
@@ -283,18 +294,29 @@ def _edge_synthesize(text: str, voice: str, path: str) -> None:
     asyncio.run(_save())
 
 
+# In preference order. afplay ships with macOS, so a stock Mac can play
+# clips without Homebrew; an installed ffplay/mpv is still preferred.
 _PLAYERS = (
     ("ffplay", ["-nodisp", "-autoexit", "-loglevel", "quiet"]),
     ("mpv", ["--no-video", "--really-quiet"]),
     ("mpg123", ["-q"]),
+    ("afplay", []),
 )
 
 
-def _player_command(path: str) -> list[str] | None:
+def _find_player() -> tuple[str, list[str]] | None:
     for program, args in _PLAYERS:
         if shutil.which(program):
-            return [program, *args, path]
+            return program, args
     return None
+
+
+def _player_command(path: str) -> list[str] | None:
+    found = _find_player()
+    if found is None:
+        return None
+    program, args = found
+    return [program, *args, path]
 
 
 def _save_clip(path: str) -> None:
@@ -303,7 +325,7 @@ def _save_clip(path: str) -> None:
     target = destination / "last-guidance.mp3"
     shutil.copyfile(path, target)
     print(
-        f"No audio player found (tried ffplay, mpv, mpg123). Saved the spoken clip to {target}",
+        f"No audio player found (tried ffplay, mpv, mpg123, afplay). Saved the spoken clip to {target}",
         file=sys.stderr,
     )
 
