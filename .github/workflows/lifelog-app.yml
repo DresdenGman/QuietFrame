@@ -32,6 +32,7 @@ jobs:
       - working-directory: lifelog/app
         run: |
           npm ci
+          npm test
           npm run build
 
   desktop:
