@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import type { AuditEntry } from "@/lib/privacy-defaults";
 import type { Locale } from "@/lib/api/schemas";
 import { BASE_PATH } from "@/lib/base-path";
 
@@ -25,6 +26,7 @@ export type ShowcaseOverrides = {
 type DialogName = "resume" | "cloud" | "audio" | null;
 
 type PrefsValue = {
+  privacyAudit: AuditEntry[];
   locale: Locale;
   theme: "light" | "dark";
   large: boolean;
@@ -57,12 +59,14 @@ export function PrefsProvider({
   initialTheme,
   initialLarge,
   initialOverrides,
+  privacyAudit,
   children,
 }: {
   initialLocale: Locale;
   initialTheme: "light" | "dark";
   initialLarge: boolean;
   initialOverrides: ShowcaseOverrides;
+  privacyAudit: AuditEntry[];
   children: React.ReactNode;
 }) {
   const locale = initialLocale;
@@ -142,6 +146,7 @@ export function PrefsProvider({
       theme,
       large,
       overrides,
+      privacyAudit,
       dialog,
       setTheme: (next) => {
         writeCookie("ll_theme", next);
@@ -185,7 +190,7 @@ export function PrefsProvider({
         }));
       },
     };
-  }, [dialog, large, locale, overrides, theme]);
+  }, [dialog, large, locale, overrides, privacyAudit, theme]);
 
   return <PrefsContext.Provider value={value}>{children}</PrefsContext.Provider>;
 }

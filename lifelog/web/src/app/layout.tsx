@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import tokens from "../../design-tokens.json";
 import { SiteChrome } from "@/components/site-chrome";
+import { showcase } from "@/lib/api/showcase";
 import { getClient } from "@/lib/api/client";
 import { fontClassName } from "@/lib/fonts";
 import { PrefsProvider, type ShowcaseOverrides } from "@/lib/prefs";
@@ -66,7 +67,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script dangerouslySetInnerHTML={{ __html: RESTORE_PREFS }} />
       </head>
       <body className={fontClassName}>
-        <PrefsProvider initialLocale={ui.locale} initialTheme={ui.theme} initialLarge={ui.large} initialOverrides={initialOverrides}>
+        <PrefsProvider privacyAudit={process.env.LIFELOG_MODE === "live" ? [] : showcase.privacyAudit()} initialLocale={ui.locale} initialTheme={ui.theme} initialLarge={ui.large} initialOverrides={initialOverrides}>
           <SiteChrome
             consentMs={privacy.audio_consent_ack_ms}
             lastSyncMs={lastSync}

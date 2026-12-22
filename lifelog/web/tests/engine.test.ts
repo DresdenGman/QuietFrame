@@ -10,9 +10,21 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { privacyChange } from "../src/lib/privacy-defaults";
 import { showcase } from "../src/lib/api/showcase";
 import { parseQuestionTime } from "../src/lib/search";
 import { FEATURED_DAY, midnightMs } from "../src/lib/time";
+
+test("privacy marks follow current values and only cite matching owner changes", () => {
+  const audit = showcase.privacyAudit();
+  assert.equal(privacyChange("retention_days", 365, audit)?.entry?.ts_ms, 1763788440000);
+  assert.equal(privacyChange("location_enabled", true, audit)?.entry?.ts_ms, 1763922600000);
+  assert.equal(privacyChange("location_enabled", false, audit), null);
+  assert.equal(privacyChange("retention_days", 14, audit), null);
+  assert.deepEqual(privacyChange("retention_days", 30, audit), { defaultValue: "14", entry: null });
+  assert.equal(privacyChange("local_first", false, audit)?.entry, null);
+  assert.equal(privacyChange("audio_enabled", true, [])?.entry, null);
+});
 
 const DATA_DIR = join(process.cwd(), "showcase-data");
 

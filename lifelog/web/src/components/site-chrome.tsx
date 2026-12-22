@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Pause } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
+import { PrivacyChange } from "@/components/privacy-change";
 import { EvidenceProvider } from "@/components/evidence";
 import { usePrefs } from "@/lib/prefs";
 import { t } from "@/lib/i18n";
@@ -80,10 +81,11 @@ export function SiteChrome({
           <Link href="/privacy">
             <span className={`status-dot ${prefs.overrides.paused ? "is-paused" : ""}`} aria-hidden="true" />
             {prefs.overrides.paused ? `${copy.paused} · ${formatClock(prefs.overrides.pausedAt ?? now, prefs.locale)}` : prefs.overrides.localFirst ? "LOCAL-FIRST ON" : "LOCAL-FIRST OFF"}
+            {!prefs.overrides.paused && <PrivacyChange compact field="local_first" value={prefs.overrides.localFirst} />}
           </Link>
-          <Link href="/privacy">{prefs.overrides.audioEnabled ? `AUDIO ON` : "AUDIO OFF"} {consent}</Link>
-          <Link href="/privacy" className="status-optional">{prefs.overrides.locationEnabled ? "LOCATION ON" : "LOCATION OFF"}</Link>
-          <Link href="/privacy" className="status-optional">{copy.keepDays} {prefs.overrides.retentionDays}</Link>
+          <Link href="/privacy">{prefs.overrides.audioEnabled ? `AUDIO ON` : "AUDIO OFF"}<PrivacyChange compact field="audio_enabled" value={prefs.overrides.audioEnabled} /> {consent}</Link>
+          <Link href="/privacy" className="status-optional">{prefs.overrides.locationEnabled ? "LOCATION ON" : "LOCATION OFF"}<PrivacyChange compact field="location_enabled" value={prefs.overrides.locationEnabled} /></Link>
+          <Link href="/privacy" className="status-optional">{copy.keepDays} {prefs.overrides.retentionDays}<PrivacyChange compact field="retention_days" value={prefs.overrides.retentionDays} /></Link>
           <Link href="/settings" className="status-optional">{copy.lastSync} {sync}</Link>
           <span className="ml-auto flex flex-wrap gap-2">
             <button type="button" className="min-h-11 px-2" onClick={() => prefs.setTheme(prefs.theme === "dark" ? "light" : "dark")}>{prefs.theme === "dark" ? copy.themeToLight : copy.themeToDark}</button>
