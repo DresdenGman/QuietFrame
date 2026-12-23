@@ -4,6 +4,8 @@ import * as Slider from "@radix-ui/react-slider";
 import * as Switch from "@radix-ui/react-switch";
 import type { Locale, PrivacySettings } from "@/lib/api/schemas";
 import { t } from "@/lib/i18n";
+import { PrivacyChange, PrivacyHistory } from "@/components/privacy-change";
+import { defaults } from "@/lib/privacy-defaults";
 import { usePrefs } from "@/lib/prefs";
 import { formatDateTime, formatNumber } from "@/lib/time";
 
@@ -84,6 +86,7 @@ export function PrivacyPanel({
           </Slider.Track>
           <Slider.Thumb className="slider-thumb" aria-label={copy.retention} />
         </Slider.Root>
+        <PrivacyChange field="retention_days" value={state.retentionDays} />
         <p className="mt-3 max-w-measure text-sm">{copy.retentionHelp}</p>
         <p className="mt-2 max-w-measure text-sm">{retentionLine}</p>
         <p className="mono mt-2 text-sm">
@@ -103,6 +106,7 @@ export function PrivacyPanel({
             else prefs.requestCloudOff();
           }}
         />
+        <PrivacyChange field="local_first" value={state.localFirst} />
         <p className="max-w-measure text-sm">{state.localFirst ? copy.localFirstOn : copy.localFirstOff}</p>
         <Toggle
           id="audio"
@@ -113,11 +117,16 @@ export function PrivacyPanel({
             else prefs.requestAudio();
           }}
         />
+        <PrivacyChange field="audio_enabled" value={state.audioEnabled} />
         <p className="max-w-measure text-sm">{copy.audioHelp}</p>
         <Toggle id="faces" label={copy.faceBlur} checked={state.faceBlur} onChange={(on) => prefs.update({ faceBlur: on })} />
+        <PrivacyChange field="face_blur" value={state.faceBlur} />
         <Toggle id="location" label={copy.location} checked={state.locationEnabled} onChange={(on) => prefs.update({ locationEnabled: on })} />
+        <PrivacyChange field="location_enabled" value={state.locationEnabled} />
         <Toggle id="raw" label={copy.keepRaw} checked={state.keepRawAudio} onChange={(on) => prefs.update({ keepRawAudio: on })} />
+        <PrivacyChange field="keep_raw_audio" value={state.keepRawAudio} />
         <Toggle id="vision" label={copy.cloudVision} checked={state.cloudVision && !state.localFirst} onChange={(on) => prefs.update({ cloudVision: on })} />
+        <PrivacyChange field="cloud_vision_enabled" value={state.cloudVision && !state.localFirst} />
         <p className="max-w-measure text-sm">{copy.cloudVisionHelp}</p>
       </section>
       <section className="mt-10">
@@ -133,10 +142,11 @@ export function PrivacyPanel({
           </thead>
           <tbody>
             <tr className="border-b border-rule"><th className="py-3 pr-4 text-left font-normal" scope="row">{copy.localFirst}</th><td className="pr-4">{state.localFirst ? "on" : "off"}</td><td className="pr-4">on</td><td>{copy.localFirstOn}</td></tr>
-            <tr className="border-b border-rule"><th className="py-3 pr-4 text-left font-normal" scope="row">{copy.retention}</th><td className="pr-4">{state.retentionDays}</td><td className="pr-4">14</td><td>{retentionLine}</td></tr>
+            <tr className="border-b border-rule"><th className="py-3 pr-4 text-left font-normal" scope="row">{copy.retention}</th><td className="pr-4">{state.retentionDays}</td><td className="pr-4">{defaults.retention_days}</td><td>{retentionLine}</td></tr>
             <tr className="border-b border-rule"><th className="py-3 pr-4 text-left font-normal" scope="row">{copy.audio}</th><td className="pr-4">{state.audioEnabled ? "on" : "off"}</td><td className="pr-4">off</td><td>{copy.audioHelp}</td></tr>
           </tbody>
         </table>
+        <PrivacyHistory />
         <h2 className="serif mt-10 text-2xl">{egressNote}</h2>
         <div className="mt-3 max-h-64 overflow-auto" tabIndex={0} role="region" aria-label={egressNote}>
           <table className="w-full text-sm">

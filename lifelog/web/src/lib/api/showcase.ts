@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import type { AuditEntry } from "@/lib/privacy-defaults";
 import type {
   ArchiveDay,
   AskRequest,
@@ -423,6 +424,11 @@ const settings = () => cached("settings", () => readJson<{
 }>("settings.json"));
 
 export const showcase = {
+  privacyAudit() {
+    return readJson<AuditEntry[]>("settings_audit.json").filter((entry) =>
+      entry.from !== null && entry.from !== entry.to && typeof entry.to !== "string"
+    );
+  },
   ui(locale: Locale) {
     return readJson<{ year_line: string; retention_line: string; egress_empty: string; uncertain_reasons: Record<string, string> }>(`locales/${locale}/ui.json`);
   },
