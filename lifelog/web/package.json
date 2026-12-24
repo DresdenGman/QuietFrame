@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate-showcase.ts",
-    "test:unit": "tsx --test tests/engine.test.ts",
+    "test:unit": "tsx --test tests/engine.test.ts tests/time.test.ts",
     "test:e2e": "playwright test",
     "screenshots": "SCREENSHOTS=1 playwright test"
   },
