@@ -9,6 +9,9 @@ const pages = [
   { path: "/objects", name: /Last seen/ },
   { path: "/privacy", name: /Privacy/ },
   { path: "/settings", name: /Settings/ },
+  { path: "/about", name: /About this prototype/ },
+  { path: "/voices", name: /Read all 30/ },
+  { path: "/day/2026-04-18/people", name: /People on this day/ },
 ];
 
 async function expectClean(page: import("@playwright/test").Page) {
