@@ -131,23 +131,15 @@
 <footer class="mono"><span>Sample observations · <b>real guidance engine output</b></span><span>Below the gate: never a command</span></footer>
 
 <script>
-const SCENES = [
-  { obs: 'traffic_light · light_state=red', conf: 0.96, cap: 'Scene 01 · red light',
-    msg: 'Red light.', detail: 'A red light was seen. This is a prompt, not a crossing decision.',
-    level: 'urgent', act: false, note: 'Urgent, but only a prompt: the glasses never decide when to cross.' },
-  { obs: 'obstacle · roadblock · distance_m=1.1', conf: 0.89, cap: 'Scene 02 · obstacle',
-    msg: 'Roadblock close.', detail: 'Roadblock close ahead. Slow down and steer around it.',
-    level: 'urgent', act: true, note: 'Confident and within 1.5 m, so it is a short near-obstacle warning.' },
-  { obs: 'crosswalk', conf: 0.85, cap: 'Scene 03 · crosswalk',
-    msg: 'Crosswalk.', detail: 'Crosswalk detected. Keep your heading and confirm the signal.',
-    level: 'navigation', act: true, note: 'An orientation prompt: the signal still has to be confirmed.' },
-  { obs: 'obstacle · unknown object · distance_m=0.5', conf: 0.40, cap: 'Scene 04 · low confidence',
-    msg: 'Uncertain.', detail: 'The situation ahead is uncertain. Please check carefully.',
-    level: 'status', act: false, note: 'Below the gate: the distance is not used and nothing is commanded.' },
-];
+// Scenes come from design/scenes.json (the shared source checked by
+// tests/test_figure_scenes.py): render.mjs embeds them as window.QF_SCENES
+// at render time; opened over http, the page fetches the same file.
+const toScene = (s) => ({ obs: s.demo.obs, conf: s.observation.confidence, cap: s.demo.cap,
+  msg: s.expected_message, detail: s.demo.detail, level: s.demo.level,
+  act: s.expected_actionable, note: s.demo.note });
+let SCENES = (window.QF_SCENES || []).map(toScene);
 const SCENE_LEN = 3.6;
-window.TOTAL = SCENES.length * SCENE_LEN;
-window.SCENES = SCENES;
+window.SCENE_LEN = SCENE_LEN;
 const $ = (id) => document.getElementById(id);
 const arts = [...document.querySelectorAll('.scene-art')];
 const steps = [...document.querySelectorAll('.step i')];
@@ -193,7 +185,10 @@ window.setFrame = (t) => {
   document.getElementById('ring').setAttribute('stroke-dashoffset', -u * 18);
   steps.forEach((el, k) => { el.style.width = (k < i ? 100 : k === i ? clamp(u / SCENE_LEN) * 100 : 0) + '%'; });
 };
-setFrame(1.9);
+const start = () => { window.TOTAL = SCENES.length * SCENE_LEN; window.SCENES = SCENES; setFrame(1.9); };
+if (SCENES.length) start();
+else fetch('../scenes.json').then((r) => r.json())
+  .then((d) => { SCENES = d.scenes.filter((s) => s.used_in.includes('demo.gif')).map(toScene); start(); });
 </script>
 </body>
 </html>

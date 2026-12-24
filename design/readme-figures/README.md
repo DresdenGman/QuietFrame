@@ -21,3 +21,13 @@ QF_FONTS=fonts python design/readme-figures/build.py
 
 Figures quote the guidance engine's English prompts. The glasses speak
 Mandarin by default; `QUIETFRAME_LOCALE=en` switches to English.
+
+Those quotes live in one shared file, [`design/scenes.json`](../scenes.json):
+`build.py` and the demo animation (`design/demo-gifs/scenes.html`, embedded
+by `render.mjs`) read it, and `tests/test_figure_scenes.py` runs every entry
+through `GuidanceEngine` in CI. After a wording change the test fails and
+names the figure files to regenerate; update `expected_message` in
+`design/scenes.json`, rebuild the figures with the commands above, and
+re-render `assets/demo.gif` with the commands at the top of
+`design/demo-gifs/render.mjs`. Regenerating with no wording change produces
+byte-identical SVGs.

@@ -5,13 +5,22 @@ paper / ink / signal orange. Fonts are subset per file and embedded, so the
 figures look the same on every machine. Motion stops under
 prefers-reduced-motion and every file has a meaningful still frame.
 """
-import base64, io, math, pathlib, re
+import base64, io, json, math, pathlib, re
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/svg"
+# Quoted prompts come from the shared scene file, never from literals here:
+# tests/test_figure_scenes.py checks them against the guidance engine.
+SCENES = {s["id"]: s for s in json.loads((ROOT / "design/scenes.json").read_text())["scenes"]}
+
+
+def quoted(scene_id):
+    """(confidence, spoken message) for a scene in design/scenes.json."""
+    scene = SCENES[scene_id]
+    return scene["observation"]["confidence"], scene["expected_message"]
 import os
 FONTS = pathlib.Path(os.environ.get("QF_FONTS", "fonts"))
 FACES = {
@@ -130,9 +139,9 @@ def cover():
 # ------------------------------------------------------------------ fig 1 pipeline
 def pipeline():
     W, H = 1200, 560
-    scenes = [("Crosswalk", 0.85, "Crosswalk.", "orientation prompt", INK),
-              ("Unknown object", 0.40, "Uncertain.", "never a direction", GREY),
-              ("Red light", 0.96, "Red light.", "urgent · never a command", ORANGE)]
+    scenes = [("Crosswalk", *quoted("crosswalk"), "orientation prompt", INK),
+              ("Unknown object", *quoted("low-confidence"), "never a direction", GREY),
+              ("Red light", *quoted("red-light"), "urgent · never a command", ORANGE)]
     y0 = 236
     frame = (f'<rect x="56" y="{y0}" width="220" height="200" fill="none" stroke="{INK}" stroke-width="1.5"/>' +
              T(76, y0 + 34, "01  Camera", 15, "M", GREY) +
@@ -187,9 +196,9 @@ def pipeline():
 # ------------------------------------------------------------------ fig 2 gate
 def gate():
     W, H = 1200, 640
-    rows = [("Red light", 0.96, "Red light.", ORANGE), ("Crosswalk", 0.85, "Crosswalk.", INK),
-            ("Pole, 1.1 m", 0.78, "Pole close.", ORANGE), ("Green light", 0.66, "Uncertain.", GREY),
-            ("Unknown object", 0.40, "Uncertain.", GREY)]
+    rows = [("Red light", *quoted("red-light"), ORANGE), ("Crosswalk", *quoted("crosswalk"), INK),
+            ("Pole, 1.1 m", *quoted("pole-close"), ORANGE), ("Green light", *quoted("green-below-gate"), GREY),
+            ("Unknown object", *quoted("low-confidence"), GREY)]
     X0, BW, y = 300, 520, 218
     parts = []
     for i, (label, v, out, col) in enumerate(rows):
@@ -212,7 +221,7 @@ def gate():
             "".join(parts) +
             f'<line x1="{gx:.0f}" y1="196" x2="{gx:.0f}" y2="{y+4*62+44}" stroke="{ORANGE}" stroke-width="3"/>' +
             T(gx, 190, "0.70", 16, "M", ORANGE, "middle") +
-            T(56, H - 92, "A green light above the gate is still only reported (“Green, unconfirmed.”), never a permission to cross.", 17, "B", GREY) +
+            T(56, H - 92, f"A green light above the gate is still only reported (“{quoted('green-unconfirmed')[1]}”), never a permission to cross.", 17, "B", GREY) +
             footer(H - 40, "Prompts shown in English; spoken in Mandarin by default.", "quietframe/guidance.py"))
     svg("confidence-gate.svg", W, H, "The 0.70 confidence gate",
         "Animated bar chart of five observations against an orange line at 0.70. Red light 0.96, crosswalk 0.85 and a pole at 1.1 metres 0.78 clear the gate and become short prompts. A green light at 0.66 and an unknown object at 0.40 do not, and the only output is Uncertain.",
@@ -241,15 +250,15 @@ def speech():
             lane(196, "Speaking") + lane(276, "Waiting") + lane(356, "Urgent") +
             f'<rect x="{L}" y="206" width="{R-L}" height="40" fill="{SOFT}"/>'
             f'<rect class="p1" x="{L}" y="206" width="{R-L}" height="40" fill="{INK}"/>' +
-            T(L + 18, 233, "Obstacle ahead.", 20, "D", PAPER) +
+            T(L + 18, 233, quoted("obstacle-ahead")[1], 20, "D", PAPER) +
             f'<g class="cut">{T(L + (R-L)/2 + 20, 233, "— interrupted", 18, "M", ORANGE)}</g>' +
             f'<g class="q"><rect x="{L}" y="286" width="300" height="40" fill="none" stroke="{INK}" stroke-width="1.5"/>' +
-            T(L + 18, 313, "Crosswalk.", 20, "D") +
+            T(L + 18, 313, quoted("crosswalk")[1], 20, "D") +
             f'<rect class="st" x="{L+12}" y="304" width="276" height="3" fill="{ORANGE}"/></g>' +
             f'<g class="cut">{T(L + 324, 313, "dropped: stale prompts are never read out", 16, "M", GREY)}</g>' +
             f'<g class="u"><rect x="{L}" y="366" width="{R-L}" height="40" fill="none" stroke="{ORANGE}" stroke-width="2"/>'
             f'<rect class="p2" x="{L}" y="366" width="{R-L}" height="40" fill="{ORANGE}"/>' +
-            T(L + 18, 393, "Red light.", 20, "D", INK) + T(R - 18, 393, "urgent prompt · never a command", 15, "M", INK, "end") + "</g>" +
+            T(L + 18, 393, quoted("red-light")[1], 20, "D", INK) + T(R - 18, 393, "urgent prompt · never a command", 15, "M", INK, "end") + "</g>" +
             f'<g class="wave">{bars}</g>' + T(1040, 312, "speaker", 14, "M", GREY) +
             T(56, H - 92, "Ordinary prompts keep only the newest one waiting, so the user never hears old news.", 17, "B", GREY) +
             footer(H - 40, "SpeechSink.interrupt() · PriorityAnnouncer", "quietframe/speech.py"))

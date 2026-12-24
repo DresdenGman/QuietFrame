@@ -1,0 +1,156 @@
+{
+  "comment": "Single source for every guidance prompt quoted by the README figures (design/readme-figures/build.py) and the demo animation (design/demo-gifs/scenes.html, embedded by render.mjs). tests/test_figure_scenes.py runs each observation through GuidanceEngine and fails, naming the files in used_in, when the engine's wording no longer matches. After a wording change: update expected_message here, then regenerate the named figures (see design/readme-figures/README.md) and demo.gif (see design/demo-gifs/render.mjs).",
+  "scenes": [
+    {
+      "demo": {
+        "cap": "Scene 01 · red light",
+        "detail": "A red light was seen. This is a prompt, not a crossing decision.",
+        "level": "urgent",
+        "note": "Urgent, but only a prompt: the glasses never decide when to cross.",
+        "obs": "traffic_light · light_state=red"
+      },
+      "expected_actionable": false,
+      "expected_message": "Red light.",
+      "id": "red-light",
+      "locale": "en",
+      "observation": {
+        "confidence": 0.96,
+        "kind": "traffic_light",
+        "light_state": "red"
+      },
+      "used_in": [
+        "confidence-gate.svg",
+        "pipeline.svg",
+        "speech-preemption.svg",
+        "demo.gif"
+      ]
+    },
+    {
+      "demo": {
+        "cap": "Scene 02 · obstacle",
+        "detail": "Roadblock close ahead. Slow down and steer around it.",
+        "level": "urgent",
+        "note": "Confident and within 1.5 m, so it is a short near-obstacle warning.",
+        "obs": "obstacle · roadblock · distance_m=1.1"
+      },
+      "expected_actionable": true,
+      "expected_message": "Roadblock close.",
+      "id": "roadblock-close",
+      "locale": "en",
+      "observation": {
+        "confidence": 0.89,
+        "distance_m": 1.1,
+        "kind": "obstacle",
+        "label": "roadblock"
+      },
+      "used_in": [
+        "demo.gif"
+      ]
+    },
+    {
+      "demo": {
+        "cap": "Scene 03 · crosswalk",
+        "detail": "Crosswalk detected. Keep your heading and confirm the signal.",
+        "level": "navigation",
+        "note": "An orientation prompt: the signal still has to be confirmed.",
+        "obs": "crosswalk"
+      },
+      "expected_actionable": true,
+      "expected_message": "Crosswalk.",
+      "id": "crosswalk",
+      "locale": "en",
+      "observation": {
+        "confidence": 0.85,
+        "kind": "crosswalk"
+      },
+      "used_in": [
+        "confidence-gate.svg",
+        "pipeline.svg",
+        "speech-preemption.svg",
+        "demo.gif"
+      ]
+    },
+    {
+      "demo": {
+        "cap": "Scene 04 · low confidence",
+        "detail": "The situation ahead is uncertain. Please check carefully.",
+        "level": "status",
+        "note": "Below the gate: the distance is not used and nothing is commanded.",
+        "obs": "obstacle · unknown object · distance_m=0.5"
+      },
+      "expected_actionable": false,
+      "expected_message": "Uncertain.",
+      "id": "low-confidence",
+      "locale": "en",
+      "observation": {
+        "confidence": 0.4,
+        "distance_m": 0.5,
+        "kind": "obstacle",
+        "label": "unknown object"
+      },
+      "used_in": [
+        "confidence-gate.svg",
+        "pipeline.svg",
+        "demo.gif"
+      ]
+    },
+    {
+      "expected_actionable": true,
+      "expected_message": "Pole close.",
+      "id": "pole-close",
+      "locale": "en",
+      "observation": {
+        "confidence": 0.78,
+        "distance_m": 1.1,
+        "kind": "obstacle",
+        "label": "pole"
+      },
+      "used_in": [
+        "confidence-gate.svg"
+      ]
+    },
+    {
+      "expected_actionable": false,
+      "expected_message": "Uncertain.",
+      "id": "green-below-gate",
+      "locale": "en",
+      "observation": {
+        "confidence": 0.66,
+        "kind": "traffic_light",
+        "light_state": "green"
+      },
+      "used_in": [
+        "confidence-gate.svg"
+      ]
+    },
+    {
+      "expected_actionable": false,
+      "expected_message": "Green, unconfirmed.",
+      "id": "green-unconfirmed",
+      "locale": "en",
+      "observation": {
+        "confidence": 0.85,
+        "kind": "traffic_light",
+        "light_state": "green"
+      },
+      "used_in": [
+        "confidence-gate.svg"
+      ]
+    },
+    {
+      "expected_actionable": true,
+      "expected_message": "Obstacle ahead.",
+      "id": "obstacle-ahead",
+      "locale": "en",
+      "observation": {
+        "confidence": 0.85,
+        "distance_m": 3,
+        "kind": "obstacle",
+        "label": "obstacle"
+      },
+      "used_in": [
+        "speech-preemption.svg"
+      ]
+    }
+  ]
+}
