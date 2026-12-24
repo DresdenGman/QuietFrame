@@ -13,6 +13,7 @@ only the newest waiting one is kept (stale guidance is worse than none).
 
 from __future__ import annotations
 
+import base64
 import shutil
 import subprocess
 import sys
@@ -79,9 +80,10 @@ class EdgeSpeech:
             # player the user would otherwise hear nothing and believe
             # speech is on. Clips are still saved by _save_clip.
             print(
-                "Warning: no audio player found (tried ffplay, mpv, mpg123, afplay), "
-                "so edge speech will not be heard. Install ffmpeg (provides ffplay) "
-                "or mpv; afplay is built into macOS. Spoken clips will be saved to "
+                "Warning: no audio player found (tried ffplay, mpv, mpg123, afplay, "
+                "and powershell on Windows), so edge speech will not be heard. "
+                "Install ffmpeg (provides ffplay) or mpv; afplay is built into macOS "
+                "and PowerShell is built into Windows. Spoken clips will be saved to "
                 "demo_output/last-guidance.mp3 instead.",
                 file=sys.stderr,
             )
@@ -295,7 +297,8 @@ def _edge_synthesize(text: str, voice: str, path: str) -> None:
 
 
 # In preference order. afplay ships with macOS, so a stock Mac can play
-# clips without Homebrew; an installed ffplay/mpv is still preferred.
+# clips without Homebrew; on Windows, PowerShell's PresentationCore MediaPlayer
+# is used as a last resort when none of the players below are on PATH.
 _PLAYERS = (
     ("ffplay", ["-nodisp", "-autoexit", "-loglevel", "quiet"]),
     ("mpv", ["--no-video", "--really-quiet"]),
@@ -303,11 +306,40 @@ _PLAYERS = (
     ("afplay", []),
 )
 
+# Static script invoked via ``powershell -Command`` on stock Windows.
+# The clip path is passed as a separate Base64-encoded UTF-8 argument so
+# spaces, quotes, and PowerShell metacharacters are never interpolated.
+_WINDOWS_PLAY_SCRIPT = (
+    "& { param([string]$b) "
+    "$path = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b)); "
+    "if (-not (Test-Path -LiteralPath $path)) { exit 1 }; "
+    "Add-Type -AssemblyName PresentationCore; "
+    "$p = New-Object System.Windows.Media.MediaPlayer; "
+    "$p.Open([Uri]::new([IO.Path]::GetFullPath($path))); "
+    "$deadline = [DateTime]::UtcNow.AddSeconds(5); "
+    "while (-not $p.NaturalDuration.HasTimeSpan -and [DateTime]::UtcNow -lt $deadline) { "
+    "Start-Sleep -Milliseconds 25 }; "
+    "if ($p.NaturalDuration.HasTimeSpan) { "
+    "$dur = $p.NaturalDuration.TimeSpan; "
+    "$p.Play(); "
+    "$end = [DateTime]::UtcNow.Add($dur).AddSeconds(2); "
+    "while ($p.Position -lt $dur -and [DateTime]::UtcNow -lt $end) { Start-Sleep -Milliseconds 50 } }; "
+    "$p.Close() }"
+)
+
+
+def _windows_powershell() -> str | None:
+    if sys.platform != "win32":
+        return None
+    return shutil.which("powershell")
+
 
 def _find_player() -> tuple[str, list[str]] | None:
     for program, args in _PLAYERS:
         if shutil.which(program):
             return program, args
+    if _windows_powershell():
+        return "powershell", ["-NoProfile", "-NonInteractive", "-STA", "-Command", _WINDOWS_PLAY_SCRIPT]
     return None
 
 
@@ -316,6 +348,9 @@ def _player_command(path: str) -> list[str] | None:
     if found is None:
         return None
     program, args = found
+    if program == "powershell":
+        encoded = base64.b64encode(path.encode("utf-8")).decode("ascii")
+        return [program, *args, f"'{encoded}'"]
     return [program, *args, path]
 
 
@@ -325,7 +360,8 @@ def _save_clip(path: str) -> None:
     target = destination / "last-guidance.mp3"
     shutil.copyfile(path, target)
     print(
-        f"No audio player found (tried ffplay, mpv, mpg123, afplay). Saved the spoken clip to {target}",
+        f"No audio player found (tried ffplay, mpv, mpg123, afplay, and powershell on Windows). "
+        f"Saved the spoken clip to {target}",
         file=sys.stderr,
     )
 
