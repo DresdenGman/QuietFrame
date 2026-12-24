@@ -411,6 +411,21 @@ def test_cli_reader_without_nfcpy_explains_the_extra(monkeypatch):
     assert "[nfc]" in err.getvalue()
 
 
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["--reader", "usb", "--stop-after", "-5"],
+        ["--reader", "usb", "--stop-after", "nan"],
+        ["--plate", "linear", "--stop-after", "10"],
+    ],
+)
+def test_cli_rejects_a_misplaced_or_non_positive_stop_after(argv, capsys):
+    with pytest.raises(SystemExit) as excinfo:
+        cli_main(argv, out=io.StringIO(), sink=RecordingSink())
+    assert excinfo.value.code == 2
+    assert "--stop-after" in capsys.readouterr().err
+
+
 def test_cli_reader_loop_reads_ndef_and_never_the_uid():
     touched = []
 
