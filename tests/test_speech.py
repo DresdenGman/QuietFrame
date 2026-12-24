@@ -1,3 +1,8 @@
+import base64
+import re
+import shutil
+import subprocess
+import sys
 import threading
 from pathlib import Path
 
@@ -294,3 +299,81 @@ def test_edge_speech_with_a_player_does_not_warn_at_startup(monkeypatch, capsys)
     )
     EdgeSpeech()
     assert capsys.readouterr().err == ""
+
+
+def test_player_command_falls_back_to_powershell_on_stock_windows(monkeypatch, capsys):
+    monkeypatch.setattr("quietframe.speech.sys.platform", "win32")
+    monkeypatch.setattr(
+        "quietframe.speech.shutil.which",
+        lambda program: r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+        if program == "powershell"
+        else None,
+    )
+    command = _player_command("clip.mp3")
+    assert command is not None
+    assert command[0] == "powershell"
+    assert "-Command" in command
+    EdgeSpeech()
+    assert capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize("preferred", ["ffplay", "mpv", "mpg123"])
+def test_player_command_prefers_dedicated_players_over_powershell_on_windows(monkeypatch, preferred):
+    monkeypatch.setattr("quietframe.speech.sys.platform", "win32")
+    monkeypatch.setattr(
+        "quietframe.speech.shutil.which",
+        lambda program: f"C:/bin/{program}.exe" if program in {preferred, "powershell"} else None,
+    )
+    command = _player_command("clip.mp3")
+    assert command is not None
+    assert command[0] == preferred
+
+
+@pytest.mark.parametrize("platform", ["darwin", "linux"])
+def test_player_command_never_uses_powershell_on_macos_or_linux(monkeypatch, platform):
+    monkeypatch.setattr("quietframe.speech.sys.platform", platform)
+    monkeypatch.setattr(
+        "quietframe.speech.shutil.which",
+        lambda program: "/usr/bin/powershell" if program == "powershell" else None,
+    )
+    assert _player_command("clip.mp3") is None
+
+
+def test_windows_player_command_does_not_interpolate_clip_path(monkeypatch):
+    monkeypatch.setattr("quietframe.speech.sys.platform", "win32")
+    monkeypatch.setattr(
+        "quietframe.speech.shutil.which",
+        lambda program: r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+        if program == "powershell"
+        else None,
+    )
+    plain = _player_command("clip.mp3")
+    hostile = r'''C:\dir with spaces\it's "a" $(exit 99); echo PWNED `n clip.mp3'''
+    quoted = _player_command(hostile)
+    assert plain is not None and quoted is not None
+    # The script itself is static and does not vary with or contain the clip path.
+    assert quoted[:-1] == plain[:-1]
+    assert all(hostile not in part and "PWNED" not in part for part in quoted)
+    # The path argument is strictly a single-quoted Base64 payload that round-trips verbatim.
+    arg = quoted[-1]
+    assert re.fullmatch(r"'[A-Za-z0-9+/=]+'", arg)
+    assert base64.b64decode(arg.strip("'")).decode("utf-8") == hostile
+
+
+@pytest.mark.skipif(
+    sys.platform != "win32" or shutil.which("powershell") is None,
+    reason="requires Windows PowerShell",
+)
+def test_windows_player_command_rejects_injection_in_real_powershell(monkeypatch):
+    ps_path = shutil.which("powershell")
+    monkeypatch.setattr(
+        "quietframe.speech.shutil.which",
+        lambda program: ps_path if program == "powershell" else None,
+    )
+    hostile = r"""C:\nonexistent dir\it's '; Write-Output INJECTED; $(exit 42) "clip".mp3"""
+    command = _player_command(hostile)
+    assert command is not None and command[0] == "powershell"
+    result = subprocess.run(command, capture_output=True, text=True, timeout=15, check=False)
+    assert result.returncode == 1
+    assert "INJECTED" not in result.stdout
+    assert "INJECTED" not in result.stderr
