@@ -14,6 +14,7 @@ For a desk, not for walking. Not tried with a real tag, reader, or student.
 from __future__ import annotations
 
 import argparse
+import math
 import os
 import sys
 from time import monotonic
@@ -94,8 +95,14 @@ def main(argv: list[str] | None = None, out=sys.stdout, err=sys.stderr, sink=Non
     group.add_argument("--plate", help="speak one plate's tour")
     group.add_argument("--payload", help="NDEF message as hex, a tour URL, or a plate id")
     group.add_argument("--reader", help="read tags from an nfcpy device, for example 'usb'")
-    parser.add_argument("--stop-after", type=float, default=0.0, help="with --reader: stop after this many seconds")
+    parser.add_argument("--stop-after", type=float, default=None, help="with --reader: stop after this many seconds")
     args = parser.parse_args(argv)
+    if args.stop_after is not None:
+        if not args.reader:
+            parser.error("--stop-after can only be used with --reader")
+        if not math.isfinite(args.stop_after) or args.stop_after <= 0:
+            parser.error("--stop-after must be a positive number of seconds")
+    args.stop_after = args.stop_after or 0.0
 
     try:
         atlas = Atlas.load()
