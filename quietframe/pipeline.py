@@ -85,7 +85,10 @@ def _sortable_confidence(value: object) -> float:
     """
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return -1.0
-    confidence = float(value)
+    try:
+        confidence = float(value)
+    except OverflowError:  # int too large for a float, e.g. 10**400
+        return -1.0
     return confidence if isfinite(confidence) and 0 <= confidence <= 1 else -1.0
 
 

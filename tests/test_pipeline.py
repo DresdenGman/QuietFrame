@@ -191,7 +191,7 @@ def test_synthetic_cli_prints_one_red_prompt_and_no_commands(capsys):
     assert all(item["distance_m"] is None for row in rows for item in row["observations"])
 
 
-@pytest.mark.parametrize("bad_confidence", ["0.9", None, True, float("nan")])
+@pytest.mark.parametrize("bad_confidence", ["0.9", None, True, float("nan"), 10**400])
 def test_a_non_numeric_confidence_does_not_crash_the_frame(bad_confidence):
     urgent = Observation("obstacle", 0.95, distance_m=0.5, label="car")
     invalid = Observation("traffic_light", bad_confidence, light_state="red")
@@ -207,6 +207,7 @@ def test_an_all_invalid_frame_returns_the_invalid_reading_status():
         Observation("obstacle", None, distance_m=0.5),
         Observation("obstacle", True, distance_m=0.5),
         Observation("crosswalk", float("nan")),
+        Observation("obstacle", 10**400, distance_m=0.5),
     ]
     guidance, _chosen = select_guidance(GuidanceEngine(), observations, now=0)
     assert not guidance.actionable
