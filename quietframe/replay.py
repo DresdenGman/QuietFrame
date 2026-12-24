@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from dataclasses import asdict
 from pathlib import Path
 
@@ -23,12 +24,35 @@ def replay_events(path: Path, engine: GuidanceEngine | None = None) -> list[dict
     return outputs
 
 
-def main() -> None:
+def _single_line(text: str) -> str:
+    return " ".join(text.splitlines()).strip()
+
+
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Replay QuietFrame observations from JSONL.")
     parser.add_argument("events", type=Path, help="Path to a JSONL observation file")
-    args = parser.parse_args()
-    print(json.dumps(replay_events(args.events), ensure_ascii=False, indent=2))
+    args = parser.parse_args(argv)
+    try:
+        results = replay_events(args.events)
+    except FileNotFoundError:
+        print(f"Could not read {args.events}: file not found", file=sys.stderr)
+        return 1
+    except IsADirectoryError:
+        print(f"Could not read {args.events}: path is a directory", file=sys.stderr)
+        return 1
+    except OSError as error:
+        reason = _single_line(error.strerror or str(error))
+        print(f"Could not read {args.events}: {reason}", file=sys.stderr)
+        return 1
+    except UnicodeDecodeError as error:
+        print(f"Could not read {args.events}: not valid UTF-8 ({_single_line(error.reason)})", file=sys.stderr)
+        return 1
+    except ValueError as error:
+        print(f"{args.events}: {_single_line(str(error))}", file=sys.stderr)
+        return 1
+    print(json.dumps(results, ensure_ascii=False, indent=2))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
