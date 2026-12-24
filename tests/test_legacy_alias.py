@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import warnings
 
 import pytest
 
@@ -46,6 +47,35 @@ def test_new_env_prefix_wins_over_legacy(monkeypatch: pytest.MonkeyPatch) -> Non
     monkeypatch.setenv("QUIETFRAME_PORT", "8181")
 
     assert load_settings().port == 8181
+
+
+@pytest.mark.parametrize("blank", ["", "  "])
+def test_blank_new_variable_does_not_hide_the_legacy_one(monkeypatch: pytest.MonkeyPatch, blank: str) -> None:
+    from quietframe.config import load_settings
+
+    monkeypatch.setenv("QUIETFRAME_TTS", blank)
+    monkeypatch.setenv("AIGLASSES_TTS", "edge")
+
+    with pytest.warns(DeprecationWarning, match="AIGLASSES_TTS"):
+        settings = load_settings()
+
+    assert settings.tts == "edge"
+
+
+@pytest.mark.parametrize("blank", ["", "  "])
+def test_blank_under_both_prefixes_gives_the_default_without_a_warning(
+    monkeypatch: pytest.MonkeyPatch, blank: str
+) -> None:
+    from quietframe.config import load_settings
+
+    monkeypatch.setenv("QUIETFRAME_PORT", blank)
+    monkeypatch.setenv("AIGLASSES_PORT", blank)
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", DeprecationWarning)
+        settings = load_settings()
+
+    assert settings.port == 8081
 
 
 def test_legacy_hardware_mode_still_refuses_without_a_token(monkeypatch: pytest.MonkeyPatch) -> None:
