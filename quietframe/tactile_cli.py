@@ -14,6 +14,7 @@ For a desk, not for walking. Not tried with a real tag, reader, or student.
 from __future__ import annotations
 
 import argparse
+import math
 import os
 import sys
 from time import monotonic
@@ -39,6 +40,16 @@ class PrintingSink:
         interrupt = getattr(self.inner, "interrupt", None)
         if interrupt is not None:
             interrupt()
+
+
+def _positive_seconds(raw: str) -> float:
+    try:
+        value = float(raw)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(f"invalid --stop-after value: {raw!r}") from error
+    if not math.isfinite(value) or value <= 0:
+        raise argparse.ArgumentTypeError("--stop-after must be a positive finite number of seconds")
+    return value
 
 
 def _nfc_module():
@@ -94,8 +105,15 @@ def main(argv: list[str] | None = None, out=sys.stdout, err=sys.stderr, sink=Non
     group.add_argument("--plate", help="speak one plate's tour")
     group.add_argument("--payload", help="NDEF message as hex, a tour URL, or a plate id")
     group.add_argument("--reader", help="read tags from an nfcpy device, for example 'usb'")
-    parser.add_argument("--stop-after", type=float, default=0.0, help="with --reader: stop after this many seconds")
+    parser.add_argument(
+        "--stop-after",
+        type=_positive_seconds,
+        default=None,
+        help="with --reader: stop after this many seconds",
+    )
     args = parser.parse_args(argv)
+    if args.stop_after is not None and not args.reader:
+        parser.error("--stop-after is only valid with --reader")
 
     try:
         atlas = Atlas.load()
@@ -117,7 +135,7 @@ def main(argv: list[str] | None = None, out=sys.stdout, err=sys.stderr, sink=Non
     player = TourPlayer(atlas, PrintingSink(sink, out))
     try:
         if args.reader:
-            return run_reader(player, args.reader, args.stop_after, nfc_module=nfc_module, err=err)
+            return run_reader(player, args.reader, args.stop_after or 0.0, nfc_module=nfc_module, err=err)
         if args.plate:
             result = player.choose(args.plate)
             if result != "playing":
