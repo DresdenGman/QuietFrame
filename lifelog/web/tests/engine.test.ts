@@ -165,3 +165,19 @@ test("parseQuestionTime: colon and meridiem forms; none when absent", () => {
   assert.equal(parseQuestionTime("Where was I at 3:30 pm?", FEATURED_DAY), midnight + 15 * 3_600_000 + 30 * 60_000);
   assert.equal(parseQuestionTime("What did I have for breakfast?", FEATURED_DAY), null);
 });
+
+test("parseQuestionTime: am/pm inside other words does not shift the hour", () => {
+  const midnight = midnightMs(FEATURED_DAY);
+  const at = (hour: number, minute: number) => midnight + hour * 3_600_000 + minute * 60_000;
+  // "program", "camera", "example" and "sample" contain "am"; "pmi" contains "pm".
+  assert.equal(parseQuestionTime("What was on the program at 12:30?", FEATURED_DAY), at(12, 30));
+  assert.equal(parseQuestionTime("Which camera was on at 12:30?", FEATURED_DAY), at(12, 30));
+  assert.equal(parseQuestionTime("Give an example of 12:30", FEATURED_DAY), at(12, 30));
+  assert.equal(parseQuestionTime("Is this sample from 12:30", FEATURED_DAY), at(12, 30));
+  assert.equal(parseQuestionTime("What did the pmi report show at 3:15?", FEATURED_DAY), at(3, 15));
+  // A real marker next to the time still applies.
+  assert.equal(parseQuestionTime("What was on the program at 12:30 am?", FEATURED_DAY), at(0, 30));
+  assert.equal(parseQuestionTime("What was on the program at 12:30 pm?", FEATURED_DAY), at(12, 30));
+  assert.equal(parseQuestionTime("Where was the camera at 3:30pm?", FEATURED_DAY), at(15, 30));
+  assert.equal(parseQuestionTime("Which camera ran at 12 am?", FEATURED_DAY), at(0, 0));
+});
