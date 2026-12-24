@@ -26,6 +26,7 @@ so a message that was never output cannot be suppressed as a repeat later.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 from time import monotonic
 
 from .guidance import (
@@ -74,6 +75,23 @@ def observation_to_dict(observation: Observation) -> dict:
     }
 
 
+def _sortable_confidence(value: object) -> float:
+    """Confidence used for ordering only; invalid readings sort last.
+
+    Mirrors ``GuidanceEngine.evaluate``: booleans, strings, ``None``, NaN
+    and values outside 0-1 are invalid, so they order below every valid
+    confidence instead of raising ``TypeError`` when compared with one.
+    The guidance itself still comes from ``evaluate``, unchanged.
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return -1.0
+    try:
+        confidence = float(value)
+    except OverflowError:  # int too large for a float, e.g. 10**400
+        return -1.0
+    return confidence if isfinite(confidence) and 0 <= confidence <= 1 else -1.0
+
+
 def select_guidance(
     engine: GuidanceEngine,
     observations: list[Observation],
@@ -82,7 +100,9 @@ def select_guidance(
     if not observations:
         return no_observation(engine.locale), None
     moment = monotonic() if now is None else now
-    ranked = sorted(observations, key=lambda item: item.confidence, reverse=True)
+    ranked = sorted(
+        observations, key=lambda item: _sortable_confidence(item.confidence), reverse=True
+    )
     assessed = [(item, engine.evaluate(item, now=moment)) for item in ranked]
 
     def sort_key(pair: tuple[Observation, Assessment]) -> tuple[int, float]:
@@ -98,7 +118,7 @@ def select_guidance(
             band = 2
         else:
             band = 3
-        return (band, -item.confidence)
+        return (band, -_sortable_confidence(item.confidence))
 
     chosen, assessment = min(assessed, key=sort_key)
     engine.commit(assessment, now=moment)
