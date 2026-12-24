@@ -144,3 +144,51 @@ def test_locale_comes_from_the_environment(monkeypatch):
     monkeypatch.setenv("QUIETFRAME_LOCALE", "fr")
     with pytest.raises(ValueError, match="QUIETFRAME_LOCALE"):
         load_settings()
+
+
+# The exact safety wording, pinned on purpose. Other tests compare guidance
+# output against MESSAGES_BY_LOCALE itself, so editing a sentence and its
+# table entry together would pass them all. For a device that speaks to a
+# blind user, traffic_green must never drift into an instruction to cross:
+# a deliberate wording change has to update this table in the same commit,
+# where a reviewer can see it.
+SAFETY_WORDING = {
+    "zh-CN": {
+        "traffic_green": (
+            "绿灯，未确认。",
+            "看到绿灯，但无法确认是否可以通行。请用你平时的出行辅助方式自行确认。",
+        ),
+        "traffic_red": (
+            "红灯。",
+            "看到红灯。这只是提示，不是过马路的决定：请等待，并用你平时的出行辅助方式确认。",
+        ),
+        "low_confidence": (
+            "不确定。",
+            "前方情况不确定，请自行仔细确认。",
+        ),
+    },
+    "en": {
+        "traffic_green": (
+            "Green, unconfirmed.",
+            "Green light detected, but crossing cannot be confirmed. Use your usual mobility aids "
+            "and confirm for yourself.",
+        ),
+        "traffic_red": (
+            "Red light.",
+            "A red light was seen. This is a prompt, not a crossing decision: wait and confirm "
+            "with your usual mobility aids.",
+        ),
+        "low_confidence": (
+            "Uncertain.",
+            "The situation ahead is uncertain. Please check carefully.",
+        ),
+    },
+}
+
+
+@pytest.mark.parametrize("locale", LOCALES)
+@pytest.mark.parametrize("key", ["traffic_green", "traffic_red", "low_confidence"])
+def test_safety_wording_is_pinned_exactly(locale, key):
+    message, detail = SAFETY_WORDING[locale][key]
+    assert MESSAGES_BY_LOCALE[locale][key] == message
+    assert DETAILS_BY_LOCALE[locale][key] == detail
