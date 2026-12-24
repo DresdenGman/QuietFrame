@@ -21,6 +21,8 @@ class EventLog:
     """Bounded, in-memory audit log. Deliberately stores no frames or audio."""
 
     def __init__(self, max_events: int = 100) -> None:
+        if max_events < 1:
+            raise ValueError("max_events must be at least 1")
         self._events: deque[GuidanceEvent] = deque(maxlen=max_events)
 
     def record(self, observation: Observation, guidance: Guidance) -> GuidanceEvent:
