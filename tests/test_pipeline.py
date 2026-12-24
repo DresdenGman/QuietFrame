@@ -175,6 +175,40 @@ def test_cli_requires_a_source():
         main([])
 
 
+@pytest.mark.parametrize(
+    ("argv", "expected"),
+    [
+        (["--synthetic", "--max-frames", "-1"], "--max-frames must be 0 or greater"),
+        (["--synthetic", "--stride", "0"], "--stride must be at least 1"),
+        (["--source", "0", "--max-frames", "-5"], "--max-frames must be 0 or greater"),
+        (["--source", "0", "--stride", "0"], "--stride must be at least 1"),
+    ],
+)
+def test_cli_rejects_invalid_frame_limits_before_opening_a_source(argv, expected, capsys):
+    with pytest.raises(SystemExit) as excinfo:
+        main(argv)
+    assert excinfo.value.code == 2
+    assert expected in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("source", ["0", "clip.mp4"])
+def test_iterate_source_rejects_negative_max_frames(source, tmp_path):
+    target = str(tmp_path / "clip.mp4") if source.endswith(".mp4") else source
+    if source.endswith(".mp4"):
+        (tmp_path / "clip.mp4").write_bytes(b"placeholder")
+    with pytest.raises(ValueError, match="max_frames"):
+        list(iterate_source(target, max_frames=-1))
+
+
+def test_synthetic_cli_honors_max_frames(capsys):
+    from tests.conftest import require_opencv
+
+    require_opencv()
+    assert main(["--synthetic", "--detector", "heuristic", "--tts", "none", "--max-frames", "2"]) == 0
+    rows = [json.loads(line) for line in capsys.readouterr().out.splitlines() if line.startswith("{")]
+    assert len(rows) == 2, "max_frames should cap the built-in synthetic frames too"
+
+
 def test_synthetic_cli_prints_one_red_prompt_and_no_commands(capsys):
     from tests.conftest import require_opencv
 
