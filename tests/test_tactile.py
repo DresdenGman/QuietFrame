@@ -458,6 +458,30 @@ def test_cli_reports_a_missing_reader():
     assert "No NFC reader" in err.getvalue()
 
 
+def test_cli_rejects_invalid_or_misplaced_stop_after(capsys):
+    opened = []
+
+    class ShouldNotOpen:
+        def __init__(self, device):
+            opened.append(device)
+
+    fake = SimpleNamespace(ContactlessFrontend=ShouldNotOpen)
+
+    for bad_value in ("-5", "0", "nan", "inf"):
+        with pytest.raises(SystemExit) as exc:
+            cli_main(["--reader", "usb", "--stop-after", bad_value], nfc_module=fake)
+        assert exc.value.code == 2
+        assert "positive" in capsys.readouterr().err.lower()
+
+    for argv in (["--plate", "linear", "--stop-after", "10"], ["--list", "--stop-after", "10"]):
+        with pytest.raises(SystemExit) as exc:
+            cli_main(argv, nfc_module=fake)
+        assert exc.value.code == 2
+        assert "--reader" in capsys.readouterr().err.lower()
+
+    assert opened == []
+
+
 # ---------- D9, D11: boundaries and docs ----------
 
 def test_guidance_modules_do_not_know_about_tags():
