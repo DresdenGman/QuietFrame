@@ -52,21 +52,21 @@ function tokensOf(input: string): string[] {
  */
 export function parseQuestionTime(question: string, day: string): number | null {
   const raw = question.toLowerCase();
-  const pm = /pm/.test(raw);
-  const am = /am/.test(raw);
-  const adjust = (hour: number) => {
-    if (pm && hour < 12) return hour + 12;
-    if (am && hour === 12) return 0;
+  // The am/pm marker counts only when it directly follows the time, so words
+  // such as "program", "camera" or "example" do not shift the hour.
+  const adjust = (hour: number, marker: string | undefined) => {
+    if (marker === "pm" && hour < 12) return hour + 12;
+    if (marker === "am" && hour === 12) return 0;
     return hour;
   };
   const at = (hour: number, minute: number) => {
     if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
     return midnightMs(day) + hour * 3_600_000 + minute * 60_000;
   };
-  const colon = raw.match(/(\d{1,2}):(\d{2})/);
-  if (colon) return at(adjust(Number(colon[1])), Number(colon[2]));
-  const meridiem = raw.match(/(\d{1,2})\s*(?:am|pm)\b/);
-  if (meridiem) return at(adjust(Number(meridiem[1])), 0);
+  const colon = raw.match(/(\d{1,2}):(\d{2})(?:\s*(am|pm)\b)?/);
+  if (colon) return at(adjust(Number(colon[1]), colon[3]), Number(colon[2]));
+  const meridiem = raw.match(/(\d{1,2})\s*(am|pm)\b/);
+  if (meridiem) return at(adjust(Number(meridiem[1]), meridiem[2]), 0);
   return null;
 }
 
