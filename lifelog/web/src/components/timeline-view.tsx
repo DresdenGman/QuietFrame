@@ -257,6 +257,10 @@ export function TimelineView({
           onKeyDown={(event) => {
             if (event.key === "ArrowRight") setTime((current) => Math.min(midnight + 86_400_000, current + (event.shiftKey ? 300_000 : 60_000)));
             if (event.key === "ArrowLeft") setTime((current) => Math.max(midnight, current - (event.shiftKey ? 300_000 : 60_000)));
+            if (event.key === "Home" || event.key === "End") {
+              event.preventDefault();
+              setTime(event.key === "Home" ? midnight : midnight + 86_400_000 - 1);
+            }
           }}
         >
           <div className="absolute inset-x-0 top-1/2 h-3 -translate-y-1/2 bg-rule" />
