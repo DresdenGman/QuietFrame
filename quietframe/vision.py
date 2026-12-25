@@ -264,7 +264,7 @@ def map_detections_to_observations(detections, image=None) -> list[Observation]:
                 if image is not None and detection.bbox is not None:
                     state, color_confidence = classify_lamp_colors(crop_box(image, detection.bbox))
                     if state in {"red", "green"}:
-                        confidence = _usable_confidence(min(float(detection.confidence), color_confidence))
+                        confidence = _usable_confidence(min(confidence, color_confidence))
                 else:
                     state = "unknown"
             observations.append(Observation("traffic_light", confidence, light_state=state))

@@ -37,6 +37,24 @@ def test_invalid_detector_scores_cannot_become_commands():
     assert all(item.distance_m is None for item in observations)
 
 
+def test_malformed_scores_do_not_crash_the_color_crop_path():
+    require_opencv()
+    import numpy as np
+
+    image = np.zeros((80, 80, 3), dtype=np.uint8)
+    image[:, :] = (0, 0, 220)
+    for score in (None, "high", float("nan"), True):
+        observations = map_detections_to_observations(
+            [Detection("traffic light", score, bbox=(10, 10, 40, 40))],
+            image=image,
+        )
+        assert len(observations) == 1
+        assert observations[0].light_state == "red"
+        assert 0.0 <= observations[0].confidence <= 1.0
+        obstacle = map_detections_to_observations([Detection("person", score)])
+        assert 0.0 <= obstacle[0].confidence <= 1.0
+
+
 def test_person_box_omits_distance_and_does_not_warn_as_near():
     observations = map_detections_to_observations([
         Detection("person", 0.91, bbox=(0, 0, 20, 40)),
