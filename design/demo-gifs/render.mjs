@@ -10,7 +10,7 @@
 //
 // Playwright is taken from lifelog/web (npm ci there first).
 import { createRequire } from 'node:module';
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -32,7 +32,13 @@ if (mode === 'scenes') {
   const scenarios = await (await fetch(`${BASE}/api/demo/scenarios`)).json();
   await fetch(`${BASE}/api/events`, { method: 'DELETE' });
   const page = await browser.newPage({ viewport: { width: 960, height: 600 }, deviceScaleFactor: 2 });
+  // Embed the shared scenes (design/scenes.json) at render time; the same
+  // file is checked against the engine by tests/test_figure_scenes.py.
+  const shared = JSON.parse(readFileSync(path.join(here, '../scenes.json'), 'utf8')).scenes
+    .filter((s) => s.used_in.includes('demo.gif'));
+  await page.addInitScript((scenes) => { window.QF_SCENES = scenes; }, shared);
   await page.goto('file://' + path.join(here, 'scenes.html'));
+  await page.waitForFunction(() => window.SCENES);
   const scenes = await page.evaluate(() => window.SCENES);
   for (const [i, obs] of scenarios.entries()) {
     const g = await (await fetch(`${BASE}/api/observations`, {
