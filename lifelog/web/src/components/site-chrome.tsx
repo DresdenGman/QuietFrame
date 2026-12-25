@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pause } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { PrivacyChange } from "@/components/privacy-change";
@@ -39,6 +39,18 @@ export function SiteChrome({
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, [prefs.overrides.paused]);
+  const headerRef = useRef<HTMLElement>(null);
+  // The header is sticky and its height changes with wrapping and large text;
+  // keep focused elements from scrolling underneath it.
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const observer = new ResizeObserver(() => {
+      document.documentElement.style.scrollPaddingTop = `${header.offsetHeight + 8}px`;
+    });
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
   const elapsed = prefs.overrides.pausedAt ? Math.max(0, Math.floor((now - prefs.overrides.pausedAt) / 1000)) : 0;
   const remaining = prefs.overrides.pausedUntil ? Math.max(0, Math.floor((prefs.overrides.pausedUntil - now) / 1000)) : null;
   const hms = (total: number) =>
@@ -54,7 +66,7 @@ export function SiteChrome({
   return (
     <EvidenceProvider locale={prefs.locale}>
       <a className="skip" href="#content">{copy.skip}</a>
-      <header className="museum-header sticky top-0 z-30 border-b border-rule">
+      <header ref={headerRef} className="museum-header sticky top-0 z-30 border-b border-rule">
         <div className="mx-auto flex min-h-14 max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 md:px-8">
           <Link href="/" className="flex items-center gap-3 no-underline">
             <TimelineGlyph />
@@ -121,6 +133,7 @@ function ConfirmDialog() {
   const prefs = usePrefs();
   const copy = t(prefs.locale);
   const [ack, setAck] = useState(false);
+  const opener = useRef<HTMLElement | null>(null);
   const open = prefs.dialog !== null;
   const title = prefs.dialog === "resume" ? copy.resumeTitle : prefs.dialog === "cloud" ? copy.confirmCloudTitle : copy.audio;
   const body = prefs.dialog === "resume" ? copy.resumeBody : prefs.dialog === "cloud" ? copy.confirmCloudBody : copy.audioHelp;
@@ -128,7 +141,11 @@ function ConfirmDialog() {
     <Dialog.Root open={open} onOpenChange={(next) => { if (!next) { setAck(false); prefs.closeDialog(); } }}>
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay" />
-        <Dialog.Content className="dialog-content">
+        <Dialog.Content
+          className="dialog-content"
+          onOpenAutoFocus={() => { opener.current = document.activeElement as HTMLElement | null; }}
+          onCloseAutoFocus={() => opener.current?.focus()}
+        >
           <Dialog.Title className="serif text-2xl">{title}</Dialog.Title>
           <Dialog.Description className="mt-3">{body}</Dialog.Description>
           {prefs.dialog === "audio" ? (

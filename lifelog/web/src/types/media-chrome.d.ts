@@ -9,7 +9,7 @@ declare module "react" {
       "media-control-bar": ElementProps;
       "media-play-button": ElementProps;
       "media-time-range": ElementProps;
-      "media-time-display": ElementProps;
+      "media-time-display": ElementProps & { notoggle?: string };
     }
   }
 }

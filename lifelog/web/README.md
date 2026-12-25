@@ -18,4 +18,4 @@ npm run dev
 
 `npm run typecheck`, `npm run lint`, `npm test` via `npm run test:e2e`, and `npm run build` are the checks.
 
-Keyboard on the timeline: arrows move a frame, shift plus arrows moves five minutes, J and K move between stretches, slash opens Ask, P pauses. Resuming asks first.
+Keyboard on the timeline: arrows move a frame, shift plus arrows moves five minutes, Home and End jump to the start and end of the day, J and K move between stretches, slash opens Ask, P pauses. Resuming asks first.

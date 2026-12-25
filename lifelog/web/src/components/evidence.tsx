@@ -139,10 +139,8 @@ export function EvidenceProvider({
         frames={data.frames}
         utterances={data.utterances}
         locale={locale}
-        onClose={() => {
-          setActive(null);
-          trigger.current?.focus();
-        }}
+        onClose={() => setActive(null)}
+        onClosed={() => trigger.current?.focus()}
       />
     </EvidenceContext.Provider>
   );
@@ -154,12 +152,15 @@ function ClipSheet({
   utterances,
   locale,
   onClose,
+  onClosed,
 }: {
   active: OpenState | null;
   frames: FrameDetail[];
   utterances: Utterance[];
   locale: Locale;
   onClose: () => void;
+  /** Runs once the sheet has released its focus trap. */
+  onClosed: () => void;
 }) {
   const copy = t(locale);
   const waveRef = useRef<HTMLDivElement>(null);
@@ -227,7 +228,7 @@ function ClipSheet({
     <Dialog.Root open={active !== null} onOpenChange={(open) => { if (!open) onClose(); }}>
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay" />
-        <Dialog.Content className="clip-sheet" aria-labelledby={titleId}>
+        <Dialog.Content className="clip-sheet" aria-labelledby={titleId} onCloseAutoFocus={onClosed}>
           <div className="flex items-start justify-between gap-4">
             <Dialog.Title id={titleId} className="eyebrow">
               {copy.clipTitle} {active?.label}
@@ -269,7 +270,7 @@ function ClipSheet({
               <media-control-bar>
                 <media-play-button></media-play-button>
                 <media-time-range></media-time-range>
-                <media-time-display></media-time-display>
+                <media-time-display notoggle=""></media-time-display>
               </media-control-bar>
             </media-controller>
             <div ref={waveRef} className="mt-2" />

@@ -55,6 +55,11 @@ html.dark ::selection {
   color: #eae5da;
 }
 
+/* Tailwind's default placeholder grey is 2.3:1 on light paper. */
+input::placeholder {
+  color: var(--ink-faint);
+}
+
 :focus:not(:focus-visible) {
   outline: none;
 }

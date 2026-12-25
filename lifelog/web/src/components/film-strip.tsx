@@ -89,7 +89,7 @@ export function FilmStrip({
       <ol className="sr-only">
         {ordered.map((frame) => (
           <li key={frame.id}>
-            <a href={`#frame-${frame.id}`} onClick={(event) => { event.preventDefault(); onSeek(frame.ts_ms); }}>
+            <a href={`#frame-${frame.id}`} tabIndex={-1} onClick={(event) => { event.preventDefault(); onSeek(frame.ts_ms); }}>
               {formatClock(frame.ts_ms, locale)} {frame.caption ?? noDescription(locale)}
             </a>
           </li>
