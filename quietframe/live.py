@@ -31,6 +31,8 @@ def _require_cv2():
 def iterate_source(source: str, *, stride: int = 1, max_frames: int = 0):
     if stride < 1:
         raise ValueError("stride must be at least 1")
+    if max_frames < 0:
+        raise ValueError("max_frames must be 0 or greater")
     if source.isdigit():
         yield from _capture_frames(int(source), stride=stride, max_frames=max_frames)
         return
@@ -107,6 +109,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if not args.synthetic and not args.source:
         parser.error("Pass --source or --synthetic")
+    if args.max_frames < 0:
+        parser.error("--max-frames must be 0 or greater")
+    if args.stride < 1:
+        parser.error("--stride must be at least 1")
     try:
         settings = load_settings()
     except ValueError as error:
@@ -136,6 +142,8 @@ def main(argv: list[str] | None = None) -> int:
             from .vision import LocalVisionAdapter, synthetic_demo_frames
 
             frames = synthetic_demo_frames()
+            if args.max_frames > 0:
+                frames = frames[: args.max_frames]
             adapter = LocalVisionAdapter("heuristic")
         else:
             from .vision import LocalVisionAdapter
