@@ -83,4 +83,28 @@ test.describe("showcase pages", () => {
     await expect(page.getByRole("img", { name: "Keys partly hidden under papers on a desk" })).toBeVisible();
     await expect(page.getByRole("img", { name: /pill|reading glasses|sunglasses/i })).toHaveCount(0);
   });
+
+  test("Until I resume turns a timed pause into an open-ended one", async ({ page }) => {
+    await page.clock.install();
+    await page.goto("/privacy");
+    // The header toggle reads "Paused · 00:15:00 left · Resume capture"
+    // during a timed pause and "Paused · 00:00:00 · Resume capture" after.
+    const header = page.getByRole("button", { name: /Paused ·/ });
+
+    await page.getByRole("button", { name: "15 min", exact: true }).click();
+    await expect(header).toContainText("left");
+
+    await page.getByRole("button", { name: "Until I resume", exact: true }).click();
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(header).toBeVisible();
+    await expect(header).not.toContainText("left");
+
+    // Capture stays paused after the original 15 minutes are over.
+    await page.clock.fastForward("16:00");
+    await expect(header).toBeVisible();
+
+    // The large Pause/Resume button still asks before resuming.
+    await page.getByRole("button", { name: "Resume capture", exact: true }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+  });
 });

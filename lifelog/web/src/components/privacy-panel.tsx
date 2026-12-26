@@ -48,7 +48,7 @@ export function PrivacyPanel({
             <p className="mt-2 max-w-44 text-sm text-ink-muted">{copy.oneHourNote}</p>
           </div>
           <div>
-            <button type="button" className="btn-outline min-h-11 border border-ink px-4" onClick={() => (state.paused ? prefs.askResume() : prefs.pause())}>{copy.untilResume}</button>
+            <button type="button" className="btn-outline min-h-11 border border-ink px-4" onClick={prefs.pause}>{copy.untilResume}</button>
             <p className="mt-2 max-w-44 text-sm text-ink-muted">{copy.untilNote}</p>
           </div>
         </div>

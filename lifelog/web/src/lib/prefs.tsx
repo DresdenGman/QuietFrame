@@ -161,7 +161,14 @@ export function PrefsProvider({
           return next;
         });
       },
-      pause: () => update({ paused: true, pausedAt: Date.now(), pausedUntil: null }),
+      // Also turns a timed pause into an open-ended one; keep its start time.
+      pause: () =>
+        setOverrides((current) => ({
+          ...current,
+          paused: true,
+          pausedAt: current.pausedAt ?? Date.now(),
+          pausedUntil: null,
+        })),
       pauseFor: (seconds) => {
         const now = Date.now();
         update({ paused: true, pausedAt: now, pausedUntil: now + seconds * 1000 });
