@@ -38,19 +38,22 @@ def _raw(name: str) -> str | None:
 
     The earlier prefix still works so existing ``.env`` files and shell exports
     do not silently fall back to defaults; it warns once per read and goes away
-    in 2.0.
+    in 2.0. Blank values count as unset; nonblank values retain their original text.
     """
     value = os.getenv(name)
-    if value is not None or not name.startswith(_PREFIX):
+    if value is not None and value.strip():
         return value
+    if not name.startswith(_PREFIX):
+        return None
     legacy_name = _LEGACY_PREFIX + name[len(_PREFIX):]
     legacy = os.getenv(legacy_name)
-    if legacy is not None:
-        warnings.warn(
-            f"{legacy_name} is deprecated and will be removed in 2.0; use {name}.",
-            DeprecationWarning,
-            stacklevel=3,
-        )
+    if legacy is None or not legacy.strip():
+        return None
+    warnings.warn(
+        f"{legacy_name} is deprecated and will be removed in 2.0; use {name}.",
+        DeprecationWarning,
+        stacklevel=3,
+    )
     return legacy
 
 
