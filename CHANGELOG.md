@@ -5,6 +5,9 @@ changes since the last release.
 
 ## Unreleased — Stop the bleeding (2026-12-12)
 
+- Observations with an unknown field, such as `distance` instead of `distance_m`,
+  or with a boolean for `confidence` or `distance_m` are now rejected with an
+  error that names the field. Unknown fields used to be ignored.
 - Spoken guidance defaults to Mandarin Chinese (`zh-CN`), 1–3 words per prompt;
   `QUIETFRAME_LOCALE=en` switches to English. Each event carries a longer `detail`.
 - Traffic lights are prompts, never commands: red is an urgent, non-actionable
