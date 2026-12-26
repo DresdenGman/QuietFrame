@@ -10,6 +10,7 @@ import { t } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { formatClock, formatDate, isInsidePause, midnightMs } from "@/lib/time";
 import { noDescription, speakerName } from "@/lib/text";
+import { markPosition } from "@/lib/timeline-marks";
 
 function nearestFrame(frames: FrameDetail[], time: number): FrameDetail | null {
   let best: FrameDetail | null = null;
@@ -264,13 +265,16 @@ export function TimelineView({
           }}
         >
           <div className="absolute inset-x-0 top-1/2 h-3 -translate-y-1/2 bg-rule" />
-          {utterances.map((utterance) => (
-            <span
-              key={utterance.id}
-              className="absolute top-1/2 h-3 -translate-y-1/2 bg-speech"
-              style={{ left: `${fraction(utterance.start_ms) * 100}%`, width: `${Math.max(0.4, fraction(utterance.end_ms) - fraction(utterance.start_ms)) * 100}%` }}
-            />
-          ))}
+          {utterances.map((utterance) => {
+            const mark = markPosition(utterance.start_ms, utterance.end_ms, midnight);
+            return (
+              <span
+                key={utterance.id}
+                className="absolute top-1/2 h-3 -translate-y-1/2 bg-speech"
+                style={{ left: `${mark.left}%`, width: `${mark.width}%` }}
+              />
+            );
+          })}
           {ordered.flatMap((item) =>
             item.detection_list.filter((detection) => detection.certainty === "confident").map((detection) => (
               <span key={detection.id} className="absolute top-1/2 h-[18px] w-[3px] -translate-y-1/2 bg-detection" style={{ left: `${fraction(item.ts_ms) * 100}%` }} />
