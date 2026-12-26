@@ -24,6 +24,18 @@ Content-Type: application/json
 {"kind":"traffic_light","confidence":0.96,"light_state":"red"}
 ```
 
+## Accepted fields
+
+| Field | Required | Value |
+|---|---|---|
+| `kind` | yes | `traffic_light`, `obstacle` or `crosswalk` |
+| `confidence` | yes | number from 0 to 1 |
+| `distance_m` | no | distance in metres, 0 or more |
+| `light_state` | no | `red`, `green` or `unknown` |
+| `label` | no | text, at most 80 characters |
+
+Any other field, such as `distance` instead of `distance_m`, is rejected with a 422 response that names it. So is `true` or `false` where a number belongs. `POST /api/observations` and the `/ws/observations` WebSocket accept the same fields. The WebSocket reports the error as `invalid_observation` and stays open.
+
 ## Interface constraints
 
 - Demo mode rejects device ingestion.

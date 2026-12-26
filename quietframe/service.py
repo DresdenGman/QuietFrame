@@ -12,7 +12,7 @@ from fastapi import FastAPI, Header, HTTPException, Query, Request, WebSocket, W
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from .config import Settings
 from .guidance import GuidanceEngine, Observation
@@ -51,11 +51,22 @@ except PackageNotFoundError:  # pragma: no cover - running from a source tree wi
 
 
 class ObservationPayload(BaseModel):
+    # A misspelled field must fail: a dropped distance_m would silence the "close" warning.
+    model_config = ConfigDict(extra="forbid")
+
     kind: str = Field(pattern="^(traffic_light|obstacle|crosswalk)$")
     confidence: float = Field(ge=0, le=1)
     distance_m: float | None = Field(default=None, ge=0)
     light_state: str | None = Field(default=None, pattern="^(red|green|unknown)$")
     label: str | None = Field(default=None, max_length=80)
+
+    @field_validator("confidence", "distance_m", mode="before")
+    @classmethod
+    def _reject_boolean(cls, value: object) -> object:
+        # Pydantic reads true as 1.0, which would pass the confidence gate.
+        if isinstance(value, bool):
+            raise ValueError("must be a number, not a boolean")
+        return value
 
 
 class _DeviceEngines:
