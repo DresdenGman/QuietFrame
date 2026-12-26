@@ -18,9 +18,16 @@ def replay_events(path: Path, engine: GuidanceEngine | None = None) -> list[dict
             continue
         try:
             observation = Observation(**json.loads(line))
-        except (TypeError, json.JSONDecodeError) as error:
+            decision = engine.assess(observation)
+        except (
+            TypeError,
+            AttributeError,
+            ValueError,
+            RecursionError,
+            json.JSONDecodeError,
+        ) as error:
             raise ValueError(f"Invalid event on line {number}") from error
-        outputs.append({"line": number, **asdict(engine.assess(observation))})
+        outputs.append({"line": number, **asdict(decision)})
     return outputs
 
 

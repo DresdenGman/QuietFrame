@@ -118,3 +118,23 @@ def test_replay_module_invocation_exits_one_without_traceback(tmp_path):
     assert len(lines) == 1
     assert "missing.jsonl" in lines[0]
     assert "Traceback" not in proc.stderr
+
+
+def test_replay_cli_wrongly_typed_field_prints_single_stderr_line(tmp_path, capsys):
+    events = tmp_path / "wrong_type.jsonl"
+    events.write_text(
+        '{"kind":"obstacle","confidence":0.9,"distance_m":1,"label":5}\n',
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="line 1"):
+        replay_events(events)
+
+    code = main([str(events)])
+    captured = capsys.readouterr()
+    assert code == 1
+    assert captured.out == ""
+    lines = captured.err.strip().splitlines()
+    assert len(lines) == 1
+    assert "line 1" in lines[0]
+    assert "Traceback" not in captured.err
