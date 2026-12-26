@@ -44,6 +44,7 @@ const SPEECH_LANG = { 'zh-CN': 'zh-CN', en: 'en-US' };
 let cameraStream = null;
 let stillUrl = '';
 let healthTimer = null;
+let busy = false;
 
 // ---------- rendering ----------
 
@@ -198,10 +199,20 @@ async function loadHistory() {
   }
 }
 
-function setBusy(busy) {
-  document.querySelectorAll('main button').forEach((button) => { button.disabled = busy; });
+// Buttons are marked with aria-disabled, because the browser takes the focus
+// away from a disabled button and does not give it back.
+function setBusy(value) {
+  busy = value;
+  document.querySelectorAll('main button').forEach((button) => { button.setAttribute('aria-disabled', String(busy)); });
   el.result.setAttribute('aria-busy', String(busy));
 }
+
+// aria-disabled does not stop clicks, so drop them before any button's own handler.
+$('main').addEventListener('click', (event) => {
+  if (!busy || !event.target.closest('button')) return;
+  event.preventDefault();
+  event.stopPropagation();
+}, true);
 
 function speakIfEnabled(guidance) {
   if (!el.speakToggle.checked || guidance.suppressed || !guidance.message || !window.speechSynthesis) return;
@@ -252,7 +263,7 @@ document.addEventListener('keydown', (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]')) return;
   const scene = scenes.find((item) => item.dataset.key === event.key);
-  if (scene && !scene.disabled) {
+  if (scene && !busy) {
     event.preventDefault();
     scene.focus();
     runScene(scene);
@@ -289,6 +300,8 @@ function stopCamera() {
 }
 
 async function analyzeBlob(blob) {
+  // A second press while the camera frame was being encoded also ends up here.
+  if (busy) return;
   if (blob.size > 5_000_000) {
     showError('Image too large', 'Choose a JPEG, PNG or WebP image under 5 MB.');
     return;
