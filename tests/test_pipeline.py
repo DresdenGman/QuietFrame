@@ -80,6 +80,27 @@ def test_uncertainty_is_spoken_but_not_repeated_inside_the_cooldown():
     assert "turn left" not in speech.lines[0]
 
 
+def test_alternating_uncertainty_uses_independent_cooldowns():
+    weak = [Observation("traffic_light", 0.60, light_state="red")]
+    unclear = [Observation("traffic_light", 0.90, light_state="unknown")]
+    urgent = [Observation("traffic_light", 0.95, light_state="red")]
+    batches = [weak, unclear, weak, urgent, unclear, weak, unclear, unclear]
+    clock = [0, 0.5, 1, 1.25, 1.5, 3, 3.25, 3.5]
+    speech = CollectingSpeech()
+    rows = run_frames(
+        ScriptedAdapter(batches), range(len(batches)), engine=GuidanceEngine(locale="en"), speech=speech, clock=clock
+    )
+    text_only = run_frames(ScriptedAdapter(batches), range(len(batches)), engine=GuidanceEngine(locale="en"), clock=clock)
+
+    assert [row["spoken"] for row in rows] == [True, True, False, True, False, True, False, True]
+    messages = MESSAGES_BY_LOCALE["en"]
+    expected = ("low_confidence", "traffic_unknown", "traffic_red", "low_confidence", "traffic_unknown")
+    assert speech.lines == [messages[key] for key in expected]
+    assert [{key: value for key, value in row.items() if key != "spoken"} for row in rows] == [
+        {key: value for key, value in row.items() if key != "spoken"} for row in text_only
+    ]
+
+
 def test_repeat_suppression_is_printed_and_not_spoken():
     red = [Observation("traffic_light", 0.95, light_state="red")]
     speech = CollectingSpeech()

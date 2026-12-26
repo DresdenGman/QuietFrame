@@ -72,7 +72,7 @@ python -m quietframe.live --synthetic --tts pyttsx3
 - `pyttsx3` keeps synthesis local. On Linux it needs an operating-system voice such as espeak.
 - The dashboard checkbox uses the browser's own speech API. It is off until the user turns it on, and it does not upload audio.
 
-Repeated identical sentences and the engine's "repeated prompt suppressed" status are not spoken. Uncertainty is spoken, because "I don't know" is the message. It is not turned into a direction.
+Each uncertainty sentence has its own speech cooldown, even when the messages alternate. Other identical sentences repeated in succession and the engine's "repeated prompt suppressed" status are also kept silent during their cooldowns. Uncertainty is spoken, because "I don't know" is the message. It is not turned into a direction.
 
 ## Reproducible replay
 

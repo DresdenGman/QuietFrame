@@ -176,6 +176,8 @@ def iter_guidance(
     """
     engine = engine or GuidanceEngine(min_confidence=min_confidence, cooldown_seconds=cooldown_seconds)
     speech = speech if speech is not None else SilentSpeech()
+    uncertainty_sentences = {MESSAGES_BY_LOCALE[engine.locale][key] for key in UNCERTAINTY_KEYS}
+    uncertainty_spoken_at: dict[str, float] = {}
     last_text: str | None = None
     last_at: float | None = None
     for index, frame in enumerate(frames):
@@ -190,7 +192,12 @@ def iter_guidance(
         text = utterance_for(guidance)
         spoken = False
         if text is not None and getattr(speech, "enabled", True):
-            repeat = last_text == text and last_at is not None and (now - last_at) < engine.cooldown_seconds
+            is_uncertainty = text in uncertainty_sentences
+            if is_uncertainty:
+                previous = uncertainty_spoken_at.get(text)
+            else:
+                previous = last_at if last_text == text else None
+            repeat = previous is not None and (now - previous) < engine.cooldown_seconds
             if not repeat:
                 announce = getattr(speech, "announce", None)
                 if announce is not None:
@@ -200,6 +207,8 @@ def iter_guidance(
                 spoken = True
                 last_text = text
                 last_at = now
+                if is_uncertainty:
+                    uncertainty_spoken_at[text] = now
         yield {
             "frame": index,
             "observations": [observation_to_dict(item) for item in observations],
