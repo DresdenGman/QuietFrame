@@ -12,12 +12,15 @@ const pages = [
   { path: "/about", name: /About this prototype/ },
   { path: "/voices", name: /Read all 30/ },
   { path: "/day/2026-04-18/people", name: /People on this day/ },
+  { path: "/day/2026-04-17/summary", name: /17 April 2026/ },
+  { path: "/day/2026-04-17", name: /17 April 2026/ },
+  { path: "/day/2026-04-17/people", name: /People on this day/ },
+  { path: "/no-such-page", name: /404/ },
 ];
 
 async function expectClean(page: import("@playwright/test").Page) {
-  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
-  const serious = results.violations.filter((item) => item.impact === "serious" || item.impact === "critical");
-  expect(serious, JSON.stringify(serious, null, 2)).toEqual([]);
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
+  expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
 }
 
 test.describe("showcase pages", () => {
