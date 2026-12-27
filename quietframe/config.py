@@ -7,8 +7,9 @@ from dataclasses import dataclass
 from .guidance import DEFAULT_LOCALE, resolve_locale
 
 try:
-    from dotenv import load_dotenv
+    from dotenv import find_dotenv, load_dotenv
 except ImportError:  # pragma: no cover - dependency is declared, but keep imports safe.
+    find_dotenv = None
     load_dotenv = None
 
 _PREFIX = "QUIETFRAME_"
@@ -75,8 +76,10 @@ def _int(name: str, default: int, *, minimum: int, maximum: int) -> int:
 
 
 def load_settings() -> Settings:
-    if load_dotenv:
-        load_dotenv()
+    if load_dotenv and find_dotenv:
+        dotenv_path = find_dotenv(usecwd=True)
+        if dotenv_path:
+            load_dotenv(dotenv_path)
     mode = (_raw("QUIETFRAME_MODE") or "demo").strip().lower() or "demo"
     if mode not in {"demo", "hardware"}:
         raise ValueError("QUIETFRAME_MODE must be 'demo' or 'hardware'")

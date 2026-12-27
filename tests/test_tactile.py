@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 import random
 import shutil
 import subprocess
@@ -20,6 +21,7 @@ from fastapi.testclient import TestClient
 from quietframe import tactile
 from quietframe.config import Settings
 from quietframe.service import create_app
+from quietframe.speech import EDGE_VOICES
 from quietframe.tactile import (
     REPEAT_SECONDS,
     UNKNOWN_SECONDS,
@@ -480,6 +482,122 @@ def test_cli_rejects_invalid_or_misplaced_stop_after(capsys):
         assert "--reader" in capsys.readouterr().err.lower()
 
     assert opened == []
+
+
+@pytest.fixture
+def clean_tactile_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    saved = dict(os.environ)
+    for key in list(os.environ):
+        if key.startswith(("QUIETFRAME_", "AIGLASSES_", "DEVICE_", "DASHSCOPE_")):
+            monkeypatch.delenv(key, raising=False)
+    monkeypatch.chdir(tmp_path)
+    try:
+        yield tmp_path
+    finally:
+        os.environ.clear()
+        os.environ.update(saved)
+
+
+def _capture_edge_speech(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]:
+    spoken: list[tuple[str, str]] = []
+    monkeypatch.setattr("quietframe.speech.edge_tts_available", lambda: True)
+    monkeypatch.setattr("quietframe.speech.shutil.which", lambda _cmd: "/usr/bin/ffplay")
+    monkeypatch.setattr("quietframe.speech.EdgeSpeech._play", lambda self, path: None)
+    monkeypatch.setattr(
+        "quietframe.speech._edge_synthesize",
+        lambda text, voice, path: spoken.append((voice, text)),
+    )
+    return spoken
+
+
+def test_cli_uses_english_edge_voice_even_when_locale_is_zh_cn(
+    monkeypatch: pytest.MonkeyPatch,
+    clean_tactile_env: Path,
+):
+    spoken = _capture_edge_speech(monkeypatch)
+    monkeypatch.setenv("QUIETFRAME_TTS", "edge")
+    monkeypatch.setenv("QUIETFRAME_LOCALE", "zh-CN")
+    out, err = io.StringIO(), io.StringIO()
+    assert cli_main(["--plate", "tile_sine"], out=out, err=err) == 0
+    assert err.getvalue() == ""
+    assert spoken
+    assert {voice for voice, _text in spoken} == {EDGE_VOICES["en"]}
+
+
+def test_cli_reads_tts_from_dotenv(
+    monkeypatch: pytest.MonkeyPatch,
+    clean_tactile_env: Path,
+):
+    spoken = _capture_edge_speech(monkeypatch)
+    (clean_tactile_env / ".env").write_text("QUIETFRAME_TTS=edge\n", encoding="utf-8")
+    out, err = io.StringIO(), io.StringIO()
+    assert cli_main(["--plate", "linear"], out=out, err=err) == 0
+    assert err.getvalue() == ""
+    assert spoken
+    assert {voice for voice, _text in spoken} == {EDGE_VOICES["en"]}
+
+
+def test_cli_reads_legacy_aiglasses_tts(
+    monkeypatch: pytest.MonkeyPatch,
+    clean_tactile_env: Path,
+):
+    spoken = _capture_edge_speech(monkeypatch)
+    monkeypatch.setenv("AIGLASSES_TTS", "edge")
+    out, err = io.StringIO(), io.StringIO()
+    with pytest.warns(DeprecationWarning, match="AIGLASSES_TTS"):
+        code = cli_main(["--plate", "linear"], out=out, err=err)
+    assert code == 0
+    assert err.getvalue() == ""
+    assert spoken
+    assert {voice for voice, _text in spoken} == {EDGE_VOICES["en"]}
+
+
+def test_cli_invalid_voice_exits_2_and_list_still_works(
+    monkeypatch: pytest.MonkeyPatch,
+    clean_tactile_env: Path,
+):
+    monkeypatch.setenv("QUIETFRAME_TTS", "cloud")
+    out, err = io.StringIO(), io.StringIO()
+    assert cli_main(["--plate", "linear"], out=out, err=err) == 2
+    assert out.getvalue() == ""
+    lines = err.getvalue().splitlines()
+    assert len(lines) == 1
+    assert "QUIETFRAME_TTS" in lines[0]
+    assert "Traceback" not in err.getvalue()
+
+    list_out, list_err = io.StringIO(), io.StringIO()
+    assert cli_main(["--list"], out=list_out, err=list_err) == 0
+    assert list_err.getvalue() == ""
+    assert "polar_cardioid" in list_out.getvalue()
+
+
+@pytest.mark.parametrize(
+    ("env_vars", "expected_fragment"),
+    [
+        ({"QUIETFRAME_MODE": "hardware"}, "DEVICE_INGEST_TOKEN"),
+        ({"QUIETFRAME_PORT": "eighty"}, "QUIETFRAME_PORT"),
+    ],
+)
+def test_cli_unrelated_bad_settings_print_one_line_and_list_still_works(
+    monkeypatch: pytest.MonkeyPatch,
+    clean_tactile_env: Path,
+    env_vars: dict[str, str],
+    expected_fragment: str,
+):
+    for key, value in env_vars.items():
+        monkeypatch.setenv(key, value)
+    out, err = io.StringIO(), io.StringIO()
+    assert cli_main(["--plate", "linear"], out=out, err=err) == 2
+    assert out.getvalue() == ""
+    lines = err.getvalue().splitlines()
+    assert len(lines) == 1
+    assert expected_fragment in lines[0]
+    assert "Traceback" not in err.getvalue()
+
+    list_out, list_err = io.StringIO(), io.StringIO()
+    assert cli_main(["--list"], out=list_out, err=list_err) == 0
+    assert list_err.getvalue() == ""
+    assert "polar_cardioid" in list_out.getvalue()
 
 
 # ---------- D9, D11: boundaries and docs ----------
