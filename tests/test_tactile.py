@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 import random
 import shutil
 import subprocess
@@ -13,11 +14,13 @@ import sys
 import threading
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
+from dotenv import load_dotenv
 from fastapi.testclient import TestClient
 
-from quietframe import tactile
+from quietframe import speech, tactile
 from quietframe.config import Settings
 from quietframe.service import create_app
 from quietframe.tactile import (
@@ -402,6 +405,58 @@ def test_cli_list_plate_payload_and_exit_codes():
     assert out.getvalue().strip() == UNKNOWN_SENTENCE
     err = io.StringIO()
     assert cli_main(["--plate", "nope"], out=io.StringIO(), err=err, sink=RecordingSink()) == 1
+
+
+@pytest.fixture
+def cli_env(monkeypatch, tmp_path):
+    # Keep the developer's environment and .env out of these CLI tests.
+    monkeypatch.setattr(os, "environ", {})
+    env_file = tmp_path / ".env"
+    monkeypatch.setattr("quietframe.config.load_dotenv", lambda: load_dotenv(env_file))
+    return env_file
+
+
+@pytest.fixture
+def edge_voice(monkeypatch):
+    edge = Mock(return_value=RecordingSink())
+    monkeypatch.setattr(speech, "edge_tts_available", lambda: True)
+    monkeypatch.setattr(speech, "EdgeSpeech", edge)
+    return edge
+
+
+def test_cli_uses_english_for_tours_with_chinese_guidance(cli_env, edge_voice, monkeypatch):
+    monkeypatch.setenv("QUIETFRAME_LOCALE", "zh-CN")
+    monkeypatch.setenv("QUIETFRAME_TTS", "edge")
+    assert cli_main(["--plate", "tile_sine"], out=io.StringIO()) == 0
+    edge_voice.assert_called_once_with(voice=speech.EDGE_VOICES["en"])
+
+
+def test_cli_reads_tts_from_dotenv(cli_env, edge_voice):
+    cli_env.write_text("QUIETFRAME_TTS=edge\n", encoding="utf-8")
+    assert cli_main(["--plate", "tile_sine"], out=io.StringIO()) == 0
+    edge_voice.assert_called_once_with(voice=speech.EDGE_VOICES["en"])
+
+
+def test_cli_reads_legacy_tts(cli_env, edge_voice, monkeypatch):
+    monkeypatch.setenv("AIGLASSES_TTS", "edge")
+    with pytest.warns(DeprecationWarning, match="AIGLASSES_TTS"):
+        assert cli_main(["--plate", "tile_sine"], out=io.StringIO()) == 0
+    edge_voice.assert_called_once_with(voice=speech.EDGE_VOICES["en"])
+
+
+@pytest.mark.parametrize(("key", "value", "message"), [
+    ("QUIETFRAME_TTS", "invalid", "QUIETFRAME_TTS"),
+    ("QUIETFRAME_MODE", "hardware", "DEVICE_INGEST_TOKEN"),
+])
+def test_cli_reports_invalid_settings_but_still_lists_plates(cli_env, monkeypatch, key, value, message):
+    monkeypatch.setenv(key, value)
+    err = io.StringIO()
+    assert cli_main(["--plate", "tile_sine"], out=io.StringIO(), err=err) == 2
+    assert len(err.getvalue().splitlines()) == 1
+    assert message in err.getvalue()
+    out = io.StringIO()
+    assert cli_main(["--list"], out=out) == 0
+    assert "tile_sine" in out.getvalue()
 
 
 def test_cli_reader_without_nfcpy_explains_the_extra(monkeypatch):
