@@ -127,7 +127,7 @@ def _usable_confidence(value: float) -> float:
     """Keep a real score in range. Invalid scores become 0 so they cannot command."""
     try:
         number = float(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return 0.0
     if not isfinite(number) or number < 0 or number > 1:
         return 0.0
