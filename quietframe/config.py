@@ -41,10 +41,16 @@ def _raw(name: str) -> str | None:
     in 2.0.
     """
     value = os.getenv(name)
-    if value is not None or not name.startswith(_PREFIX):
+    # An empty or whitespace-only value counts as unset, so it neither overrides
+    # the legacy name nor hides a default.
+    if value is not None and value.strip():
         return value
+    if not name.startswith(_PREFIX):
+        return None
     legacy_name = _LEGACY_PREFIX + name[len(_PREFIX):]
     legacy = os.getenv(legacy_name)
+    if legacy is not None and not legacy.strip():
+        legacy = None
     if legacy is not None:
         warnings.warn(
             f"{legacy_name} is deprecated and will be removed in 2.0; use {name}.",
