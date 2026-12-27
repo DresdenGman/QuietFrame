@@ -37,6 +37,19 @@ def test_invalid_detector_scores_cannot_become_commands():
     assert all(item.distance_m is None for item in observations)
 
 
+def test_oversized_integer_confidence_becomes_zero_on_both_paths():
+    for score in (10**400, -(10**400)):
+        observations = map_detections_to_observations([
+            Detection("person", score),
+            Detection("traffic light", score, light_state="red"),
+        ])
+        assert [(item.kind, item.confidence) for item in observations] == [
+            ("obstacle", 0.0),
+            ("traffic_light", 0.0),
+        ]
+        assert all(not GuidanceEngine().assess(item, now=0).actionable for item in observations)
+
+
 def test_malformed_scores_do_not_crash_the_color_crop_path():
     require_opencv()
     import numpy as np
