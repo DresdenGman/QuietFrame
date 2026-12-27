@@ -37,6 +37,15 @@ def test_invalid_detector_scores_cannot_become_commands():
     assert all(item.distance_m is None for item in observations)
 
 
+def test_oversized_confidence_values_are_invalid_for_obstacles_and_lights():
+    observations = map_detections_to_observations([
+        Detection("person", 10**400),
+        Detection("traffic light", -(10**400), light_state="red"),
+    ])
+
+    assert [item.confidence for item in observations] == [0.0, 0.0]
+
+
 def test_malformed_scores_do_not_crash_the_color_crop_path():
     require_opencv()
     import numpy as np
