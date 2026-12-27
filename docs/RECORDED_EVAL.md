@@ -47,7 +47,13 @@ Redact the picture and the sound first, then fill in the labels. This command do
 
 `quietframe.perception_eval.recorded_labels`, **version 1**. The committed example is `quietframe/eval/fixtures/recorded_labels.example.json`. It is `example_only` and cannot be scored. Copy it; do not point the command at the copy inside the fixture folder. `session_id` is copied into the report, so use a session label such as `local-2026-11-05`, not a person's name.
 
-The `expect` object is the same one the synthetic pack uses: `category` (`null`, `traffic_light`, `obstacle`, or `crosswalk`), `traffic_light_state` (`null`, `red`, `green`, or `unknown`), `actionable` (`true` or `false`), and optional `repeat_suppressed`. Definitions of false prompts, misses, latency, and repeat suppression are in [EVAL.md](EVAL.md). This command calls the same `score_labeled_frame` function. It does not add a guidance rule and it does not invent a distance. Obstacle observations from this path keep `distance_m` empty, so the near-field urgent warning cannot fire here.
+The `expect` object is the same one the synthetic pack uses: `category` (`null`, `traffic_light`, `obstacle`, or `crosswalk`), `traffic_light_state` (`null`, `red`, `green`, or `unknown`), `actionable` (`true` or `false`), and optional `urgent_prompt` and `repeat_suppressed`. Traffic lights are never actionable: label a red light with `actionable: false` and `urgent_prompt: true`:
+
+```json
+"expect": {"category": "traffic_light", "traffic_light_state": "red", "actionable": false, "urgent_prompt": true}
+```
+
+Definitions of false prompts, misses, latency, and repeat suppression are in [EVAL.md](EVAL.md). This command calls the same `score_labeled_frame` function. It does not add a guidance rule and it does not invent a distance. Obstacle observations from this path keep `distance_m` empty, so the near-field urgent warning cannot fire here.
 
 `detector` must be `heuristic`. A weights file on the machine is not loaded. There is no YOLOX label set in this schema.
 
