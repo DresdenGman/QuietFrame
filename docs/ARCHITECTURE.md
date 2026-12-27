@@ -38,11 +38,13 @@ Laptop webcam, video, or still image
   observations from this adapter omit distance, so a bounding box cannot
   become a near-field urgent warning.
 - `quietframe.pipeline`: chooses one engine result when a frame contains
-  several observations, preferring an actionable urgent result (or a silent
-  repeat of one that is still in view), then an
-  uncertainty status about a traffic light or obstacle, then navigation
-  messages. Only the chosen result starts a repeat-suppression cooldown. It
-  applies optional speech de-duplication without rewriting the engine's text.
+  several observations, preferring a new urgent result (a red-light prompt,
+  which is never actionable, or a near obstacle), then a silent repeat of an
+  urgent result still in view, then an uncertainty status about a traffic light
+  or obstacle, then navigation messages, then other status messages (higher
+  confidence wins within each tier). Only the chosen result starts a
+  repeat-suppression cooldown. It applies optional speech de-duplication
+  without rewriting the engine's text.
 - `quietframe.speech`: silent by default. `edge-tts` and `pyttsx3` are explicit
   opt-ins.
 - `quietframe.live`: command-line runner for `--synthetic`, a webcam index, a

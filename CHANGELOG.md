@@ -5,6 +5,9 @@ changes since the last release.
 
 ## Unreleased — Stop the bleeding (2026-12-12)
 
+- When several hazards are in view, one that has not been announced yet is now
+  spoken even if an equally urgent one was announced just before and is still in
+  view. The silent repeat used to win when its confidence was higher.
 - Observations with an unknown field, such as `distance` instead of `distance_m`,
   or with a boolean for `confidence` or `distance_m` are now rejected with an
   error that names the field. Unknown fields used to be ignored.

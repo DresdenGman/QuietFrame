@@ -267,3 +267,47 @@ def test_an_all_invalid_frame_returns_the_invalid_reading_status():
     guidance, _chosen = select_guidance(GuidanceEngine(), observations, now=0)
     assert not guidance.actionable
     assert guidance.message == MESSAGES["invalid_confidence"]
+
+
+def test_new_red_light_beats_suppressed_higher_confidence_pole():
+    engine = GuidanceEngine(locale="en")
+    pole = Observation("obstacle", 0.95, distance_m=1.0, label="pole")
+    red = Observation("traffic_light", 0.90, light_state="red")
+    first, _chosen = select_guidance(engine, [pole], now=0)
+    assert first.message == "Pole close."
+    second, chosen = select_guidance(engine, [pole, red], now=1)
+    assert chosen is red
+    assert second.message == "Red light."
+    assert not second.actionable
+    third, chosen = select_guidance(engine, [pole, red], now=2)
+    assert chosen is pole
+    assert third.suppressed
+    assert not third.actionable
+
+
+def test_new_near_car_beats_suppressed_higher_confidence_red_light():
+    engine = GuidanceEngine(locale="en")
+    red = Observation("traffic_light", 0.95, light_state="red")
+    car = Observation("obstacle", 0.85, distance_m=1.0, label="car")
+    first, _chosen = select_guidance(engine, [red], now=0)
+    assert first.message == "Red light."
+    second, chosen = select_guidance(engine, [red, car], now=1)
+    assert chosen is car
+    assert second.message == "Car close."
+    assert second.level == "urgent"
+    assert not second.suppressed
+
+
+@pytest.mark.parametrize("urgent", [
+    Observation("traffic_light", 0.85, light_state="red"),
+    Observation("obstacle", 0.85, distance_m=1.0, label="pole"),
+])
+def test_suppressed_urgent_repeat_still_beats_higher_confidence_crosswalk(urgent):
+    engine = GuidanceEngine(locale="en")
+    crosswalk = Observation("crosswalk", 0.99)
+    first, _chosen = select_guidance(engine, [urgent], now=0)
+    assert first.level == "urgent"
+    second, chosen = select_guidance(engine, [urgent, crosswalk], now=1)
+    assert chosen is urgent
+    assert second.suppressed
+    assert not second.actionable

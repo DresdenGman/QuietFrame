@@ -2,20 +2,22 @@
 
 ``select_guidance`` picks one message per frame in this order:
 
-1. urgent guidance (a red-light prompt, a near obstacle), including a
-   suppressed repeat of one: while a red light stays in view inside its
-   cooldown window, the frame outputs the silent repeat status rather than a
-   navigation message. A red light is urgent but never actionable: it is a
+1. new urgent guidance (a red-light prompt, a near obstacle) that has not been
+   suppressed as a repeat. A red light is urgent but never actionable: it is a
    prompt, not a crossing decision;
-2. an uncertainty status about a hazard: a traffic light or obstacle below the
+2. a suppressed repeat of urgent guidance: while a red light or near obstacle
+   stays in view inside its cooldown window, it yields to a new urgent prompt
+   but still outputs the silent repeat status rather than an uncertainty status
+   or navigation message;
+3. an uncertainty status about a hazard: a traffic light or obstacle below the
    confidence gate or with an invalid confidence score, a traffic light in an
    unknown state, or an obstacle with an invalid distance;
-3. other actionable guidance (navigation messages such as a crosswalk or a far
+4. other actionable guidance (navigation messages such as a crosswalk or a far
    obstacle);
-4. every other non-actionable status.
+5. every other non-actionable status.
 
-Ties go to the higher-confidence observation. An uncertain traffic light
-therefore is never dropped in favour of a navigation message.
+Ties within each step go to the higher-confidence observation. An uncertain
+traffic light therefore is never dropped in favour of a navigation message.
 
 Selection does not rewrite messages: low confidence, unknown signals, and green
 lights stay whatever the engine already returns. Every observation is evaluated
@@ -111,13 +113,13 @@ def select_guidance(
         if assessment.key in URGENT_KEYS:
             band = 0
         elif guidance.suppressed and assessment.repeat_of in URGENT_KEYS:
-            band = 0
+            band = 1  # yields to new urgent, still beats lower bands
         elif item.kind in HAZARD_KINDS and assessment.key in UNCERTAINTY_KEYS:
-            band = 1
-        elif guidance.actionable:
             band = 2
-        else:
+        elif guidance.actionable:
             band = 3
+        else:
+            band = 4
         return (band, -_sortable_confidence(item.confidence))
 
     chosen, assessment = min(assessed, key=sort_key)
