@@ -55,10 +55,10 @@ These describe the prompt a person would get.
 
 | Counter | Definition |
 |---|---|
-| False positive | Actionable guidance when the label says not actionable, or an actionable prompt whose category or lamp state is not the labeled one. |
-| Miss | The label says actionable, and the result is not that actionable prompt. |
-| True positive | Actionable guidance whose category and lamp state match the label. |
-| True negative | Not actionable, and the label agrees. A suppressed repeat is counted here as well. |
+| False positive | A delivered prompt when the label expects none, or a delivered prompt of the wrong kind (actionable where an urgent prompt was labeled, or the reverse), or whose category or lamp state is not the labeled one. |
+| Miss | The label expects actionable guidance or an urgent prompt, and no prompt of that kind was delivered. |
+| True positive | Delivered guidance of the labeled kind — actionable, or an urgent prompt that is not a command (a red light) — whose category and lamp state match the label. |
+| True negative | Nothing delivered, and the label agrees. A suppressed repeat is counted here as well. |
 | Suppression failure | The label expected the cooldown sentence, perception still matched, and the message was neither actionable nor the suppression sentence. |
 
 A green lamp that is recognized and then refused is a true negative, not a miss. The rule withholds a crossing instruction on purpose.
@@ -94,7 +94,7 @@ That number moves with the host, the OpenCV build, and cache warmth. It is not a
 
 ### Message frequency
 
-`actionable_messages` is how many results had `actionable=true`. `suppressed_repeats` is how many results used the engine sentence for a repeated prompt (`repeated prompt suppressed`). `other_non_actionable` is everything else. The three add up to the frame count.
+`actionable_messages` is how many results had `actionable=true`. `urgent_prompts` is how many results were urgent prompts that are not commands (a red light: `level=urgent`, `actionable=false`, not suppressed). `suppressed_repeats` is how many results used the engine sentence for a repeated prompt (`repeated prompt suppressed`). `other_non_actionable` is the frame count minus actionable messages and suppressed repeats, so it includes the urgent prompts. On this pack that is 0 actionable, 5 urgent prompts, 1 suppressed repeat, and 13 other non-actionable.
 
 The clock is the frame's `t_seconds` inside that clip. The red-repeat clip is three red lamps at 0.0 s, 1.0 s, and 3.0 s: one prompt, one suppression, one prompt again. Speech de-duplication in `iter_guidance` is a second layer and is not scored, because this command does not enable TTS.
 
@@ -114,7 +114,8 @@ The clock is the frame's `t_seconds` inside that clip. The red-repeat clip is th
 | Perception matches | 9 |
 | Perception true negatives | 4 |
 | Weak spurious | 1 (the red square) |
-| Actionable messages | 5 |
+| Actionable messages | 0 |
+| Urgent prompts | 5 (red lamps; never actionable) |
 | Suppressed repeats | 1 |
 
 Clear radius-36 lamps score about 0.873 under OpenCV 4.14. The test allows ±0.03. The red square scores about 0.446, under 0.70, with a tolerance of ±0.05. Those bands are detector scores, not guidance thresholds.
@@ -125,7 +126,7 @@ Changing a count on purpose means updating `expected_summary` in the same change
 
 1. Add a clip to `quietframe/eval/fixtures/perception_v1.json`. Keep `schema_version` at 1.
 2. Give it a stable `id` and one or more frames. Each frame needs `t_seconds` (non-decreasing within the clip), a `generate` object, and `expect`.
-3. `expect` has `category` (`null`, `traffic_light`, `obstacle`, or `crosswalk`), `traffic_light_state` (`null`, `red`, `green`, or `unknown`), and `actionable` (`true` or `false`). Use `repeat_suppressed: true` only when the frame should hit the cooldown sentence. An actionable frame needs a category. An empty scene uses nulls and `actionable: false`.
+3. `expect` has `category` (`null`, `traffic_light`, `obstacle`, or `crosswalk`), `traffic_light_state` (`null`, `red`, `green`, or `unknown`), and `actionable` (`true` or `false`). A red lamp is `category: traffic_light`, `traffic_light_state: red`, `actionable: false`, `urgent_prompt: true` — traffic lights are never actionable, and the harness refuses that label. `urgent_prompt` needs a category and excludes `actionable` and `repeat_suppressed`. Use `repeat_suppressed: true` only when the frame should hit the cooldown sentence. An actionable frame needs a category. An empty scene uses nulls and `actionable: false`.
 4. `generate.kind` must be one of `blank`, `lamp`, `red_square`, `conflicting_lamps`, or `column`. A lamp takes `color_bgr` as three integers and an optional `radius` and `center`. Stay on the 240×320 canvas used by `draw_lamp`. Do not point `generate` at a video or a photo.
 5. Run `python -m quietframe.eval --no-strict`, read the new row, and update `expected_summary` so the lock matches the behavior you intend.
 6. Extend `tests/test_perception_eval.py` if the new clip is meant to hold a particular case, not only a total.
