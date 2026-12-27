@@ -267,3 +267,64 @@ def test_an_all_invalid_frame_returns_the_invalid_reading_status():
     guidance, _chosen = select_guidance(GuidanceEngine(), observations, now=0)
     assert not guidance.actionable
     assert guidance.message == MESSAGES["invalid_confidence"]
+
+
+def _fake_capture_cv(frames):
+    remaining = list(frames)
+
+    class FakeCapture:
+        def isOpened(self):
+            return True
+
+        def read(self):
+            if not remaining:
+                return False, None
+            return True, remaining.pop(0)
+
+        def release(self):
+            return None
+
+    class FakeCv:
+        def VideoCapture(self, _source):
+            return FakeCapture()
+
+    return FakeCv()
+
+
+@pytest.mark.parametrize("frames", [[], [object()]])
+def test_dead_camera_is_an_error_not_a_normal_finish(monkeypatch, frames):
+    monkeypatch.setattr("quietframe.live._require_cv2", lambda: _fake_capture_cv(frames))
+    with pytest.raises(RuntimeError, match="Camera 0 stopped"):
+        list(iterate_source("0", stride=1))
+
+
+def test_video_that_ends_normally_is_not_an_error(tmp_path, monkeypatch):
+    video = tmp_path / "clip.mp4"
+    video.write_bytes(b"placeholder")
+    frame = object()
+    monkeypatch.setattr("quietframe.live._require_cv2", lambda: _fake_capture_cv([frame]))
+    assert list(iterate_source(str(video), stride=1)) == [frame]
+
+
+def test_video_with_no_readable_frames_is_an_error(tmp_path, monkeypatch):
+    video = tmp_path / "clip.mp4"
+    video.write_bytes(b"placeholder")
+    monkeypatch.setattr("quietframe.live._require_cv2", lambda: _fake_capture_cv([]))
+    with pytest.raises(RuntimeError, match="No readable frames"):
+        list(iterate_source(str(video), stride=1))
+
+
+@pytest.mark.parametrize(
+    ("locale", "sentence"),
+    [("zh-CN", "摄像头已停止。"), ("en", "The camera stopped.")],
+)
+def test_dead_camera_speaks_camera_stopped(monkeypatch, capsys, locale, sentence):
+    sink = CollectingSpeech()
+    monkeypatch.setattr("quietframe.live._require_cv2", lambda: _fake_capture_cv([]))
+    monkeypatch.setattr("quietframe.live.resolve_speech", lambda *a, **k: sink)
+    monkeypatch.setattr(
+        "quietframe.vision.LocalVisionAdapter", lambda *a, **k: ScriptedAdapter([])
+    )
+    assert main(["--source", "0", "--locale", locale, "--stride", "1"]) == 1
+    assert sink.lines == [sentence]
+    assert "Camera 0 stopped" in capsys.readouterr().err

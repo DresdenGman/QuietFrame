@@ -12,11 +12,15 @@ from pathlib import Path
 from time import monotonic
 
 from .config import load_settings
-from .guidance import GuidanceEngine, resolve_locale
+from .guidance import GuidanceEngine, messages_for, resolve_locale
 from .pipeline import iter_guidance
 from .speech import PriorityAnnouncer, SpeechDependencyError, resolve_speech
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
+
+
+class CameraStoppedError(RuntimeError):
+    """A webcam opened but stopped sending frames."""
 
 
 def _require_cv2():
@@ -70,6 +74,13 @@ def _capture_frames(source, *, stride: int, max_frames: int):
         while max_frames <= 0 or produced < max_frames:
             ok, frame = capture.read()
             if not ok:
+                if isinstance(source, int):
+                    raise CameraStoppedError(
+                        f"Camera {source} stopped sending frames. "
+                        "Check that the webcam is still connected and not in use by another app."
+                    )
+                if index == 0:
+                    raise RuntimeError(f"No readable frames in video {source}.")
                 break
             if index % stride == 0:
                 yield frame
@@ -166,6 +177,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     except (FileNotFoundError, RuntimeError, ValueError) as error:
         print(error, file=sys.stderr)
+        if announcer is not None and isinstance(error, CameraStoppedError):
+            announcer.announce(messages_for(locale)["camera_stopped"], urgent=True)
+            announcer.wait_idle(timeout=10)
         return 1
     finally:
         if announcer is not None:

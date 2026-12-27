@@ -50,6 +50,7 @@ MESSAGES_BY_LOCALE: dict[str, dict[str, str]] = {
         "unsupported": "无法提示。",
         "suppressed": "重复已省略。",
         "no_observation": "未看清。",
+        "camera_stopped": "摄像头已停止。",
     },
     "en": {
         "invalid_confidence": "Invalid reading.",
@@ -64,6 +65,7 @@ MESSAGES_BY_LOCALE: dict[str, dict[str, str]] = {
         "unsupported": "No prompt.",
         "suppressed": "Repeat suppressed.",
         "no_observation": "Nothing clear.",
+        "camera_stopped": "The camera stopped.",
     },
 }
 
