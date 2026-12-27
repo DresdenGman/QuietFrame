@@ -30,6 +30,23 @@ test.describe("showcase pages", () => {
     });
   }
 
+  test("timeline follows citation links, including on the same day", async ({ page }) => {
+    await page.goto("/day/2026-04-18?t=1776550800000&focus=utt_01JRQ4H8ZE0000000000000001");
+    const playhead = page.getByTestId("playhead");
+    await expect(playhead).toContainText("15:20");
+    const transcript = page.getByRole("button", { name: /the base has four screws/ });
+    await expect(transcript).toHaveAttribute("data-current", "true");
+    await transcript.click();
+    await expect(playhead).toContainText("07:05");
+
+    for (const query of ["?t=invalid", "?t=1776582000000", "?"]) {
+      await page.evaluate(() => history.pushState(null, "", "?t=1776554400000"));
+      await expect(playhead).toContainText("16:20");
+      await page.evaluate((url) => history.pushState(null, "", url), query);
+      await expect(playhead).toContainText("07:00");
+    }
+  });
+
   test("English, ask, timeline keys, and pause", async ({ page }) => {
     await page.goto("/day/2026-04-18/summary");
     await expect(page.getByText("Uncertain").first()).toBeVisible();
