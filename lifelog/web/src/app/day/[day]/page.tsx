@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArchiveDay } from "@/components/archive-day";
-import { TimelineView } from "@/components/timeline-view";
+import { LinkedTimeline } from "@/components/timeline-view";
 import { getClient } from "@/lib/api/client";
 import { ShowcaseNotFound } from "@/lib/api/load";
 import { showcase } from "@/lib/api/showcase";
@@ -37,7 +37,7 @@ export default async function TimelinePage({
       client.listSegments(day, locale),
     ]);
     return (
-      <TimelineView
+      <LinkedTimeline
         timeline={timeline}
         frames={frames.frames}
         utterances={utterances.utterances}

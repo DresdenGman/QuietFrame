@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { FrameDetail, Locale, Segment, Timeline, Utterance } from "@/lib/api/schemas";
 import { DayNav } from "@/components/day-nav";
 import { FramePlate, UncertainBadge } from "@/components/media";
@@ -25,6 +25,32 @@ function nearestFrame(frames: FrameDetail[], time: number): FrameDetail | null {
   return best;
 }
 
+type TimelineProps = {
+  timeline: Timeline;
+  frames: FrameDetail[];
+  utterances: Utterance[];
+  segments: Segment[];
+  locale: Locale;
+};
+
+export function LinkedTimeline(props: TimelineProps) {
+  return (
+    <Suspense fallback={<TimelineView {...props} />}>
+      <TimelineFromQuery {...props} />
+    </Suspense>
+  );
+}
+
+function TimelineFromQuery(props: TimelineProps) {
+  const query = useSearchParams();
+  const time = Number(query.get("t"));
+  const start = midnightMs(props.timeline.day);
+  const initialT = Number.isSafeInteger(time) && time >= start && time < start + 86_400_000 ? time : undefined;
+
+  // The playhead owns its state, so a new citation on this day needs a fresh start.
+  return <TimelineView key={initialT} {...props} initialT={initialT} focusId={query.get("focus") ?? undefined} />;
+}
+
 export function TimelineView({
   timeline,
   frames,
@@ -33,12 +59,7 @@ export function TimelineView({
   locale,
   initialT,
   focusId,
-}: {
-  timeline: Timeline;
-  frames: FrameDetail[];
-  utterances: Utterance[];
-  segments: Segment[];
-  locale: Locale;
+}: TimelineProps & {
   initialT?: number;
   focusId?: string;
 }) {
