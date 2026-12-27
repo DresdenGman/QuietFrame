@@ -49,7 +49,9 @@ python -m pip install -e '.[nfc]'        # nfcpy
 QUIETFRAME_TTS=pyttsx3 quietframe-tactile --reader usb
 ```
 
-`--reader` takes any device string nfcpy accepts (`usb`, `usb:072f:2200`, …); see the nfcpy documentation for the readers it supports and the operating-system setup they need. Every sentence is also printed. Ctrl-C stops; `--stop-after SECONDS` stops on its own. Exit codes: 0 done, 1 not a known plate, 2 missing nfcpy or speech dependency, 3 no reader found.
+`--reader` takes any device string nfcpy accepts (`usb`, `usb:072f:2200`, …); see the nfcpy documentation for the readers it supports and the operating-system setup they need. Every sentence is also printed. Ctrl-C stops; `--stop-after SECONDS` stops on its own. The command exits with 0 on success, 1 for an unknown plate, 2 for invalid settings or a missing dependency, and 3 if no reader is found.
+
+The CLI reads `QUIETFRAME_TTS` from the environment or `.env`, just like the service. Speech is off by default. With `edge`, the CLI sends the tour sentences to Microsoft's speech service and requests an English voice regardless of the guidance language. `--list` skips speech setup and configuration checks.
 
 Without a reader:
 

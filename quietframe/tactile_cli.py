@@ -15,10 +15,10 @@ from __future__ import annotations
 
 import argparse
 import math
-import os
 import sys
 from time import monotonic
 
+from .config import load_settings
 from .speech import SpeechDependencyError, resolve_speech
 from .tactile import Atlas, BundleError, TourPlayer, read_payload
 
@@ -128,7 +128,8 @@ def main(argv: list[str] | None = None, out=sys.stdout, err=sys.stderr, sink=Non
 
     if sink is None:
         try:
-            sink = resolve_speech(os.getenv("QUIETFRAME_TTS", "none"))
+            settings = load_settings()
+            sink = resolve_speech(settings.tts, locale="en")
         except (SpeechDependencyError, ValueError) as error:
             print(str(error), file=err)
             return EXIT_DEPENDENCY
