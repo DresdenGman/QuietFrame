@@ -32,7 +32,7 @@
   "clips": [
     {
       "id": "red-lamp-center",
-      "description": "One saturated red disc. The heuristic should see a red lamp and the engine should give the actionable stop prompt.",
+      "description": "One saturated red disc. The heuristic should see a red lamp and the engine should give the urgent stop prompt (non-actionable).",
       "frames": [
         {
           "t_seconds": 0.0,

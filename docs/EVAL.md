@@ -55,11 +55,11 @@ These describe the prompt a person would get.
 
 | Counter | Definition |
 |---|---|
-| False positive | Actionable guidance when the label says not actionable, or an actionable prompt whose category or lamp state is not the labeled one. |
-| Miss | The label says actionable, and the result is not that actionable prompt. |
-| True positive | Actionable guidance whose category and lamp state match the label. |
-| True negative | Not actionable, and the label agrees. A suppressed repeat is counted here as well. |
-| Suppression failure | The label expected the cooldown sentence, perception still matched, and the message was neither actionable nor the suppression sentence. |
+| False positive | Actionable guidance or an urgent prompt when the label expects neither, or a prompt whose category or lamp state is not the labeled one. |
+| Miss | The label says actionable or `urgent_prompt: true`, and the result is not that matching prompt. |
+| True positive | Actionable guidance or an urgent prompt whose category and lamp state match the label. |
+| True negative | Neither actionable nor urgent, and the label agrees. A suppressed repeat is counted here as well. |
+| Suppression failure | The label expected the cooldown sentence, perception still matched, and the message was neither actionable, urgent, nor the suppression sentence. |
 
 A green lamp that is recognized and then refused is a true negative, not a miss. The rule withholds a crossing instruction on purpose.
 
@@ -114,7 +114,7 @@ The clock is the frame's `t_seconds` inside that clip. The red-repeat clip is th
 | Perception matches | 9 |
 | Perception true negatives | 4 |
 | Weak spurious | 1 (the red square) |
-| Actionable messages | 5 |
+| Actionable messages | 0 |
 | Suppressed repeats | 1 |
 
 Clear radius-36 lamps score about 0.873 under OpenCV 4.14. The test allows ±0.03. The red square scores about 0.446, under 0.70, with a tolerance of ±0.05. Those bands are detector scores, not guidance thresholds.
@@ -125,7 +125,23 @@ Changing a count on purpose means updating `expected_summary` in the same change
 
 1. Add a clip to `quietframe/eval/fixtures/perception_v1.json`. Keep `schema_version` at 1.
 2. Give it a stable `id` and one or more frames. Each frame needs `t_seconds` (non-decreasing within the clip), a `generate` object, and `expect`.
-3. `expect` has `category` (`null`, `traffic_light`, `obstacle`, or `crosswalk`), `traffic_light_state` (`null`, `red`, `green`, or `unknown`), and `actionable` (`true` or `false`). Use `repeat_suppressed: true` only when the frame should hit the cooldown sentence. An actionable frame needs a category. An empty scene uses nulls and `actionable: false`.
+3. `expect` has `category` (`null`, `traffic_light`, `obstacle`, or `crosswalk`), `traffic_light_state` (`null`, `red`, `green`, or `unknown`), `actionable` (`true` or `false`), and optional `urgent_prompt` (`true` or `false`). Traffic lights are never actionable: label a red light with `actionable: false` and `urgent_prompt: true`. Use `repeat_suppressed: true` only when the frame should hit the cooldown sentence. An actionable or urgent frame needs a category. An empty scene uses nulls and `actionable: false`.
+
+Example red-lamp clip:
+
+```json
+{
+  "id": "my-red-lamp",
+  "description": "One saturated red disc scored as an urgent stop prompt.",
+  "frames": [
+    {
+      "t_seconds": 0.0,
+      "generate": {"kind": "lamp", "color_bgr": [0, 0, 220], "radius": 36},
+      "expect": {"category": "traffic_light", "traffic_light_state": "red", "actionable": false, "urgent_prompt": true}
+    }
+  ]
+}
+```
 4. `generate.kind` must be one of `blank`, `lamp`, `red_square`, `conflicting_lamps`, or `column`. A lamp takes `color_bgr` as three integers and an optional `radius` and `center`. Stay on the 240×320 canvas used by `draw_lamp`. Do not point `generate` at a video or a photo.
 5. Run `python -m quietframe.eval --no-strict`, read the new row, and update `expected_summary` so the lock matches the behavior you intend.
 6. Extend `tests/test_perception_eval.py` if the new clip is meant to hold a particular case, not only a total.

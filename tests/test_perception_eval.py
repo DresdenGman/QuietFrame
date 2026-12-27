@@ -47,6 +47,29 @@ def test_packaged_fixture_is_versioned_and_valid():
     assert packaged_fixture_path().is_file()
 
 
+def test_eval_doc_locked_table_matches_fixture_summary():
+    from pathlib import Path
+
+    doc = (Path(__file__).resolve().parent.parent / "docs" / "EVAL.md").read_text(encoding="utf-8")
+    expected = load_manifest()["expected_summary"]
+    rows = {
+        "Frames / clips": f'{expected["frames"]} / {expected["clips"]}',
+        "Guidance false positives": str(expected["guidance_false_positives"]),
+        "Guidance misses": str(expected["guidance_misses"]),
+        "Guidance true positives": str(expected["guidance_true_positives"]),
+        "Guidance true negatives": f'{expected["guidance_true_negatives"]} (includes {expected["suppressed_repeats"]} suppressed repeat)',
+        "Perception false positives": str(expected["perception_false_positives"]),
+        "Perception misses": str(expected["perception_misses"]),
+        "Perception matches": str(expected["perception_matches"]),
+        "Perception true negatives": str(expected["perception_true_negatives"]),
+        "Weak spurious": f'{expected["perception_weak_spurious"]} (the red square)',
+        "Actionable messages": str(expected["actionable_messages"]),
+        "Suppressed repeats": str(expected["suppressed_repeats"]),
+    }
+    for label, value in rows.items():
+        assert f"| {label} | {value} |" in doc, f"docs/EVAL.md out of sync for {label}: expected {value}"
+
+
 def test_labels_reject_an_actionable_prompt_with_no_category():
     manifest = deepcopy(load_manifest())
     manifest["clips"][0]["frames"][0]["expect"] = {
