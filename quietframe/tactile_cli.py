@@ -5,8 +5,9 @@
     quietframe-tactile --payload 91014d55...          # NDEF hex, tour URL, or plate id
     quietframe-tactile --reader usb --stop-after 600  # needs: pip install -e '.[nfc]'
 
-Speech follows QUIETFRAME_TTS (none, edge, or pyttsx3); every sentence is also
-printed. A USB reader is read with nfcpy. The tag's UID is never read.
+Speech follows QUIETFRAME_TTS (none, edge, or pyttsx3) from the environment or
+.env, and always uses an English voice; every sentence is also printed. A USB
+reader is read with nfcpy. The tag's UID is never read.
 
 For a desk, not for walking. Not tried with a real tag, reader, or student.
 """
@@ -15,10 +16,10 @@ from __future__ import annotations
 
 import argparse
 import math
-import os
 import sys
 from time import monotonic
 
+from .config import load_settings
 from .speech import SpeechDependencyError, resolve_speech
 from .tactile import Atlas, BundleError, TourPlayer, read_payload
 
@@ -128,7 +129,10 @@ def main(argv: list[str] | None = None, out=sys.stdout, err=sys.stderr, sink=Non
 
     if sink is None:
         try:
-            sink = resolve_speech(os.getenv("QUIETFRAME_TTS", "none"))
+            settings = load_settings()
+            # The bundled tours are English, so ask for the English voice
+            # whatever the guidance locale setting is.
+            sink = resolve_speech(settings.tts, locale="en")
         except (SpeechDependencyError, ValueError) as error:
             print(str(error), file=err)
             return EXIT_DEPENDENCY

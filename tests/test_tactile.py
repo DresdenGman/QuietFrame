@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 import random
 import shutil
 import subprocess
@@ -13,6 +14,7 @@ import sys
 import threading
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import pytest
 from fastapi.testclient import TestClient
@@ -480,6 +482,100 @@ def test_cli_rejects_invalid_or_misplaced_stop_after(capsys):
         assert "--reader" in capsys.readouterr().err.lower()
 
     assert opened == []
+
+
+def _clean_tts_env(monkeypatch) -> None:
+    for name in (
+        "QUIETFRAME_TTS",
+        "AIGLASSES_TTS",
+        "QUIETFRAME_LOCALE",
+        "AIGLASSES_LOCALE",
+        "QUIETFRAME_MODE",
+        "AIGLASSES_MODE",
+        "DEVICE_INGEST_TOKEN",
+    ):
+        monkeypatch.delenv(name, raising=False)
+
+
+def _fake_edge_speech(monkeypatch) -> list[str]:
+    seen: list[str] = []
+
+    class FakeEdgeSpeech:
+        def __init__(self, voice=None, **kwargs) -> None:
+            seen.append(voice)
+            self.enabled = True
+
+        def speak(self, text: str) -> None:
+            pass
+
+    monkeypatch.setattr("quietframe.speech.EdgeSpeech", FakeEdgeSpeech)
+    monkeypatch.setattr("quietframe.speech.edge_tts_available", lambda: True)
+    return seen
+
+
+def test_cli_uses_english_voice_whatever_the_locale(monkeypatch, tmp_path):
+    _clean_tts_env(monkeypatch)
+    monkeypatch.chdir(tmp_path)
+    seen = _fake_edge_speech(monkeypatch)
+    monkeypatch.setenv("QUIETFRAME_TTS", "edge")
+    monkeypatch.setenv("QUIETFRAME_LOCALE", "zh-CN")
+
+    assert cli_main(["--plate", "linear"], out=io.StringIO()) == 0
+    assert seen and set(seen) == {"en-US-AriaNeural"}
+
+
+def test_cli_reads_tts_from_dotenv(monkeypatch, tmp_path):
+    from dotenv import load_dotenv as real_load_dotenv
+
+    _clean_tts_env(monkeypatch)
+    dotenv_path = tmp_path / ".env"
+    dotenv_path.write_text("QUIETFRAME_TTS=edge\n", encoding="utf-8")
+    # Point the loader at the test .env so the test never touches the repository root.
+    monkeypatch.setattr("quietframe.config.load_dotenv", lambda: real_load_dotenv(dotenv_path))
+    seen = _fake_edge_speech(monkeypatch)
+
+    with patch.dict(os.environ):
+        assert cli_main(["--plate", "linear"], out=io.StringIO()) == 0
+    assert seen and set(seen) == {"en-US-AriaNeural"}
+
+
+def test_cli_reads_legacy_aiglasses_tts(monkeypatch, tmp_path):
+    _clean_tts_env(monkeypatch)
+    monkeypatch.chdir(tmp_path)
+    seen = _fake_edge_speech(monkeypatch)
+    monkeypatch.setenv("AIGLASSES_TTS", "edge")
+
+    with pytest.warns(DeprecationWarning, match="AIGLASSES_TTS"):
+        assert cli_main(["--plate", "linear"], out=io.StringIO()) == 0
+    assert seen and set(seen) == {"en-US-AriaNeural"}
+
+
+def test_cli_invalid_voice_prints_one_line_and_list_still_works(monkeypatch, tmp_path):
+    _clean_tts_env(monkeypatch)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("QUIETFRAME_TTS", "cloud")
+
+    err = io.StringIO()
+    assert cli_main(["--plate", "linear"], out=io.StringIO(), err=err) == 2
+    lines = err.getvalue().splitlines()
+    assert len(lines) == 1
+    assert "QUIETFRAME_TTS" in lines[0]
+    assert "Traceback" not in err.getvalue()
+
+    out = io.StringIO()
+    assert cli_main(["--list"], out=out, err=io.StringIO()) == 0
+    assert "linear" in out.getvalue()
+
+
+def test_cli_bad_unrelated_setting_prints_one_line(monkeypatch, tmp_path):
+    _clean_tts_env(monkeypatch)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("QUIETFRAME_MODE", "hardware")
+
+    err = io.StringIO()
+    assert cli_main(["--plate", "linear"], out=io.StringIO(), err=err) == 2
+    assert len(err.getvalue().splitlines()) == 1
+    assert "DEVICE_INGEST_TOKEN" in err.getvalue()
 
 
 # ---------- D9, D11: boundaries and docs ----------
