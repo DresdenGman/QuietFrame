@@ -43,6 +43,22 @@ def test_replay_cli_valid_input_output_unchanged(capsys):
     assert captured.out == json.dumps(replay_events(DEMO_EVENTS), ensure_ascii=False, indent=2) + "\n"
 
 
+@pytest.mark.parametrize("locale,message", [("en", "Red light."), ("zh-CN", "红灯。")])
+def test_replay_cli_speaks_the_configured_locale(monkeypatch, capsys, locale, message):
+    monkeypatch.setenv("QUIETFRAME_LOCALE", locale)
+    assert main([str(DEMO_EVENTS)]) == 0
+    assert json.loads(capsys.readouterr().out)[0]["message"] == message
+
+
+def test_replay_cli_unknown_locale_prints_single_stderr_line(monkeypatch, capsys):
+    monkeypatch.setenv("QUIETFRAME_LOCALE", "fr")
+    code = main([str(DEMO_EVENTS)])
+    captured = capsys.readouterr()
+    assert code == 2
+    assert captured.out == ""
+    assert captured.err == "QUIETFRAME_LOCALE must be 'zh-CN' or 'en'\n"
+
+
 def test_replay_cli_missing_file_prints_single_stderr_line(tmp_path, capsys):
     missing = tmp_path / "missing.jsonl"
     code = main([str(missing)])

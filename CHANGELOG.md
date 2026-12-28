@@ -5,6 +5,9 @@ changes since the last release.
 
 ## Unreleased — Stop the bleeding (2026-12-12)
 
+- `quietframe.replay` prints guidance in the language set by `QUIETFRAME_LOCALE`.
+  It used to answer in Chinese whatever the setting. A bad setting is reported in
+  one line with exit code 2, as in `quietframe.live`.
 - When several hazards are in view, one that has not been announced yet is now
   spoken even if an equally urgent one was announced just before and is still in
   view. The silent repeat used to win when its confidence was higher.
