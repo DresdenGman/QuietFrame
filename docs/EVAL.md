@@ -94,7 +94,7 @@ That number moves with the host, the OpenCV build, and cache warmth. It is not a
 
 ### Message frequency
 
-`actionable_messages` is how many results had `actionable=true`. `suppressed_repeats` is how many results used the engine sentence for a repeated prompt (`repeated prompt suppressed`). `other_non_actionable` is everything else. The three add up to the frame count.
+`actionable_messages` is how many results had `actionable=true`. `urgent_prompts` is how many results were urgent prompts that are not commands (a red light: `level=urgent`, `actionable=false`, not suppressed). `suppressed_repeats` is how many results used the engine sentence for a repeated prompt (`repeated prompt suppressed`). `other_non_actionable` is the frame count minus actionable messages and suppressed repeats, so it includes the urgent prompts. On this pack that is 0 actionable, 5 urgent prompts, 1 suppressed repeat, and 13 other non-actionable.
 
 The clock is the frame's `t_seconds` inside that clip. The red-repeat clip is three red lamps at 0.0 s, 1.0 s, and 3.0 s: one prompt, one suppression, one prompt again. Speech de-duplication in `iter_guidance` is a second layer and is not scored, because this command does not enable TTS.
 
@@ -115,6 +115,7 @@ The clock is the frame's `t_seconds` inside that clip. The red-repeat clip is th
 | Perception true negatives | 4 |
 | Weak spurious | 1 (the red square) |
 | Actionable messages | 0 |
+| Urgent prompts | 5 (red lamps; never actionable) |
 | Suppressed repeats | 1 |
 
 Clear radius-36 lamps score about 0.873 under OpenCV 4.14. The test allows ±0.03. The red square scores about 0.446, under 0.70, with a tolerance of ±0.05. Those bands are detector scores, not guidance thresholds.
