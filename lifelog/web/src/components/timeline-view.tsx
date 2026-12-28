@@ -107,8 +107,9 @@ export function TimelineView({
         setTime(ordered[ordered.length - 1]?.ts_ms ?? midnight + 86_400_000 - 1);
       } else if (event.key === "j" || event.key === "J" || event.key === "k" || event.key === "K") {
         event.preventDefault();
-        const at = segments.findIndex((item) => time >= item.start_ms && time < item.end_ms);
-        const next = segments[at + (event.key.toLowerCase() === "k" ? 1 : -1)];
+        const next = event.key.toLowerCase() === "k"
+          ? segments.find((item) => item.start_ms > time)
+          : segments.findLast((item) => item.end_ms <= time);
         if (next) setTime(next.start_ms);
       } else if (event.key === "/") {
         event.preventDefault();
