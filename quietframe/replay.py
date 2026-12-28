@@ -6,6 +6,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
+from .config import load_settings
 from .guidance import GuidanceEngine, Observation
 
 
@@ -40,7 +41,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("events", type=Path, help="Path to a JSONL observation file")
     args = parser.parse_args(argv)
     try:
-        results = replay_events(args.events)
+        settings = load_settings()
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 2
+    try:
+        results = replay_events(args.events, GuidanceEngine(cooldown_seconds=0, locale=settings.locale))
     except FileNotFoundError:
         print(f"Could not read {args.events}: file not found", file=sys.stderr)
         return 1
