@@ -50,6 +50,44 @@ test.describe("showcase pages", () => {
     }
   });
 
+  test("J and K move to the neighboring segments from a pause", async ({ page }) => {
+    await page.goto("/day/2026-04-18");
+    const playhead = page.getByTestId("playhead");
+    const pause = page.getByRole("button", { name: /Paused 12:30/ });
+    await pause.click();
+    await expect(playhead).toContainText("12:30");
+    await page.keyboard.press("k");
+    await expect(playhead).toContainText("13:00");
+    await page.keyboard.press("j");
+    await expect(playhead).toContainText("11:30");
+    await pause.click();
+    await page.keyboard.press("j");
+    await expect(playhead).toContainText("11:30");
+    await page.keyboard.press("k");
+    await expect(playhead).toContainText("13:00");
+  });
+
+  test("segment shortcuts do not wrap outside the recorded stretches", async ({ page }) => {
+    await page.goto("/day/2026-04-18");
+    const playhead = page.getByTestId("playhead");
+    const slider = page.getByRole("slider", { name: "Time of day" });
+    await slider.press("End");
+    await expect(playhead).toContainText("23:59");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("k");
+    await expect(playhead).toContainText("23:59");
+    await page.keyboard.press("j");
+    await expect(playhead).toContainText("19:05");
+
+    await slider.press("Home");
+    await expect(playhead).toContainText("00:00");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("j");
+    await expect(playhead).toContainText("00:00");
+    await page.keyboard.press("k");
+    await expect(playhead).toContainText("07:00");
+  });
+
   test("English, ask, timeline keys, and pause", async ({ page }) => {
     await page.goto("/day/2026-04-18/summary");
     await expect(page.getByText("Uncertain").first()).toBeVisible();
