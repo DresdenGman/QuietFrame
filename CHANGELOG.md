@@ -5,6 +5,9 @@ changes since the last release.
 
 ## Unreleased — Stop the bleeding (2026-12-12)
 
+- YOLOX scores just below the 0.70 gate, from 0.6995, are now reported as
+  uncertain. They used to be rounded up to 0.70 before the check and were spoken
+  as a prompt.
 - `quietframe.replay` prints guidance in the language set by `QUIETFRAME_LOCALE`.
   It used to answer in Chinese whatever the setting. A bad setting is reported in
   one line with exit code 2, as in `quietframe.live`.
