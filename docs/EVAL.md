@@ -149,6 +149,19 @@ Example red-lamp clip:
 
 Do not add a clip that needs YOLOX weights, a network fetch, or a picture of a person. A positive obstacle or crosswalk label does not belong in v1: this detector does not see those categories, and the harness must not invent a distance to force the near-obstacle rule.
 
+## Speech latency per backend
+
+`scripts/benchmark_speech.py` times each speech backend (`none`, `edge`, `pyttsx3`, `piper`) over every zh-CN guidance sentence and prints the median and p95 in milliseconds. The timer uses `time.perf_counter` and runs from the `speak` call until audio would start: for `edge` and `piper` when the finished clip reaches the player (the clip is not played), for `pyttsx3` at its `started-utterance` event (it speaks aloud), and for `none` when `speak` returns.
+
+```bash
+python scripts/benchmark_speech.py --fake   # offline check of the script itself
+python scripts/benchmark_speech.py          # every installed backend, three passes
+```
+
+`--fake` uses fake synthesizers on a fake clock, so its output is fixed and is not a measurement. A backend that is not installed prints `skipped` with its install hint, and the run still exits 0. `edge` sends each sentence to Microsoft's online service, so its numbers include the network. `piper` needs `QUIETFRAME_PIPER_MODEL` set to a local voice, and its first prompt includes loading that voice.
+
+No real-machine numbers are committed here. Paste the table into [issue #89](https://github.com/DresdenGman/QuietFrame/issues/89) with the OS, CPU, network, `--repeat` value, and backend versions, so the offline voice choice rests on measurements.
+
 ## Honesty limits
 
 - The scenes are drawings of discs, a square, and a gray bar. They do not look like a street, a signal housing, or a pedestrian.
