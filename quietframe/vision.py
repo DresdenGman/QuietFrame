@@ -10,7 +10,7 @@ guidance threshold stay non-actionable, and this module never invents a range.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import isfinite, pi
+from math import floor, isfinite, pi
 from pathlib import Path
 
 from .guidance import Observation
@@ -131,7 +131,8 @@ def _usable_confidence(value: float) -> float:
         return 0.0
     if not isfinite(number) or number < 0 or number > 1:
         return 0.0
-    return round(number, 3)
+    # Round down: rounding up would lift a score just below the gate over it.
+    return floor(number * 1000) / 1000
 
 
 def decode_image(frame: bytes):

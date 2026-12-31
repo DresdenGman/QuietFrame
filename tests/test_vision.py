@@ -50,6 +50,23 @@ def test_oversized_integer_confidence_becomes_zero_on_both_paths():
         assert all(not GuidanceEngine().assess(item, now=0).actionable for item in observations)
 
 
+@pytest.mark.parametrize("score", [0.6995, 0.6996, 0.69999])
+def test_rounding_does_not_lift_a_score_over_the_confidence_gate(score):
+    observations = map_detections_to_observations([
+        Detection("person", score),
+        Detection("traffic light", score, light_state="red"),
+    ])
+    for item in observations:
+        result = GuidanceEngine().assess(item, now=0)
+        assert not result.actionable
+        assert result.message == MESSAGES["low_confidence"]
+
+
+def test_a_score_at_the_confidence_gate_is_spoken():
+    observation, = map_detections_to_observations([Detection("person", 0.7)])
+    assert GuidanceEngine().assess(observation, now=0).actionable
+
+
 def test_malformed_scores_do_not_crash_the_color_crop_path():
     require_opencv()
     import numpy as np
