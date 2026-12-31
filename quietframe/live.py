@@ -14,7 +14,7 @@ from time import monotonic
 from .config import load_settings
 from .guidance import GuidanceEngine, resolve_locale
 from .pipeline import iter_guidance
-from .speech import PriorityAnnouncer, SpeechDependencyError, resolve_speech
+from .speech import PiperSpeech, PriorityAnnouncer, SpeechDependencyError, resolve_speech
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 
@@ -94,8 +94,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--detector", choices=("heuristic", "yolox", "auto"))
     parser.add_argument("--weights", type=Path, help="Optional YOLOX ONNX file")
-    parser.add_argument("--tts", choices=("none", "edge", "pyttsx3"))
-    parser.add_argument("--voice", help="Voice name for edge-tts, such as zh-CN-XiaoxiaoNeural or en-US-AriaNeural")
+    parser.add_argument("--tts", choices=("none", "edge", "pyttsx3", "piper"))
+    parser.add_argument("--voice", help="Edge voice name or path to a local Piper .onnx model")
     parser.add_argument("--locale", help="Guidance language: zh-CN (default) or en. Overrides QUIETFRAME_LOCALE.")
     parser.add_argument("--max-frames", type=int, default=0, help="Stop after this many processed frames. 0 runs until the source ends.")
     parser.add_argument("--stride", type=int, default=8, help="Process every Nth captured frame. Ignored for a still image.")
@@ -128,6 +128,8 @@ def main(argv: list[str] | None = None) -> int:
     weights = args.weights or (Path(settings.vision_weights) if settings.vision_weights else None)
     try:
         speech = resolve_speech(tts_name, voice=args.voice, locale=locale)
+        if isinstance(speech, PiperSpeech):
+            speech.validate_voice()
     except (SpeechDependencyError, ValueError) as error:
         print(error, file=sys.stderr)
         return 2

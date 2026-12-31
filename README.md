@@ -238,7 +238,7 @@ Notes on these commands:
 - `requirements-dev.txt` is the same install as `python -m pip install -e '.[dev]'` (pytest and httpx). It is not required to start the demo. Camera tests also need the `vision` extra; the pair is `python -m pip install -e '.[dev,vision]'`.
 - The test suite uses synthetic frames and does not download weights. `python -m quietframe.eval` is a regression test: it locks the synthetic lamp counts and fails on any dangerous-direction error; `python -m quietframe.eval.recorded` skips unless `data/private_eval/labels.json` is present on that machine. Consent, redaction and the private-clip flags are in [RECORDED_EVAL.md](docs/RECORDED_EVAL.md).
 - The dashboard can also send one camera frame or one image once the vision extra is installed.
-- Speech stays off unless you install the audio extra and pass `--tts edge` or `--tts pyttsx3`, or enable the browser-speech checkbox. `edge-tts` sends the guidance sentence — not the picture — to Microsoft's online speech service; do not enable it if that sentence should stay on the machine.
+- Speech stays off unless you install the audio extra and pass `--tts edge`, `--tts pyttsx3` or [`--tts piper` with a local voice](docs/DEMO.md#optional-speech), or enable the browser-speech checkbox. `edge-tts` sends the guidance sentence — not the picture — to Microsoft's online speech service; do not enable it if that sentence should stay on the machine.
 - The current entry point is `main.py`, with the implementation under `quietframe/`.
 
 </details>
@@ -476,7 +476,7 @@ These rules respond to supplied observations; they do not prove a camera read th
 | **Replay tool** | Runs recorded JSONL observations through the same guidance rules for reproducible inspection |
 | **Device gateway** | Accepts observations with a matching token in hardware mode; defaults to 120 requests per minute per device |
 | **Camera and perception** | A laptop webcam, video file or still image can feed an OpenCV lamp heuristic; an optional Apache-2.0 YOLOX file adds a short COCO object allowlist. Neither path measures distance or establishes street accuracy |
-| **Audio and interaction** | Optional `edge-tts` or `pyttsx3` reads the guidance sentence; the dashboard can use the browser's speech API. This is not a conversational assistant or a wearable speaker |
+| **Audio and interaction** | Optional `edge-tts`, `pyttsx3` or `piper` reads the guidance sentence; the dashboard can use the browser's speech API. This is not a conversational assistant or a wearable speaker |
 | **Power and enclosure** | The design provides an enclosure study. Measured electronic-part dimensions, power requirements, fastening and physical assembly still require verification |
 
 Setting hardware mode enables the observation endpoint; it does not automatically connect an ESP32, run a vision model or produce speech. Device IDs are used separately, for in-memory rate limiting only. Future camera, recording or cloud integrations have separate data-handling requirements.

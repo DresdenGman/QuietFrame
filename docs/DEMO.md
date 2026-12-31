@@ -65,11 +65,14 @@ Text is always printed. Audio stays off unless you opt in, so the demo runs with
 python -m pip install -e '.[audio]'
 python -m quietframe.live --synthetic --tts edge
 python -m quietframe.live --synthetic --tts pyttsx3
+python -m quietframe.live --synthetic --tts piper --voice /path/to/voice.onnx
 ```
 
 - `QUIETFRAME_TTS=none` (the default) prints text only.
 - `edge` uses `edge-tts`. The guidance sentence, not the image, is sent to Microsoft's online speech service. Do not enable it if that sentence should stay on the machine. Playback uses `ffplay`, `mpv`, or `mpg123` when one of them is installed; otherwise the clip is written to `demo_output/last-guidance.mp3`.
 - `pyttsx3` keeps synthesis local. On Linux it needs an operating-system voice such as espeak.
+- `piper` uses a local voice. Supply a trusted `voice.onnx` and matching `voice.onnx.json` side by side. Pick an `espeak`-based Piper voice for the guidance language (Mandarin by default). Other front ends may require additional downloads and are rejected. No weights are bundled. Check your voice's license before use.
+  To configure this without flags, set `QUIETFRAME_TTS=piper` and `QUIETFRAME_PIPER_MODEL=/path/to/voice.onnx`. The live CLI's `--voice` takes precedence. If no WAV player is found, the latest prompt is saved to `demo_output/last-guidance.wav`. An urgent prompt stops playback or discards a clip still being synthesised. Synthesis itself must finish before the next prompt can start.
 - The dashboard checkbox uses the browser's own speech API. It is off until the user turns it on, and it does not upload audio.
 
 Each uncertainty sentence has its own speech cooldown, even when the messages alternate. Other identical sentences repeated in succession and the engine's "repeated prompt suppressed" status are also kept silent during their cooldowns. Uncertainty is spoken, because "I don't know" is the message. It is not turned into a direction.

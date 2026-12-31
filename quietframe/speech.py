@@ -3,7 +3,7 @@
 Speech is off unless a caller selects it. ``edge-tts`` sends the sentence to
 Microsoft's online speech service and does not send the camera frame.
 ``pyttsx3`` keeps synthesis on the machine and needs an operating-system voice
-such as espeak. Neither path is a conversational assistant.
+such as espeak. ``piper`` uses a local ONNX voice and plays WAV clips.
 
 Every sink can be interrupted. ``PriorityAnnouncer`` puts one worker thread in
 front of a sink so that an urgent prompt cuts off whatever is playing and
@@ -14,6 +14,8 @@ only the newest waiting one is kept (stale guidance is worse than none).
 from __future__ import annotations
 
 import base64
+import json
+import os
 import shutil
 import subprocess
 import sys
@@ -66,8 +68,11 @@ class SilentSpeech:
         return None
 
 
-class EdgeSpeech:
-    def __init__(self, voice: str = EDGE_VOICES["zh-CN"], synthesizer=None, player=None) -> None:
+class _ClipSpeech:
+    """Synthesise one temporary clip at a time for the announcer worker."""
+
+    def __init__(self, voice, synthesizer, player, *, suffix: str, backend: str) -> None:
+        self._suffix = suffix
         self.voice = voice
         self.enabled = True
         self._synthesizer = synthesizer
@@ -75,30 +80,28 @@ class EdgeSpeech:
         self._lock = threading.Lock()
         self._process: subprocess.Popen | None = None
         self._interrupted = False
-        if player is None and _find_player() is None:
+        if player is None and _find_player(suffix) is None:
             # Warn once at start-up, before any prompt is due: without a
             # player the user would otherwise hear nothing and believe
             # speech is on. Clips are still saved by _save_clip.
             print(
-                "Warning: no audio player found (tried ffplay, mpv, mpg123, afplay, "
-                "and powershell on Windows), so edge speech will not be heard. "
+                f"Warning: no audio player found for {suffix}, so {backend} speech will not be heard. "
                 "Install ffmpeg (provides ffplay) or mpv; afplay is built into macOS "
                 "and PowerShell is built into Windows. Spoken clips will be saved to "
-                "demo_output/last-guidance.mp3 instead.",
+                f"demo_output/last-guidance{suffix} instead.",
                 file=sys.stderr,
             )
 
     def speak(self, text: str) -> None:
         import tempfile
 
-        synthesize = self._synthesizer or _edge_synthesize
         player = self._player or self._play
         with self._lock:
             self._interrupted = False
-        with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as handle:
+        with tempfile.NamedTemporaryFile(suffix=self._suffix, delete=False) as handle:
             path = handle.name
         try:
-            synthesize(text, self.voice, path)
+            self._synthesizer(text, self.voice, path)
             with self._lock:
                 if self._interrupted:
                     return
@@ -128,6 +131,52 @@ class EdgeSpeech:
         finally:
             with self._lock:
                 self._process = None
+
+
+class EdgeSpeech(_ClipSpeech):
+    def __init__(self, voice: str = EDGE_VOICES["zh-CN"], synthesizer=None, player=None) -> None:
+        super().__init__(voice, synthesizer or _edge_synthesize, player, suffix=".mp3", backend="edge")
+
+
+def _piper_voice():
+    try:
+        from piper_tts import PiperVoice
+    except ImportError as error:
+        raise SpeechDependencyError(
+            "piper-tts is unavailable. Install the audio extra: pip install -e '.[audio]'"
+        ) from error
+    return PiperVoice
+
+
+class PiperSpeech(_ClipSpeech):
+    """Local Piper voice, loaded once on the speech worker's first prompt."""
+
+    def __init__(self, voice: str | None = None, synthesizer=None, player=None) -> None:
+        self._model = None
+        model_path = voice or os.environ.get("QUIETFRAME_PIPER_MODEL")
+        super().__init__(model_path, synthesizer or self._synthesize, player, suffix=".wav", backend="piper")
+
+    def validate_voice(self) -> None:
+        """Check local resources before starting live guidance, without loading ONNX."""
+        voice = self.voice
+        if not voice or not Path(voice).is_file():
+            raise SpeechDependencyError("Set --voice or QUIETFRAME_PIPER_MODEL to a local Piper .onnx file.")
+        try:
+            config = json.loads(Path(f"{voice}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            raise SpeechDependencyError("Piper needs a readable .onnx.json file alongside its voice.") from error
+        # Some front ends (e.g. pinyin) fetch additional resources on first use.
+        if not isinstance(config, dict) or config.get("phoneme_type", "espeak") != "espeak":
+            raise SpeechDependencyError("For offline speech choose a Piper voice with phoneme_type espeak.")
+
+    def _synthesize(self, text: str, voice: str | None, path: str) -> None:
+        import wave
+
+        if self._model is None:
+            self.validate_voice()
+            self._model = _piper_voice().load(voice)
+        with wave.open(path, "wb") as output:
+            self._model.synthesize_wav(text, output)
 
 
 class Pyttsx3Speech:
@@ -271,13 +320,16 @@ def resolve_speech(name: str, voice: str | None = None, locale: str | None = Non
                 "This sends the guidance sentence, not the image, to Microsoft's speech service."
             )
         return EdgeSpeech(voice=voice or EDGE_VOICES[resolve_locale(locale)])
+    if cleaned == "piper":
+        _piper_voice()  # Fail at selection time if the optional package is absent.
+        return PiperSpeech(voice=voice)
     if cleaned == "pyttsx3":
         if not pyttsx3_available():
             raise SpeechDependencyError(
                 "pyttsx3 is not installed. Install the audio extra: pip install -e '.[audio]'"
             )
         return Pyttsx3Speech()
-    raise ValueError("tts must be 'none', 'edge', or 'pyttsx3'")
+    raise ValueError("tts must be 'none', 'edge', 'pyttsx3', or 'piper'")
 
 
 def _edge_synthesize(text: str, voice: str, path: str) -> None:
@@ -334,8 +386,10 @@ def _windows_powershell() -> str | None:
     return shutil.which("powershell")
 
 
-def _find_player() -> tuple[str, list[str]] | None:
+def _find_player(suffix: str = ".mp3") -> tuple[str, list[str]] | None:
     for program, args in _PLAYERS:
+        if program == "mpg123" and suffix == ".wav":
+            continue
         if shutil.which(program):
             return program, args
     if _windows_powershell():
@@ -344,7 +398,7 @@ def _find_player() -> tuple[str, list[str]] | None:
 
 
 def _player_command(path: str) -> list[str] | None:
-    found = _find_player()
+    found = _find_player(Path(path).suffix)
     if found is None:
         return None
     program, args = found
@@ -357,13 +411,9 @@ def _player_command(path: str) -> list[str] | None:
 def _save_clip(path: str) -> None:
     destination = Path("demo_output")
     destination.mkdir(exist_ok=True)
-    target = destination / "last-guidance.mp3"
+    target = destination / f"last-guidance{Path(path).suffix}"
     shutil.copyfile(path, target)
-    print(
-        f"No audio player found (tried ffplay, mpv, mpg123, afplay, and powershell on Windows). "
-        f"Saved the spoken clip to {target}",
-        file=sys.stderr,
-    )
+    print(f"No audio player found. Saved the spoken clip to {target}", file=sys.stderr)
 
 
 def _pyttsx3_engine():

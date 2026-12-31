@@ -67,6 +67,139 @@ def test_edge_speech_plays_injected_audio_without_a_network_call():
     assert played[0].endswith(".mp3")
 
 
+def test_piper_settings_and_dependency(monkeypatch):
+    from quietframe.config import load_settings
+    from quietframe.live import build_parser
+
+    monkeypatch.setenv("QUIETFRAME_TTS", " Piper ")
+    assert load_settings().tts == "piper"
+    args = build_parser().parse_args(["--synthetic", "--tts", "piper", "--voice", "local.onnx"])
+    assert (args.tts, args.voice) == ("piper", "local.onnx")
+    monkeypatch.setenv("QUIETFRAME_TTS", "other")
+    with pytest.raises(ValueError, match="QUIETFRAME_TTS"):
+        load_settings()
+    monkeypatch.setitem(sys.modules, "piper_tts", None)
+    with pytest.raises(SpeechDependencyError, match=r"\[audio\]"):
+        resolve_speech("piper")
+
+
+def test_piper_live_rejects_missing_voice_before_starting_the_worker(monkeypatch, capsys):
+    from types import SimpleNamespace
+
+    from quietframe.live import main
+
+    monkeypatch.setitem(sys.modules, "piper_tts", SimpleNamespace(PiperVoice=object))
+    monkeypatch.delenv("QUIETFRAME_PIPER_MODEL", raising=False)
+    assert main(["--synthetic", "--tts", "piper"]) == 2
+    assert "QUIETFRAME_PIPER_MODEL" in capsys.readouterr().err
+
+
+def test_piper_reuses_local_voice_and_writes_pcm(monkeypatch, tmp_path):
+    import wave
+    from types import SimpleNamespace
+
+    from quietframe.speech import PiperSpeech
+
+    loads, played = [], []
+
+    class FakeVoice:
+        @staticmethod
+        def load(path):
+            loads.append(path)
+            return FakeVoice()
+
+        def synthesize_wav(self, text, output):
+            output.setparams((1, 2, 16000, 0, "NONE", "NONE"))
+            output.writeframes(b"\x01\x00")
+
+    def play(path):
+        with wave.open(path, "rb") as clip:
+            played.append(clip.readframes(1))
+
+    monkeypatch.setitem(sys.modules, "piper_tts", SimpleNamespace(PiperVoice=FakeVoice))
+    monkeypatch.delenv("QUIETFRAME_PIPER_MODEL", raising=False)
+    sink = resolve_speech("piper")
+    assert isinstance(sink, PiperSpeech) and isinstance(sink, SpeechSink)
+    with pytest.raises(SpeechDependencyError, match="--voice"):
+        sink.speak("红灯。")
+    model = tmp_path / "voice.onnx"
+    model.touch()
+    monkeypatch.setenv("QUIETFRAME_PIPER_MODEL", str(model))
+    assert resolve_speech("piper", voice="custom").voice == "custom"
+    sink = PiperSpeech(player=play)
+    with pytest.raises(SpeechDependencyError, match="onnx.json"):
+        sink.speak("红灯。")
+    model.with_suffix(".onnx.json").write_text('{"phoneme_type": "pinyin"}', encoding="utf-8")
+    with pytest.raises(SpeechDependencyError, match="espeak"):
+        sink.speak("红灯。")
+    assert not loads
+    model.with_suffix(".onnx.json").write_text('{"phoneme_type": "espeak"}', encoding="utf-8")
+    sink.speak("红灯。")
+    sink.speak("前方有障碍。")
+    assert loads == [str(model)]
+    assert played == [b"\x01\x00"] * 2
+
+
+def test_piper_interrupted_synthesis_skips_only_that_clip():
+    from quietframe.speech import PiperSpeech
+
+    clips, played = [], []
+
+    def synthesize(text, voice, path):
+        clips.append(Path(path))
+        assert path.endswith(".wav")
+        Path(path).write_bytes(text.encode())
+        if len(clips) == 1:
+            sink.interrupt()
+
+    sink = PiperSpeech(synthesizer=synthesize, player=lambda path: played.append(Path(path).read_bytes()))
+    sink.speak("人行横道。")
+    sink.speak("红灯。")
+    assert played == ["红灯。".encode()]
+    assert not any(clip.exists() for clip in clips)
+
+
+def test_piper_interrupt_terminates_the_playing_process(monkeypatch):
+    from quietframe.speech import PiperSpeech
+
+    events = []
+
+    class Process:
+        def __init__(self, command):
+            assert command[0] == "ffplay"
+            assert command[-1].endswith(".wav")
+
+        def wait(self):
+            events.append("playing")
+            sink.interrupt()
+
+        def poll(self):
+            return None
+
+        def terminate(self):
+            events.append("terminated")
+
+    monkeypatch.setattr("quietframe.speech.shutil.which", lambda name: name if name == "ffplay" else None)
+    monkeypatch.setattr("quietframe.speech.subprocess.Popen", Process)
+    sink = PiperSpeech(synthesizer=lambda text, voice, path: Path(path).write_bytes(b"RIFF"))
+    sink.speak("人行横道。")
+    sink.interrupt()
+    assert events == ["playing", "terminated"]
+
+
+def test_piper_fallback_does_not_send_wav_to_mpg123(monkeypatch, tmp_path, capsys):
+    from quietframe.speech import PiperSpeech
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("quietframe.speech.shutil.which", lambda name: name if name == "mpg123" else None)
+    assert _player_command("clip.mp3")[0] == "mpg123"
+    assert _player_command("clip.wav") is None
+    sink = PiperSpeech(synthesizer=lambda text, voice, path: Path(path).write_bytes(b"RIFF"))
+    assert "last-guidance.wav" in capsys.readouterr().err
+    sink.speak("红灯。")
+    assert (tmp_path / "demo_output" / "last-guidance.wav").read_bytes() == b"RIFF"
+
+
 def test_pyttsx3_uses_the_injected_engine():
     class FakeEngine:
         def __init__(self):

@@ -19,7 +19,7 @@ import sys
 from time import monotonic
 
 from .config import load_settings
-from .speech import SpeechDependencyError, resolve_speech
+from .speech import PiperSpeech, SpeechDependencyError, resolve_speech
 from .tactile import Atlas, BundleError, TourPlayer, read_payload
 
 EXIT_OK, EXIT_REJECTED, EXIT_DEPENDENCY, EXIT_READER = 0, 1, 2, 3
@@ -130,6 +130,8 @@ def main(argv: list[str] | None = None, out=sys.stdout, err=sys.stderr, sink=Non
         try:
             settings = load_settings()
             sink = resolve_speech(settings.tts, locale="en")
+            if isinstance(sink, PiperSpeech):
+                sink.validate_voice()
         except (SpeechDependencyError, ValueError) as error:
             print(str(error), file=err)
             return EXIT_DEPENDENCY
