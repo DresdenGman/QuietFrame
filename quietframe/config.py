@@ -109,7 +109,7 @@ def load_settings() -> Settings:
         device_max_requests_per_minute=_int(
             "DEVICE_MAX_REQUESTS_PER_MINUTE", 120, minimum=1, maximum=100_000,
         ),
-        tts=_choice("QUIETFRAME_TTS", tts, {"none", "edge", "pyttsx3"}),
+        tts=_choice("QUIETFRAME_TTS", tts, {"none", "edge", "pyttsx3", "piper"}),
         vision_detector=_choice("QUIETFRAME_VISION", vision, {"heuristic", "yolox", "auto"}),
         vision_weights=_raw("QUIETFRAME_WEIGHTS") or None,
         locale=locale,

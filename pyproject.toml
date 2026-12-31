@@ -39,6 +39,7 @@ vision = [
 audio = [
     "edge-tts>=6.1,<8",
     "pyttsx3>=2.90,<3",
+    "piper-tts>=1.9,<2",
 ]
 # USB NFC readers for quietframe-tactile --reader usb. Not installed in CI.
 nfc = [
