@@ -1,0 +1,31 @@
+name: Lifelog server
+
+on:
+  push:
+    paths:
+      - "lifelog/**"
+      - ".github/workflows/lifelog-server.yml"
+  pull_request:
+    paths:
+      - "lifelog/**"
+      - ".github/workflows/lifelog-server.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install './lifelog/server[dev]'
+      - run: python -m pytest -q lifelog/server/tests/core
