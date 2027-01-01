@@ -162,6 +162,16 @@ python scripts/benchmark_speech.py          # every installed backend, three pas
 
 No real-machine numbers are committed here. Paste the table into [issue #89](https://github.com/DresdenGman/QuietFrame/issues/89) with the OS, CPU, network, `--repeat` value, and backend versions, so the offline voice choice rests on measurements.
 
+## Mandarin prompt intelligibility checklist
+
+A native Mandarin speaker confirms every zh-CN prompt is intelligible for issue #89. Generate the review checklist from `MESSAGES_BY_LOCALE` in `quietframe/guidance.py`:
+
+```bash
+python scripts/prompt_checklist.py
+```
+
+The script prints a Markdown table with one row per message key, sorted by key: the key, the zh-CN prompt, the en prompt, and empty `Intelligible (yes/no)` and `Notes` columns. If the zh-CN and en tables have different keys, it exits nonzero and lists the missing keys on each side. Record the completed checklist by pasting it into [issue #89](https://github.com/DresdenGman/QuietFrame/issues/89).
+
 ## Honesty limits
 
 - The scenes are drawings of discs, a square, and a gray bar. They do not look like a street, a signal housing, or a pedestrian.
